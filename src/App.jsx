@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 import PortfolioPage from './pages/PortfolioPage';
+import { Navigate } from 'react-router-dom';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
         <Footer />

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 const NAV_ITEMS = [
   { label: 'Overview',  icon: 'dashboard',                href: '#',               path: '/'         },

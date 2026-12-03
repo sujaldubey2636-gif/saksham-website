@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 export default function ContactSection({ selectedScope }) {
   const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
@@ -8,15 +8,17 @@ export default function ContactSection({ selectedScope }) {
     service: 'High-Converting Website Development',
     notes: '',
   });
+  const [appliedScope, setAppliedScope] = useState(selectedScope);
 
-  useEffect(() => {
-    if (selectedScope) {
-      setForm((prev) => ({
-        ...prev,
-        notes: `Selected Scope: ${selectedScope}`,
-      }));
-    }
-  }, [selectedScope]);
+  // Derived during render (not in an effect) so the estimator's pick lands in
+  // the same render pass instead of triggering a cascading re-render.
+  if (selectedScope && selectedScope !== appliedScope) {
+    setAppliedScope(selectedScope);
+    setForm((prev) => ({
+      ...prev,
+      notes: `Selected Scope: ${selectedScope}`,
+    }));
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -42,12 +44,11 @@ export default function ContactSection({ selectedScope }) {
       if (result.success) {
         setStatus('success');
       } else {
-        // Still treat as received with mailto fallback
-        setStatus('success');
+        setStatus('error');
       }
     } catch (err) {
-      console.warn('Form dispatch fallback:', err);
-      setStatus('success');
+      console.warn('Form dispatch error:', err);
+      setStatus('error');
     }
   };
 
@@ -125,6 +126,31 @@ export default function ContactSection({ selectedScope }) {
                   >
                     <span>Need immediate response? Open in WhatsApp &rarr;</span>
                   </a>
+                </div>
+              </div>
+            ) : status === 'error' ? (
+              <div className="text-center py-12 flex flex-col items-center gap-3 font-mono">
+                <span className="material-symbols-outlined text-5xl text-rose-400">error</span>
+                <h3 className="text-xl font-bold text-[#F0F1F3]">Submission could not be completed</h3>
+                <p className="text-[#8A919E] text-xs max-w-md">
+                  Please reach out directly on WhatsApp or Email for an instant reply:
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3 justify-center">
+                  <a
+                    href={`https://wa.me/919867781756?text=${whatsappMessage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary text-xs"
+                  >
+                    Chat on WhatsApp &rarr;
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setStatus('idle')}
+                    className="btn-secondary text-xs"
+                  >
+                    Try Form Again
+                  </button>
                 </div>
               </div>
             ) : (

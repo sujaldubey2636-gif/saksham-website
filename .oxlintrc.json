@@ -1,6 +1,14 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "oxc"],
+  "ignorePatterns": [
+    "dist",
+    "add-anim.js",
+    "apply-cinematic.js",
+    "check_black.js",
+    "patch*.js",
+    "test-live.js"
+  ],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]

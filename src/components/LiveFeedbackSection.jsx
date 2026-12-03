@@ -1,5 +1,27 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../supabaseClient';
+import Card3D from './Card3D';
+
+const LOCAL_STORAGE_KEY = 'saksham_feedback_reviews';
+
+const readLocalReviews = () => {
+  try {
+    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeLocalReviews = (items) => {
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items.slice(0, 20)));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+};
 
 const RATING_REACTIONS = [
   { emoji: '', label: '' },
@@ -35,13 +57,22 @@ export default function LiveFeedbackSection() {
   useEffect(() => {
     const fetchReviews = async () => {
       setIsLoading(true);
-      const { data } = await supabase
-        .from('reviews')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (data && data.length > 0) setReviews(data);
-      else setReviews([]);
-      setIsLoading(false);
+      const localReviews = readLocalReviews();
+      try {
+        const { data, error } = await supabase
+          .from('reviews')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error && data && data.length > 0) {
+          setReviews(data);
+        } else {
+          setReviews(localReviews);
+        }
+      } catch {
+        setReviews(localReviews);
+      } finally {
+        setIsLoading(false);
+      }
     };
     fetchReviews();
   }, []);
@@ -95,13 +126,20 @@ export default function LiveFeedbackSection() {
     };
 
     const tempReview = { ...newReview, id: Date.now(), isNew: true };
-    setReviews(prev => [tempReview, ...prev]);
+    setReviews((prev) => {
+      const updated = [tempReview, ...prev];
+      writeLocalReviews(updated);
+      return updated;
+    });
 
     // Show thank you
     setStep(4);
 
-    const { error } = await supabase.from('reviews').insert([newReview]);
-    if (error) console.error("Supabase insert error:", error);
+    try {
+      await supabase.from('reviews').insert([newReview]);
+    } catch {
+      // Already saved locally for resilience
+    }
 
     // Auto-close after 3 seconds
     setTimeout(() => { setIsModalOpen(false); }, 3000);
@@ -141,17 +179,86 @@ export default function LiveFeedbackSection() {
       </div>
 
       {/* Marquee */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
       <div className="relative w-full overflow-hidden min-h-[250px] flex items-center justify-center">
         {isLoading ? (
           <div className="flex gap-2 items-center text-[#8A919E] font-mono">
             <span className="material-symbols-outlined animate-spin">refresh</span> Loading experiences...
           </div>
         ) : reviews.length === 0 ? (
-          <div className="flex flex-col items-center justify-center text-center max-w-md p-8 border border-[#2A2D35] border-dashed rounded-xl bg-[#1A1C21]/50">
-            <span className="material-symbols-outlined text-4xl text-[#E58E26] mb-4 opacity-80">hotel_class</span>
-            <h3 className="text-xl font-bold text-[#F0F1F3] mb-2 font-['Bricolage_Grotesque',sans-serif]">Be the first to review us</h3>
-            <p className="text-sm text-[#8A919E] mb-6">If you've worked with us, we'd love to hear about your experience!</p>
-            <button onClick={openModal} className="text-[#E58E26] font-mono text-sm underline hover:text-[#d07e1e]">Leave a rating</button>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full perspective-1200">
+            <Card3D
+              maxTilt={6}
+              glare={true}
+              scale={1.02}
+              borderGlow={true}
+              glowColor="rgba(16,185,129,0.5)"
+              className="rounded-xl h-full"
+            >
+              <div className="h-full bg-[#1A1C21] border border-[#2A2D35] rounded-xl p-8 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 uppercase tracking-wider">
+                      Live Verified Ship
+                    </span>
+                    <span className="text-xs font-mono text-[#8A919E]">Navi Mumbai</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
+                    Life First Healthcare
+                  </h3>
+                  <p className="text-sm text-[#8A919E] mt-2 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+                    Verify our production quality directly — inspect the live platform we shipped for a 4.9★ rated home healthcare provider serving 2,000+ families.
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-[#2A2D35] flex items-center justify-between gap-3">
+                  <a
+                    href="https://life-first-healthcare.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#4cd7f6] hover:underline"
+                  >
+                    <span>Verify Live Client Site</span>
+                    <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+                  </a>
+                  <span className="text-[11px] font-mono text-emerald-400">24/7 Live</span>
+                </div>
+              </div>
+            </Card3D>
+
+            <Card3D
+              maxTilt={6}
+              glare={true}
+              scale={1.02}
+              borderGlow={true}
+              glowColor="rgba(229,142,38,0.55)"
+              className="rounded-xl h-full"
+            >
+              <div className="h-full bg-[#1A1C21] border border-[#2A2D35] rounded-xl p-8 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#E58E26]/15 text-[#E58E26] border border-[#E58E26]/30 uppercase tracking-wider">
+                      Client Review Portal
+                    </span>
+                    <span className="material-symbols-outlined text-[#E58E26]">hotel_class</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
+                    Worked with Team SAKSHAM?
+                  </h3>
+                  <p className="text-sm text-[#8A919E] mt-2 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+                    We publish real partner ratings directly on our homepage with zero filtering. Leave your verified sprint feedback in 30 seconds.
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-[#2A2D35]">
+                  <button
+                    type="button"
+                    onClick={openModal}
+                    className="btn-primary text-xs py-2.5 px-5 cursor-pointer"
+                  >
+                    Leave a Verified Rating &rarr;
+                  </button>
+                </div>
+              </div>
+            </Card3D>
           </div>
         ) : (
           <>
@@ -172,6 +279,7 @@ export default function LiveFeedbackSection() {
             <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#121316] to-transparent z-10 pointer-events-none" />
           </>
         )}
+      </div>
       </div>
 
       {/* =========================================== */}

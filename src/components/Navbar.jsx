@@ -47,8 +47,9 @@ export default function Navbar() {
 
   const navLinks = [
     { label: 'Home', action: () => { setMenuOpen(false); if (location.pathname === '/') { window.scrollTo({ top: 0, behavior: 'smooth' }); } else { navigate('/'); } }, isLink: false },
+    { label: 'Onboarding', action: () => handleNav('onboarding-section'), isLink: false },
     { label: 'Services', action: () => handleNav('services-section'), isLink: false },
-    { label: 'About', action: () => handleNav('about-section'), isLink: false },
+    { label: 'Work', action: () => handleNav('work-section'), isLink: false },
     { label: 'Client Ships', to: '/portfolio', isLink: true },
     { label: 'Feedback', action: () => handleNav('feedback-section'), isLink: false },
     { label: 'Contact', action: () => handleNav('contact-section'), isLink: false },
@@ -61,7 +62,7 @@ export default function Navbar() {
           scrolled || menuOpen ? 'bg-[#121316]/95 backdrop-blur-md border-b border-[#2A2D35] py-2' : 'bg-transparent py-4'
         }`}
       >
-        <div className="h-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto flex items-center justify-between lg:grid lg:grid-cols-3">
+        <div className="h-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto flex items-center justify-between gap-6">
           
           {/* Left: Logo */}
           <div className="flex justify-start items-center">
@@ -75,7 +76,7 @@ export default function Navbar() {
 
           {/* Center: Navigation Links (Desktop Only) */}
           <div className="hidden lg:flex justify-center items-center">
-            <nav className="flex items-center gap-8 text-sm font-mono">
+            <nav className="flex items-center gap-6 text-sm font-mono">
               <Link 
                 to="/" 
                 onClick={(e) => {
@@ -89,11 +90,14 @@ export default function Navbar() {
                 Home
               </Link>
               
+              <a onClick={() => handleNav('onboarding-section')} className="text-[#8A919E] hover:text-[#F0F1F3] transition-colors whitespace-nowrap cursor-pointer select-none">
+                Onboarding
+              </a>
               <a onClick={() => handleNav('services-section')} className="text-[#8A919E] hover:text-[#F0F1F3] transition-colors whitespace-nowrap cursor-pointer select-none">
                 Services
               </a>
-              <a onClick={() => handleNav('about-section')} className="text-[#8A919E] hover:text-[#F0F1F3] transition-colors whitespace-nowrap cursor-pointer select-none">
-                About
+              <a onClick={() => handleNav('work-section')} className="text-[#8A919E] hover:text-[#F0F1F3] transition-colors whitespace-nowrap cursor-pointer select-none">
+                Work
               </a>
               <Link to="/portfolio" className="text-[#8A919E] hover:text-[#F0F1F3] transition-colors whitespace-nowrap">
                 Client Ships

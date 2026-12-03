@@ -64,11 +64,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Force GPU compositing on sections for smoother scrolling */
-  section {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-  }
+  /* NOTE: do NOT add `transform` / `backface-visibility` to `section` here.
+     A transform turns the section into the containing block for its
+     `position: fixed` descendants, which clips the case-study and rating
+     modals to the section box instead of covering the viewport. */
 }
 
 @layer utilities {
@@ -206,6 +205,51 @@
 .delay-100 { transition-delay: 100ms; }
 .delay-200 { transition-delay: 200ms; }
 .delay-300 { transition-delay: 300ms; }
+
+/* 3D Depth & Glass Layer Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.depth-layer-1 {
+  transform: translateZ(18px);
+}
+
+.depth-layer-2 {
+  transform: translateZ(34px);
+}
+
+.glass-3d-panel {
+  background: linear-gradient(145deg, rgba(28, 31, 38, 0.88) 0%, rgba(18, 19, 22, 0.94) 100%);
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 1px 0 0 rgba(255, 255, 255, 0.12) inset;
+  backdrop-filter: blur(16px);
+}
+
+@keyframes float-3d {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d {
+    animation: none;
+  }
+}
 
 @media (max-width: 1280px) {
   .strict-hide-mobile {

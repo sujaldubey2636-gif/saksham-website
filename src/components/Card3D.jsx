@@ -19,6 +19,9 @@ export default function Card3D({
     const card = cardRef.current;
     if (!card) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
     let targetRotateX = 0;
     let targetRotateY = 0;
     let currentRotateX = 0;
@@ -31,31 +34,40 @@ export default function Card3D({
     let isHovered = false;
 
     const updateTransform = () => {
-      // Smooth interpolation for silky 60fps tilt
-      currentRotateX += (targetRotateX - currentRotateX) * 0.15;
-      currentRotateY += (targetRotateY - currentRotateY) * 0.15;
-      currentScale += (targetScale - currentScale) * 0.15;
+      currentRotateX += (targetRotateX - currentRotateX) * 0.14;
+      currentRotateY += (targetRotateY - currentRotateY) * 0.14;
+      currentScale += (targetScale - currentScale) * 0.14;
 
-      card.style.transform = `perspective(1000px) rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg) scale3d(${currentScale.toFixed(3)}, ${currentScale.toFixed(3)}, 1)`;
+      card.style.transform = `perspective(1100px) rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg) scale3d(${currentScale.toFixed(3)}, ${currentScale.toFixed(3)}, 1)`;
 
       if (glareRef.current) {
         glareRef.current.style.opacity = glareOpacity;
-        glareRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.35) 0%, rgba(229,142,38,0.12) 35%, transparent 70%)`;
+        glareRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.32) 0%, rgba(76,215,246,0.12) 32%, transparent 70%)`;
       }
 
-      // Border glow follows the mouse
       if (borderRef.current) {
         borderRef.current.style.opacity = isHovered ? '1' : '0';
-        borderRef.current.style.background = `radial-gradient(600px circle at ${glareX}% ${glareY}%, ${glowColor}, transparent 40%)`;
+        borderRef.current.style.background = `radial-gradient(650px circle at ${glareX}% ${glareY}%, ${glowColor}, transparent 42%)`;
       }
 
-      if (isHovered || Math.abs(currentRotateX) > 0.05 || Math.abs(currentRotateY) > 0.05) {
+      if (
+        isHovered ||
+        Math.abs(currentRotateX) > 0.04 ||
+        Math.abs(currentRotateY) > 0.04 ||
+        Math.abs(currentScale - 1) > 0.002
+      ) {
         rafId.current = requestAnimationFrame(updateTransform);
+      } else {
+        card.style.transform = '';
       }
     };
 
-    const handleMouseMove = (e) => {
+    const handlePointerMove = (e) => {
+      // Avoid sticky hover-tilt artifacts on coarse touch pointers
+      if (e.pointerType === 'touch') return;
       const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
 
@@ -68,7 +80,7 @@ export default function Card3D({
 
       glareX = (x / rect.width) * 100;
       glareY = (y / rect.height) * 100;
-      glareOpacity = 0.15;
+      glareOpacity = 0.18;
 
       if (!isHovered) {
         isHovered = true;
@@ -77,20 +89,22 @@ export default function Card3D({
       }
     };
 
-    const handleMouseLeave = () => {
+    const handlePointerLeave = () => {
       isHovered = false;
       targetRotateX = 0;
       targetRotateY = 0;
       targetScale = 1;
       glareOpacity = 0;
+      cancelAnimationFrame(rafId.current);
+      rafId.current = requestAnimationFrame(updateTransform);
     };
 
-    card.addEventListener('mousemove', handleMouseMove, { passive: true });
-    card.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    card.addEventListener('pointermove', handlePointerMove, { passive: true });
+    card.addEventListener('pointerleave', handlePointerLeave, { passive: true });
 
     return () => {
-      card.removeEventListener('mousemove', handleMouseMove);
-      card.removeEventListener('mouseleave', handleMouseLeave);
+      card.removeEventListener('pointermove', handlePointerMove);
+      card.removeEventListener('pointerleave', handlePointerLeave);
       cancelAnimationFrame(rafId.current);
     };
   }, [maxTilt, scale, glowColor]);
@@ -100,7 +114,7 @@ export default function Card3D({
       ref={cardRef}
       className={`relative will-change-transform ${className}`}
       style={{
-        perspective: 1000,
+        perspective: 1100,
         transformStyle: 'preserve-3d',
         ...style,
       }}
@@ -112,7 +126,12 @@ export default function Card3D({
         <div
           ref={borderRef}
           className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-500 z-20"
-          style={{ mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)', maskComposite: 'exclude', WebkitMaskComposite: 'xor', padding: '1px' }}
+          style={{
+            mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+            maskComposite: 'exclude',
+            WebkitMaskComposite: 'xor',
+            padding: '1px',
+          }}
         />
       )}
 

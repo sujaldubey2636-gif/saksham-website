@@ -1,15 +1,19 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import Card3D from '../components/Card3D';
+import lifeFirstPreview from '../assets/life-first-healthcare.jpg';
 
 const ALL_PROJECTS = [
   {
-    title: "Life First Healthcare",
-    category: "Healthcare",
-    description: "Quality Home Healthcare, Delivered to Your Doorstep. A complete platform focusing on seamless patient experience and reliability.",
-    tags: ["React", "Healthcare UI", "Responsive Design"],
-    imageSrc: "https://image.thum.io/get/width/1200/crop/800/https://sujaldubey2636-gif.github.io/life-first-healthcare/", // Live dynamic screenshot of the website
-    url: "https://sujaldubey2636-gif.github.io/life-first-healthcare/"
-  }
+    title: 'Life First Healthcare',
+    category: 'Healthcare Web Platform',
+    description:
+      'Quality Home Healthcare, Delivered to Your Doorstep. A complete responsive platform for elder care, nursing, physiotherapy, and ICU at home across Navi Mumbai with Pay Online and 24/7 booking flows.',
+    tags: ['Responsive UI', 'Online Payments', '24/7 Callback Flow'],
+    imageSrc: lifeFirstPreview,
+    domainLabel: 'life-first-healthcare.netlify.app',
+    url: 'https://life-first-healthcare.netlify.app/',
+  },
 ];
 
 export default function PortfolioPage() {
@@ -22,48 +26,57 @@ export default function PortfolioPage() {
       <div className="max-w-7xl mx-auto">
         <header className="mb-16 md:mb-24 text-center sm:text-left flex flex-col sm:flex-row justify-between items-end gap-6">
           <div className="max-w-2xl text-left">
-            <Link to="/" className="inline-flex items-center gap-2 text-xs font-mono text-[#8A919E] hover:text-[#4cd7f6] mb-8 transition-colors">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-xs font-mono text-[#8A919E] hover:text-[#4cd7f6] mb-8 transition-colors"
+            >
               &larr; BACK TO HOME
             </Link>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
               Client Websites <span className="text-[#4cd7f6]">&amp; Ships</span>
             </h1>
             <p className="text-lg text-[#8A919E] mt-4 font-['IBM_Plex_Sans',sans-serif]">
-              A complete archive of our recently deployed production builds. Zero bloat, maximum performance.
+              A verified archive of live client production builds. Zero bloat, maximum performance.
             </p>
           </div>
         </header>
 
-        {ALL_PROJECTS.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center border border-dashed border-[#2A2D35] rounded-xl bg-[#1A1C21]/30">
-            <span className="material-symbols-outlined text-4xl text-[#8A919E] mb-4">construction</span>
-            <h3 className="text-xl font-bold font-['Bricolage_Grotesque',sans-serif] text-[#F0F1F3]">
-              Portfolio Update in Progress
-            </h3>
-            <p className="text-[#8A919E] mt-2 max-w-md font-['IBM_Plex_Sans',sans-serif]">
-              We are currently curating and uploading our latest client ships. Check back shortly to see our recent production deployments.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-            {ALL_PROJECTS.map((project, idx) => (
-              <div key={idx} className="group flex flex-col bg-[#1A1C21] border border-[#2A2D35] rounded-xl overflow-hidden hover:border-[#4cd7f6]/40 transition-colors duration-300">
-                <div className="relative aspect-video bg-[#121316] flex flex-col group-hover:shadow-[0_0_20px_rgba(76,215,246,0.1)] transition-shadow duration-300">
-                  {/* Fake Browser Chrome */}
-                  <div className="w-full h-7 bg-[#24272E] flex items-center px-3 gap-1.5 shrink-0 border-b border-[#2A2D35] relative z-10">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></div>
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></div>
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 perspective-1200">
+          {ALL_PROJECTS.map((project, idx) => (
+            <Card3D
+              key={idx}
+              maxTilt={8}
+              glare={true}
+              scale={1.02}
+              borderGlow={true}
+              glowColor="rgba(76,215,246,0.55)"
+              className="rounded-xl h-full"
+            >
+              <div className="group h-full flex flex-col bg-[#1A1C21] border border-[#2A2D35] rounded-xl overflow-hidden hover:border-[#4cd7f6]/40 transition-colors duration-300 shadow-2xl">
+                <div className="relative aspect-video bg-[#121316] flex flex-col">
+                  {/* MacOS Browser Chrome */}
+                  <div className="w-full h-8 bg-[#24272E] flex items-center justify-between px-3 shrink-0 border-b border-[#2A2D35] relative z-10">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                    </div>
+                    <span className="text-[10px] font-mono text-[#8A919E] truncate max-w-[160px]">
+                      {project.domainLabel}
+                    </span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      LIVE
+                    </span>
                   </div>
                   <div className="relative flex-grow overflow-hidden">
-                    <img 
-                      src={project.imageSrc} 
+                    <img
+                      src={project.imageSrc}
                       alt={project.title}
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A1C21] to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A1C21] to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-500" />
                   </div>
-                  <div className="absolute top-10 left-4 z-20">
+                  <div className="absolute top-11 left-4 z-20">
                     <span className="text-[10px] font-mono bg-black/80 backdrop-blur text-[#F0F1F3] px-2 py-1 rounded border border-[#2A2D35] uppercase tracking-widest shadow-lg">
                       {project.category}
                     </span>
@@ -79,14 +92,17 @@ export default function PortfolioPage() {
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="text-[11px] font-mono text-[#8A919E] bg-[#121316] border border-[#2A2D35] px-2 py-1 rounded">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[11px] font-mono text-[#8A919E] bg-[#121316] border border-[#2A2D35] px-2 py-1 rounded"
+                      >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <a 
+                  <a
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -96,9 +112,9 @@ export default function PortfolioPage() {
                   </a>
                 </div>
               </div>
-            ))}
-          </div>
-        )}
+            </Card3D>
+          ))}
+        </div>
       </div>
     </div>
   );
