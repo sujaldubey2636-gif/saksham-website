@@ -1,24 +1,78 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Card3D from './Card3D';
 
 export default function BeforeAfterSection() {
+  const [isSimulating, setIsSimulating] = useState(false);
+  const [elapsedMs, setElapsedMs] = useState(3800);
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const runSimulation = () => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    setIsSimulating(true);
+    setElapsedMs(0);
+
+    const startTime = performance.now();
+    const duration = 3800;
+
+    const step = (now) => {
+      const elapsed = Math.min(duration, now - startTime);
+      setElapsedMs(elapsed);
+
+      if (elapsed < duration) {
+        rafRef.current = requestAnimationFrame(step);
+      } else {
+        setIsSimulating(false);
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(step);
+  };
+
+  const legacyPct = Math.min(100, Math.round((elapsedMs / 3800) * 100));
+  const sakshamPct = Math.min(100, Math.round((elapsedMs / 400) * 100));
+  const sakshamDone = elapsedMs >= 400;
+  const legacyDone = elapsedMs >= 3800;
+
   return (
     <section className="w-full px-6 sm:px-10 lg:px-16 py-20 lg:py-28 bg-[#121316] border-b border-[#2A2D35]">
       <div className="max-w-7xl mx-auto flex flex-col gap-10">
-        {/* Header */}
-        <div className="flex flex-col gap-2 text-left max-w-2xl">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#E58E26]">
-            <span>// PROOF OF PERFORMANCE</span>
+        {/* Header + Interactive Speed Test Trigger */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="flex flex-col gap-2 text-left max-w-2xl">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#E58E26]">
+              <span>// PROOF OF PERFORMANCE</span>
+            </div>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
+              Legacy agency bloat vs. SAKSHAM clean code.
+            </h2>
+            <p className="text-base text-[#8A919E] font-['IBM_Plex_Sans',sans-serif]">
+              See why speed isn't a vanity metric — test the real-time load difference visitors experience on mobile.
+            </p>
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
-            Legacy agency bloat vs. SAKSHAM clean code.
-          </h2>
-          <p className="text-base text-[#8A919E] font-['IBM_Plex_Sans',sans-serif]">
-            See why speed isn't a vanity metric — it directly dictates whether visitors trust your brand and convert.
-          </p>
+
+          <button
+            type="button"
+            onClick={runSimulation}
+            className="btn-primary text-xs px-5 py-3 shrink-0 self-start lg:self-auto flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(229,142,38,0.2)]"
+          >
+            <span className="material-symbols-outlined text-[18px]">
+              {isSimulating ? 'hourglass_top' : 'play_arrow'}
+            </span>
+            <span>
+              {isSimulating
+                ? `Simulating... ${(elapsedMs / 1000).toFixed(1)}s`
+                : 'Simulate Live Load Speed'}
+            </span>
+          </button>
         </div>
 
-        {/* 3D Comparison Board */}
+        {/* 3D Interactive Comparison Board */}
         <div className="perspective-1200">
           <Card3D
             maxTilt={3}
@@ -29,21 +83,38 @@ export default function BeforeAfterSection() {
             className="rounded-xl"
           >
             <div className="w-full rounded-xl bg-[#1A1C21] border border-[#2A2D35] overflow-hidden shadow-2xl">
-              <div className="grid grid-cols-1 md:grid-cols-2 min-h-[380px] sm:min-h-[340px]">
+              <div className="grid grid-cols-1 md:grid-cols-2 min-h-[390px]">
                 {/* Left Side: Bloated Build */}
                 <div className="bg-[#1c1416] p-6 sm:p-10 flex flex-col justify-between md:border-r border-b md:border-b-0 border-[#E58E26]/60">
-                  <div className="flex justify-start">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="px-3 py-1 rounded bg-rose-950/50 text-rose-300 border border-rose-800/40 text-xs font-mono font-medium">
                       Typical Agency / WordPress Stack
                     </span>
+                    <span className="text-[11px] font-mono text-rose-400">
+                      {legacyDone ? '3.8s Load' : `${(elapsedMs / 1000).toFixed(1)}s Loading...`}
+                    </span>
                   </div>
 
-                  <div className="max-w-md text-left space-y-4 font-mono mt-8 md:mt-0">
+                  {/* Interactive Progress Waterfall Bar */}
+                  <div className="mt-6">
+                    <div className="flex justify-between text-[11px] font-mono text-[#8A919E] mb-1.5">
+                      <span>Render Progress</span>
+                      <span className="text-rose-400">{legacyPct}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-rose-950/60 overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-rose-600 to-rose-400 transition-[width] duration-75"
+                        style={{ width: `${legacyPct}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="max-w-md text-left space-y-4 font-mono mt-6">
                     <div>
                       <div className="text-4xl sm:text-5xl font-bold text-rose-400">3.8s</div>
                       <div className="text-xs text-[#8A919E] mt-0.5">Severe mobile visitor drop-off</div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4 pt-4 border-t border-rose-950/60 animate-on-scroll delay-100">
+                    <div className="grid grid-cols-2 gap-4 pt-4 border-t border-rose-950/60">
                       <div>
                         <div className="text-lg font-bold text-rose-400">41/100</div>
                         <div className="text-[11px] text-[#8A919E]">PageSpeed Score</div>
@@ -58,25 +129,46 @@ export default function BeforeAfterSection() {
                     </div>
                   </div>
 
-                  <div className="text-left text-[11px] font-mono text-[#8A919E] mt-8 md:mt-0">
+                  <div className="text-left text-[11px] font-mono text-[#8A919E] mt-6">
                     Heavy Page Builders &bull; Uncached DB Queries &bull; Fragile Plugins
                   </div>
                 </div>
 
                 {/* Right Side: SAKSHAM Clean Build */}
                 <div className="bg-[#16181D] p-6 sm:p-10 flex flex-col justify-between">
-                  <div className="flex justify-start md:justify-end">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`text-[11px] font-mono ${
+                        sakshamDone ? 'text-emerald-400 font-semibold' : 'text-[#4cd7f6]'
+                      }`}
+                    >
+                      {sakshamDone ? '✓ Interactive at 0.4s' : `${(elapsedMs / 1000).toFixed(2)}s...`}
+                    </span>
                     <span className="px-3 py-1 rounded bg-[#276375]/30 text-[#4cd7f6] border border-[#276375]/50 text-xs font-mono font-medium">
                       SAKSHAM Clean Architecture
                     </span>
                   </div>
 
-                  <div className="max-w-md md:ml-auto text-left md:text-right space-y-4 font-mono mt-8 md:mt-0">
+                  {/* Interactive Progress Bar (Done in 0.4s!) */}
+                  <div className="mt-6">
+                    <div className="flex justify-between text-[11px] font-mono text-[#8A919E] mb-1.5">
+                      <span>Render Progress</span>
+                      <span className="text-emerald-400">{sakshamPct}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-[#2A2D35] overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#4cd7f6] to-emerald-400 transition-[width] duration-75"
+                        style={{ width: `${sakshamPct}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="max-w-md md:ml-auto text-left md:text-right space-y-4 font-mono mt-6">
                     <div>
                       <div className="text-4xl sm:text-5xl font-bold text-emerald-400">0.4s</div>
                       <div className="text-xs text-[#8A919E] mt-0.5">Sub-second First Contentful Paint</div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#2A2D35] animate-on-scroll delay-100">
+                    <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#2A2D35]">
                       <div>
                         <div className="text-lg font-bold text-emerald-400">99/100</div>
                         <div className="text-[11px] text-[#8A919E]">PageSpeed Score</div>
@@ -91,7 +183,7 @@ export default function BeforeAfterSection() {
                     </div>
                   </div>
 
-                  <div className="text-left md:text-right text-[11px] font-mono text-[#8A919E] mt-8 md:mt-0">
+                  <div className="text-left md:text-right text-[11px] font-mono text-[#8A919E] mt-6">
                     React &bull; Three.js / Next.js &bull; Tailwind v4 &bull; Webhooks
                   </div>
                 </div>

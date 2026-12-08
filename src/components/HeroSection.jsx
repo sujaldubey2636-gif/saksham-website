@@ -39,6 +39,7 @@ const TRUST_FEATURES = {
 
 export default function HeroSection() {
   const [activeFeature, setActiveFeature] = useState(null);
+  const [calmMode, setCalmMode] = useState(false);
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -56,6 +57,7 @@ export default function HeroSection() {
         <Suspense fallback={<div className="w-full h-full bg-[#121316]" />}>
           <HeroScene3D
             activeFeature={activeFeature}
+            calmMode={calmMode}
             onSelectFeature={(key) => setActiveFeature((prev) => (prev === key ? null : key))}
           />
         </Suspense>
@@ -296,8 +298,27 @@ export default function HeroSection() {
               </div>
             </Card3D>
 
-            <div className="mt-2.5 flex items-center justify-between px-1 text-[10px] font-mono text-[#8A919E]">
-              <span>Drag sky to spin Sun &bull; Click orbiting pills to inspect</span>
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] font-mono text-[#8A919E]">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
+                  className="px-2 py-1 rounded bg-[#1A1C21] border border-[#2A2D35] hover:border-[#ffcf70]/60 text-[#ffcf70] transition-colors cursor-pointer"
+                >
+                  Pulse Flare &#9889;
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCalmMode((prev) => !prev)}
+                  className={`px-2 py-1 rounded border transition-colors cursor-pointer ${
+                    calmMode
+                      ? 'bg-[#4cd7f6]/15 border-[#4cd7f6]/50 text-[#4cd7f6]'
+                      : 'bg-[#1A1C21] border-[#2A2D35] hover:border-[#8A919E] text-[#8A919E]'
+                  }`}
+                >
+                  {calmMode ? 'Calm Orbit: On' : 'Calm Orbit'}
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => scrollToSection('work-section')}

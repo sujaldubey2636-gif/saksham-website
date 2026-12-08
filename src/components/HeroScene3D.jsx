@@ -5,10 +5,15 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
+export default function HeroScene3D({
+  activeFeature = null,
+  onSelectFeature,
+  calmMode = false,
+}) {
   const containerRef = useRef(null);
   const activeFeatureRef = useRef(activeFeature);
   const onSelectFeatureRef = useRef(onSelectFeature);
+  const calmModeRef = useRef(calmMode);
 
   useEffect(() => {
     activeFeatureRef.current = activeFeature;
@@ -19,12 +24,17 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
   }, [onSelectFeature]);
 
   useEffect(() => {
+    calmModeRef.current = calmMode;
+  }, [calmMode]);
+
+  useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isSmallScreen = window.innerWidth < 768;
-    const lowCores = typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+    const lowCores =
+      typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
     const isLowPowerDevice = isSmallScreen || lowCores || prefersReducedMotion;
 
     let renderer;
@@ -43,18 +53,18 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 300);
-    camera.position.set(0, 2.5, 34);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 300);
+    camera.position.set(0, 2.2, 34);
     camera.lookAt(0, 0, 0);
 
     const dpr = Math.min(window.devicePixelRatio || 1, isLowPowerDevice ? 1.25 : 1.75);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
-    // Selective HDR Bloom only on capable non-reduced-motion devices for locked 60 FPS
+    // Adaptive Selective HDR Bloom
     let composer = null;
     if (!isLowPowerDevice) {
       try {
@@ -62,12 +72,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         const renderPass = new RenderPass(scene, camera);
         composer.addPass(renderPass);
 
-        const bloomPass = new UnrealBloomPass(
-          new THREE.Vector2(width, height),
-          0.48,
-          0.42,
-          0.72
-        );
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.45, 0.42, 0.74);
         composer.addPass(bloomPass);
 
         const outputPass = new OutputPass();
@@ -97,7 +102,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     scene.add(rimLight);
 
     // =========================================================
-    // 2. 100% GPU-DRIVEN 3D HORIZON GRID & WAVE PARTICLES
+    // 2. GPU-DRIVEN STEADY HORIZON WAVE GRID
     // =========================================================
     const COLOR_GOLD = new THREE.Color(0xffd06b);
     const COLOR_AMBER = new THREE.Color(0xe58e26);
@@ -117,7 +122,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       for (let iy = 0; iy < rows; iy++) {
         const x = (ix - cols / 2) * separation;
         const z = (iy - rows / 2) * separation - 6;
-        const baseY = Math.sin(ix * 0.25) * 1.1 + Math.cos(iy * 0.25) * 1.1 - 8.2;
+        const baseY = Math.sin(ix * 0.25) * 0.9 + Math.cos(iy * 0.25) * 0.9 - 8.2;
 
         positions[pIdx * 3] = x;
         positions[pIdx * 3 + 1] = baseY;
@@ -153,7 +158,8 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       uShockCenter: { value: new THREE.Vector2(7.5, 0) },
       uShockRadius: { value: 0 },
       uShockStrength: { value: 0 },
-      uPointSize: { value: isSmallScreen ? 11.0 : 14.0 },
+      uPointSize: { value: isSmallScreen ? 10.5 : 13.5 },
+      uAccentColor: { value: new THREE.Color(0xe58e26) },
     };
 
     const sharedWaveVertexShader = `
@@ -170,16 +176,16 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         vColor = aColor;
         vec3 pos = position;
 
-        float w1 = sin(pos.x * 0.13 + uWaveTime) * 1.45;
-        float w2 = cos(pos.z * 0.12 + uWaveTime * 0.8) * 1.45;
-        float w3 = sin((pos.x + pos.z) * 0.075 + uWaveTime * 0.75) * 0.85;
+        float w1 = sin(pos.x * 0.13 + uWaveTime) * 1.15;
+        float w2 = cos(pos.z * 0.12 + uWaveTime * 0.8) * 1.15;
+        float w3 = sin((pos.x + pos.z) * 0.075 + uWaveTime * 0.75) * 0.65;
 
         float mDist = distance(pos.xz, uMouseWorld);
-        float mRipple = mDist < 12.0 ? -(12.0 - mDist) * 0.18 : 0.0;
+        float mRipple = mDist < 12.0 ? -(12.0 - mDist) * 0.14 : 0.0;
 
         float swDist = abs(distance(pos.xz, uShockCenter) - uShockRadius);
         float swRipple = (uShockStrength > 0.001 && swDist < 4.5)
-          ? sin(((4.5 - swDist) * 3.14159265) / 4.5) * 3.8 * uShockStrength
+          ? sin(((4.5 - swDist) * 3.14159265) / 4.5) * 3.4 * uShockStrength
           : 0.0;
 
         pos.y += w1 + w2 + w3 + mRipple + swRipple;
@@ -196,13 +202,15 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       depthWrite: false,
       vertexShader: sharedWaveVertexShader,
       fragmentShader: `
+        uniform vec3 uAccentColor;
         varying vec3 vColor;
         void main() {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
           float glow = pow(1.0 - d * 2.0, 1.8);
-          vec3 col = mix(vColor, vec3(1.0, 0.96, 0.85), glow * 0.45);
-          gl_FragColor = vec4(col, glow * 0.85);
+          vec3 tinted = mix(vColor, uAccentColor, 0.28);
+          vec3 col = mix(tinted, vec3(1.0, 0.97, 0.88), glow * 0.42);
+          gl_FragColor = vec4(col, glow * 0.84);
         }
       `,
     });
@@ -230,9 +238,10 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       depthWrite: false,
       vertexShader: sharedWaveVertexShader,
       fragmentShader: `
+        uniform vec3 uAccentColor;
         varying vec3 vColor;
         void main() {
-          gl_FragColor = vec4(mix(vColor, vec3(0.90, 0.56, 0.15), 0.35), 0.14);
+          gl_FragColor = vec4(mix(vColor, uAccentColor, 0.4), 0.13);
         }
       `,
     });
@@ -241,9 +250,9 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     scene.add(waveLines);
 
     // =========================================================
-    // 3. DEEP-SPACE STARFIELD
+    // 3. CALM DEEP-SPACE STARFIELD
     // =========================================================
-    const bgStarCount = isSmallScreen ? 280 : 620;
+    const bgStarCount = isSmallScreen ? 260 : 560;
     const bgStarGeo = new THREE.BufferGeometry();
     const bgStarPos = new Float32Array(bgStarCount * 3);
     for (let i = 0; i < bgStarCount * 3; i += 3) {
@@ -254,9 +263,9 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     bgStarGeo.setAttribute('position', new THREE.BufferAttribute(bgStarPos, 3));
     const bgStarMat = new THREE.PointsMaterial({
       color: 0xffe8bf,
-      size: 0.16,
+      size: 0.15,
       transparent: true,
-      opacity: 0.4,
+      opacity: 0.36,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -264,11 +273,10 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     scene.add(bgStarMesh);
 
     // =========================================================
-    // 4. RADIANT 3D GLOWING SUN + INTERACTIVE TRUST NODES
+    // 4. STEADY PRECISION 3D GLOWING SUN & EQUATORIAL DIAL
     // =========================================================
     const sunGroup = new THREE.Group();
     const basePosition = new THREE.Vector3(7.5, 2.0, 0);
-    const floatRange = new THREE.Vector3(0.28, 0.3, 0.18);
     sunGroup.position.copy(basePosition);
     scene.add(sunGroup);
 
@@ -287,9 +295,9 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     };
 
     const coronaBloomTex = createCrispHaloTex([
-      [0.0, 'rgba(255, 245, 200, 0.72)'],
-      [0.3, 'rgba(255, 185, 65, 0.42)'],
-      [0.6, 'rgba(229, 130, 28, 0.1)'],
+      [0.0, 'rgba(255, 246, 210, 0.68)'],
+      [0.3, 'rgba(255, 185, 65, 0.38)'],
+      [0.62, 'rgba(229, 130, 28, 0.09)'],
       [1.0, 'rgba(0, 0, 0, 0)'],
     ]);
     const coronaBloomMat = new THREE.SpriteMaterial({
@@ -299,7 +307,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       depthWrite: false,
     });
     const coronaBloomSprite = new THREE.Sprite(coronaBloomMat);
-    coronaBloomSprite.scale.set(12.2, 12.2, 1);
+    coronaBloomSprite.scale.set(11.8, 11.8, 1);
     sunGroup.add(coronaBloomSprite);
 
     const sunUniforms = {
@@ -307,7 +315,8 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       uIntensity: { value: 1.0 },
     };
 
-    const raysGeo = new THREE.PlaneGeometry(15.5, 15.5);
+    // Volumetric Rays behind core
+    const raysGeo = new THREE.PlaneGeometry(15.0, 15.0);
     const raysMat = new THREE.ShaderMaterial({
       uniforms: sunUniforms,
       transparent: true,
@@ -330,12 +339,12 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
           float r = length(centered);
           float angle = atan(centered.y, centered.x);
 
-          float rays1 = pow(max(0.0, sin(angle * 12.0 + uTime * 0.18)), 6.0);
-          float rays2 = pow(max(0.0, cos(angle * 7.0 - uTime * 0.12)), 5.0);
+          float rays1 = pow(max(0.0, sin(angle * 12.0 + uTime * 0.14)), 6.0);
+          float rays2 = pow(max(0.0, cos(angle * 7.0 - uTime * 0.10)), 5.0);
           float streak = (rays1 * 0.65 + rays2 * 0.45);
 
           float radialMask = smoothstep(0.5, 0.16, r) * smoothstep(0.11, 0.21, r);
-          float alpha = streak * radialMask * 0.42 * uIntensity;
+          float alpha = streak * radialMask * 0.38 * uIntensity;
 
           vec3 col = mix(vec3(0.95, 0.55, 0.12), vec3(1.0, 0.90, 0.52), rays1);
           gl_FragColor = vec4(col, alpha);
@@ -346,7 +355,8 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     raysMesh.position.z = -0.35;
     sunGroup.add(raysMesh);
 
-    const sunSurfaceGeo = new THREE.SphereGeometry(3.25, isSmallScreen ? 40 : 64, isSmallScreen ? 40 : 64);
+    // Incandescent Solar Sphere
+    const sunSurfaceGeo = new THREE.SphereGeometry(3.2, isSmallScreen ? 40 : 64, isSmallScreen ? 40 : 64);
     const sunSurfaceMat = new THREE.ShaderMaterial({
       uniforms: sunUniforms,
       vertexShader: `
@@ -374,9 +384,9 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         }
 
         float solarPlasma(vec3 p) {
-          float g1 = gyroid(p * 1.9 + vec3(uTime * 0.32, -uTime * 0.22, uTime * 0.18));
-          float g2 = gyroid(p * 3.9 - vec3(uTime * 0.45, uTime * 0.28, -uTime * 0.36));
-          float g3 = gyroid(p * 7.4 + vec3(-uTime * 0.5, uTime * 0.4, uTime * 0.25));
+          float g1 = gyroid(p * 1.9 + vec3(uTime * 0.26, -uTime * 0.18, uTime * 0.15));
+          float g2 = gyroid(p * 3.9 - vec3(uTime * 0.38, uTime * 0.24, -uTime * 0.28));
+          float g3 = gyroid(p * 7.4 + vec3(-uTime * 0.4, uTime * 0.32, uTime * 0.2));
           return g1 * 0.52 + g2 * 0.32 + g3 * 0.16;
         }
 
@@ -404,7 +414,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     const sunSurfaceMesh = new THREE.Mesh(sunSurfaceGeo, sunSurfaceMat);
     sunGroup.add(sunSurfaceMesh);
 
-    const coronaShellGeo = new THREE.SphereGeometry(3.62, isSmallScreen ? 36 : 56, isSmallScreen ? 36 : 56);
+    const coronaShellGeo = new THREE.SphereGeometry(3.56, isSmallScreen ? 36 : 56, isSmallScreen ? 36 : 56);
     const coronaShellMat = new THREE.ShaderMaterial({
       uniforms: sunUniforms,
       transparent: true,
@@ -430,37 +440,37 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         void main() {
           float rim = pow(clamp(0.72 - dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0), 3.0);
           vec3 glow = mix(vec3(0.95, 0.46, 0.08), vec3(1.0, 0.92, 0.58), rim);
-          gl_FragColor = vec4(glow * uIntensity, rim * 0.88);
+          gl_FragColor = vec4(glow * uIntensity, rim * 0.86);
         }
       `,
     });
     const coronaShellMesh = new THREE.Mesh(coronaShellGeo, coronaShellMat);
     sunGroup.add(coronaShellMesh);
 
-    // 3D Solar Prominence Flare Loops
+    // 3D Magnetic Solar Flare Arcs
     const flareLoops = [];
     const flareGeos = [];
     const flareMats = [];
     const flareConfigs = [
-      { startAngle: 0.4, span: 1.05, height: 4.35, tiltX: 0.35, tiltZ: 0.5, color: 0xffb84d },
-      { startAngle: 2.5, span: 0.95, height: 4.15, tiltX: -0.45, tiltZ: -0.35, color: 0xffd275 },
-      { startAngle: 4.4, span: 1.0, height: 4.25, tiltX: 0.55, tiltZ: -0.6, color: 0xe58e26 },
+      { startAngle: 0.4, span: 1.05, height: 4.25, tiltX: 0.35, tiltZ: 0.5, color: 0xffb84d },
+      { startAngle: 2.5, span: 0.95, height: 4.1, tiltX: -0.45, tiltZ: -0.35, color: 0xffd275 },
+      { startAngle: 4.4, span: 1.0, height: 4.18, tiltX: 0.55, tiltZ: -0.6, color: 0xe58e26 },
     ];
 
     flareConfigs.forEach((cfg) => {
-      const rCore = 3.15;
+      const rCore = 3.1;
       const p0 = new THREE.Vector3(Math.cos(cfg.startAngle) * rCore, Math.sin(cfg.startAngle) * rCore, 0);
       const midAngle = cfg.startAngle + cfg.span * 0.5;
-      const pMid = new THREE.Vector3(Math.cos(midAngle) * cfg.height, Math.sin(midAngle) * cfg.height, 0.55);
+      const pMid = new THREE.Vector3(Math.cos(midAngle) * cfg.height, Math.sin(midAngle) * cfg.height, 0.5);
       const endAngle = cfg.startAngle + cfg.span;
       const p2 = new THREE.Vector3(Math.cos(endAngle) * rCore, Math.sin(endAngle) * rCore, 0);
 
       const curve = new THREE.QuadraticBezierCurve3(p0, pMid, p2);
-      const tGeo = new THREE.TubeGeometry(curve, 28, 0.045, 8, false);
+      const tGeo = new THREE.TubeGeometry(curve, 28, 0.04, 8, false);
       const tMat = new THREE.MeshBasicMaterial({
         color: cfg.color,
         transparent: true,
-        opacity: 0.65,
+        opacity: 0.62,
         blending: THREE.AdditiveBlending,
       });
       const flareMesh = new THREE.Mesh(tGeo, tMat);
@@ -471,89 +481,70 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       flareLoops.push(flareMesh);
     });
 
-    // Precision Orbital Rings
-    const orbitSystem = new THREE.Group();
-    sunGroup.add(orbitSystem);
+    // =========================================================
+    // 5. STEADY TILTED CHRONOMETER ORBIT RING (NO CROSSING CHAOS)
+    // =========================================================
+    const orbitTiltGroup = new THREE.Group();
+    // Classic steady planetary tilt: tilted subtly forward so satellites orbit crisply
+    orbitTiltGroup.rotation.set(Math.PI * 0.39, -Math.PI * 0.08, Math.PI * 0.05);
+    sunGroup.add(orbitTiltGroup);
 
-    const goldRingGeo = new THREE.TorusGeometry(4.85, 0.042, 16, 128);
+    // Primary Golden Ring
+    const mainOrbitRadius = 6.35;
+    const goldRingGeo = new THREE.TorusGeometry(mainOrbitRadius, 0.036, 16, 140);
     const goldRingMat = new THREE.MeshStandardMaterial({
       color: 0xffd070,
       emissive: 0xe58e26,
-      emissiveIntensity: 0.8,
+      emissiveIntensity: 0.72,
       metalness: 0.85,
-      roughness: 0.15,
+      roughness: 0.16,
     });
     const goldRing = new THREE.Mesh(goldRingGeo, goldRingMat);
-    goldRing.rotation.set(Math.PI / 2.6, Math.PI / 7, 0);
-    orbitSystem.add(goldRing);
+    orbitTiltGroup.add(goldRing);
 
-    const cyanRingGeo = new THREE.TorusGeometry(5.95, 0.032, 16, 128);
+    // Subtle Inner Cyan Accent Track
+    const cyanRingGeo = new THREE.TorusGeometry(4.75, 0.024, 14, 128);
     const cyanRingMat = new THREE.MeshStandardMaterial({
       color: 0x4cd7f6,
       emissive: 0x4cd7f6,
-      emissiveIntensity: 0.75,
+      emissiveIntensity: 0.55,
       metalness: 0.75,
       roughness: 0.2,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.68,
     });
     const cyanRing = new THREE.Mesh(cyanRingGeo, cyanRingMat);
-    cyanRing.rotation.set(-Math.PI / 3.1, Math.PI / 10, Math.PI / 6);
-    orbitSystem.add(cyanRing);
+    cyanRing.rotation.set(0.25, -0.3, 0);
+    sunGroup.add(cyanRing);
 
-    const emeraldRingGeo = new THREE.TorusGeometry(7.05, 0.025, 12, 128);
-    const emeraldRingMat = new THREE.MeshBasicMaterial({
-      color: 0x10b981,
+    // Swiss Precision Degree Dial Ticks around main equatorial ring
+    const tickCount = 48;
+    const tickPositions = new Float32Array(tickCount * 2 * 3);
+    for (let i = 0; i < tickCount; i++) {
+      const angle = (i / tickCount) * Math.PI * 2;
+      const isMajor = i % 4 === 0;
+      const rIn = mainOrbitRadius + 0.18;
+      const rOut = rIn + (isMajor ? 0.34 : 0.16);
+      tickPositions[i * 6] = Math.cos(angle) * rIn;
+      tickPositions[i * 6 + 1] = Math.sin(angle) * rIn;
+      tickPositions[i * 6 + 2] = 0;
+      tickPositions[i * 6 + 3] = Math.cos(angle) * rOut;
+      tickPositions[i * 6 + 4] = Math.sin(angle) * rOut;
+      tickPositions[i * 6 + 5] = 0;
+    }
+    const dialGeo = new THREE.BufferGeometry();
+    dialGeo.setAttribute('position', new THREE.BufferAttribute(tickPositions, 3));
+    const dialMat = new THREE.LineBasicMaterial({
+      color: 0xffcf70,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.32,
       blending: THREE.AdditiveBlending,
     });
-    const emeraldRing = new THREE.Mesh(emeraldRingGeo, emeraldRingMat);
-    emeraldRing.rotation.set(Math.PI / 2.1, -Math.PI / 5, 0);
-    orbitSystem.add(emeraldRing);
+    const dialTicks = new THREE.LineSegments(dialGeo, dialMat);
+    orbitTiltGroup.add(dialTicks);
 
-    // Clickable Orbiting Micro-Planets
+    // 3 Evenly Spaced (120°) Steady Satellites + Sharp Labels on Equatorial Track
     const clickableObjects = [];
-    const planetSpecs = [
-      { key: 'github', ringRadius: 4.85, tilt: goldRing.rotation, size: 0.28, color: 0xffd166, emissive: 0xe58e26, speed: 0.45, offset: 0.5 },
-      { key: 'demos', ringRadius: 5.95, tilt: cyanRing.rotation, size: 0.26, color: 0x4cd7f6, emissive: 0x4cd7f6, speed: 0.32, offset: 2.6 },
-      { key: 'speed', ringRadius: 7.05, tilt: emeraldRing.rotation, size: 0.24, color: 0x10b981, emissive: 0x10b981, speed: 0.24, offset: 4.4 },
-    ];
-
-    const planetMeshes = [];
-    const planetGeos = [];
-    const planetMats = [];
-
-    planetSpecs.forEach((spec) => {
-      const track = new THREE.Group();
-      track.rotation.copy(spec.tilt);
-      orbitSystem.add(track);
-
-      const pGeo = new THREE.SphereGeometry(spec.size, 24, 24);
-      const pMat = new THREE.MeshStandardMaterial({
-        color: spec.color,
-        emissive: spec.emissive,
-        emissiveIntensity: 1.0,
-        metalness: 0.5,
-        roughness: 0.15,
-      });
-      const mesh = new THREE.Mesh(pGeo, pMat);
-      mesh.userData.featureKey = spec.key;
-      track.add(mesh);
-      clickableObjects.push(mesh);
-
-      planetGeos.push(pGeo);
-      planetMats.push(pMat);
-      planetMeshes.push({ key: spec.key, mesh, mat: pMat, radius: spec.ringRadius, speed: spec.speed, angle: spec.offset });
-    });
-
-    // Clickable High-DPI Trust Pills
-    const nodeLabels = [
-      { key: 'github', text: 'Day-1 GitHub', color: '#ffcf70' },
-      { key: 'speed', text: '99+ Speed', color: '#10b981' },
-      { key: 'demos', text: '3-Day Demos', color: '#4cd7f6' },
-    ];
-
     const createdNodeTextures = [];
     const createdNodeMaterials = [];
 
@@ -592,54 +583,62 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       });
       createdNodeMaterials.push(sMat);
       const sprite = new THREE.Sprite(sMat);
-      sprite.scale.set(3.2, 0.8, 1);
+      sprite.scale.set(3.15, 0.78, 1);
       return sprite;
     };
 
-    const orbitRadius = 7.45;
-    const orbitNodes = [];
-    const nodeAxes = [
-      new THREE.Vector3(0.4, 1.0, 0.35).normalize(),
-      new THREE.Vector3(-0.35, 1.0, -0.3).normalize(),
-      new THREE.Vector3(0.2, 1.0, 0.65).normalize(),
+    const satelliteSpecs = [
+      { key: 'github', text: 'Day-1 GitHub', hex: '#ffcf70', color: 0xffd166, emissive: 0xe58e26, offset: 0 },
+      { key: 'demos', text: '3-Day Demos', hex: '#4cd7f6', color: 0x4cd7f6, emissive: 0x4cd7f6, offset: (Math.PI * 2) / 3 },
+      { key: 'speed', text: '99+ Speed', hex: '#10b981', color: 0x10b981, emissive: 0x10b981, offset: (Math.PI * 4) / 3 },
     ];
 
-    nodeLabels.forEach((item, index) => {
-      const sprite = createSharpNodeSprite(item.text, item.color);
-      sprite.userData.featureKey = item.key;
-      clickableObjects.push(sprite);
+    const satellites = [];
+    const satGeos = [];
+    const satMats = [];
 
-      const angle = (index / nodeLabels.length) * Math.PI * 2;
-      const speed = 0.2 + index * 0.035;
-      const axis = nodeAxes[index];
+    satelliteSpecs.forEach((spec) => {
+      const pGeo = new THREE.SphereGeometry(0.28, 24, 24);
+      const pMat = new THREE.MeshStandardMaterial({
+        color: spec.color,
+        emissive: spec.emissive,
+        emissiveIntensity: 1.0,
+        metalness: 0.55,
+        roughness: 0.18,
+      });
+      const mesh = new THREE.Mesh(pGeo, pMat);
+      mesh.userData.featureKey = spec.key;
 
-      const arbitrary = new THREE.Vector3(1, 0, 0);
-      const startVec = new THREE.Vector3().crossVectors(axis, arbitrary).normalize();
+      const sprite = createSharpNodeSprite(spec.text, spec.hex);
+      sprite.userData.featureKey = spec.key;
 
-      sunGroup.add(sprite);
-      orbitNodes.push({
-        key: item.key,
+      orbitTiltGroup.add(mesh);
+      orbitTiltGroup.add(sprite);
+      clickableObjects.push(mesh, sprite);
+
+      satGeos.push(pGeo);
+      satMats.push(pMat);
+      satellites.push({
+        key: spec.key,
+        accentColor: new THREE.Color(spec.color),
+        mesh,
+        mat: pMat,
         sprite,
-        angle,
-        speed,
-        axis,
-        startVec,
-        originalRadius: orbitRadius,
-        currentRadius: orbitRadius,
+        baseOffset: spec.offset,
         currentScale: 1.0,
       });
     });
 
-    // GPU-Driven Golden Ember Dust (Zero per-frame CPU buffer re-uploads)
-    const emberCount = isSmallScreen ? 64 : 110;
+    // GPU-Driven Golden Ember Dust
+    const emberCount = isSmallScreen ? 60 : 100;
     const emberGeo = new THREE.BufferGeometry();
     const emberDummyPos = new Float32Array(emberCount * 3);
     const emberOrbitData = new Float32Array(emberCount * 4);
     for (let i = 0; i < emberCount; i++) {
-      emberOrbitData[i * 4] = 4.1 + Math.random() * 3.8; // radius
-      emberOrbitData[i * 4 + 1] = Math.random() * Math.PI * 2; // theta
-      emberOrbitData[i * 4 + 2] = Math.acos(Math.random() * 2 - 1); // phi
-      emberOrbitData[i * 4 + 3] = 0.2 + Math.random() * 0.32; // angular speed
+      emberOrbitData[i * 4] = 4.0 + Math.random() * 3.5;
+      emberOrbitData[i * 4 + 1] = Math.random() * Math.PI * 2;
+      emberOrbitData[i * 4 + 2] = Math.acos(Math.random() * 2 - 1);
+      emberOrbitData[i * 4 + 3] = 0.14 + Math.random() * 0.22;
     }
     emberGeo.setAttribute('position', new THREE.BufferAttribute(emberDummyPos, 3));
     emberGeo.setAttribute('aOrbit', new THREE.BufferAttribute(emberOrbitData, 4));
@@ -653,7 +652,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         attribute vec4 aOrbit;
 
         void main() {
-          float r = aOrbit.x + sin(uTime * 1.6 + aOrbit.y) * 0.28;
+          float r = aOrbit.x + sin(uTime * 1.4 + aOrbit.y) * 0.2;
           float t = aOrbit.y + uTime * aOrbit.w;
           float phi = aOrbit.z;
 
@@ -663,7 +662,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
             r * cos(phi)
           );
           vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-          gl_PointSize = 11.0 * (24.0 / max(1.0, -mvPosition.z));
+          gl_PointSize = 10.0 * (24.0 / max(1.0, -mvPosition.z));
           gl_Position = projectionMatrix * mvPosition;
         }
       `,
@@ -672,7 +671,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
           float glow = pow(1.0 - d * 2.0, 2.0);
-          gl_FragColor = vec4(1.0, 0.85, 0.48, glow * 0.9);
+          gl_FragColor = vec4(1.0, 0.85, 0.48, glow * 0.85);
         }
       `,
     });
@@ -697,12 +696,25 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
 
     let isHyperdrive = false;
     let hyperdriveSpeed = 1.0;
+
+    const triggerPulse = () => {
+      shockwaveActive = true;
+      shockwaveScale = 0.8;
+      waveUniforms.uShockRadius.value = 0;
+      waveUniforms.uShockStrength.value = 0.95;
+      shockwaveMesh.scale.setScalar(0.8);
+      shockwaveMat.opacity = 0.95;
+    };
+
     window.triggerHyperdrive = (state) => {
       isHyperdrive = state;
     };
+    window.triggerSolarPulse = () => {
+      triggerPulse();
+    };
 
     // =========================================================
-    // 5. RAYCASTER CLICK/HOVER + DRAG-TO-ORBIT PHYSICS
+    // 6. STEADY INTERACTION: HOVER PAUSE + FOCUS-LOCK + GENTLE DRAG
     // =========================================================
     const raycaster = new THREE.Raycaster();
     const pointerVec = new THREE.Vector2();
@@ -717,21 +729,12 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     let pointerStartX = 0;
     let pointerStartY = 0;
     let pointerMoveDistance = 0;
-    const orbitSpin = { x: 0.0005, y: 0.002 };
+
+    // Equatorial orbital phase (steady smooth sweep, or smoothly locks selected node front-center)
+    let orbitalPhase = -Math.PI * 0.35;
+    let manualTiltX = Math.PI * 0.39;
     let normalizedMouseX = 0;
     let normalizedMouseY = 0;
-
-    const triggerPulse = () => {
-      shockwaveActive = true;
-      shockwaveScale = 0.8;
-      waveUniforms.uShockRadius.value = 0;
-      waveUniforms.uShockStrength.value = 0.95;
-      shockwaveMesh.scale.setScalar(0.8);
-      shockwaveMat.opacity = 0.95;
-      orbitNodes.forEach((node) => {
-        node.currentRadius = node.originalRadius * 1.16;
-      });
-    };
 
     const runRaycastAt = (clientX, clientY) => {
       const rect = container.getBoundingClientRect();
@@ -767,8 +770,8 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         const deltaX = clientX - pointerStartX;
         const deltaY = clientY - pointerStartY;
         pointerMoveDistance += Math.hypot(clientX - pointerDownX, clientY - pointerDownY);
-        orbitSpin.y = deltaX * 0.005;
-        orbitSpin.x = deltaY * 0.005;
+        orbitalPhase += deltaX * 0.006;
+        manualTiltX = THREE.MathUtils.clamp(manualTiltX + deltaY * 0.004, Math.PI * 0.22, Math.PI * 0.48);
         pointerStartX = clientX;
         pointerStartY = clientY;
       } else {
@@ -804,7 +807,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // =========================================================
-    // 6. SMOOTH 60FPS ANIMATION LOOP
+    // 7. STEADY 60FPS ANIMATION LOOP
     // =========================================================
     let animationFrameId;
     let customTime = 0;
@@ -817,8 +820,8 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       return d;
     };
 
-    const tempNodePos = new THREE.Vector3();
-    const baseCameraPos = new THREE.Vector3(0, 2.5, 34);
+    const baseCameraPos = new THREE.Vector3(0, 2.2, 34);
+    const defaultAccentColor = new THREE.Color(0xe58e26);
     let isVisible = true;
 
     const observer = new IntersectionObserver(
@@ -834,7 +837,6 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       const rawDelta = getDelta();
       if (document.hidden || !isVisible) return;
 
-      // Run hover raycast at most once per animation frame when pointer moved
       if (hoverCheckDirty && !isDragging) {
         hoverCheckDirty = false;
         const hitKey = runRaycastAt(lastClientX, lastClientY);
@@ -845,9 +847,10 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       }
 
       const delta = Math.min(rawDelta, 0.04);
-      hyperdriveSpeed = THREE.MathUtils.lerp(hyperdriveSpeed, isHyperdrive ? 2.4 : 1.0, 0.07);
+      const calmFactor = calmModeRef.current ? 0.35 : 1.0;
+      hyperdriveSpeed = THREE.MathUtils.lerp(hyperdriveSpeed, isHyperdrive ? 2.1 : 1.0, 0.07);
 
-      const motionFactor = prefersReducedMotion ? 0.25 : 1.0;
+      const motionFactor = (prefersReducedMotion ? 0.25 : 1.0) * calmFactor;
       const activeDelta = delta * motionFactor;
       customTime += activeDelta;
       const elapsedTime = customTime;
@@ -855,77 +858,85 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       raysMesh.quaternion.copy(camera.quaternion);
 
       sunUniforms.uTime.value = elapsedTime * hyperdriveSpeed;
-      const targetIntensity = isHyperdrive ? 1.25 : hoveredFeatureKey ? 1.15 : 1.04 + Math.sin(elapsedTime * 1.5) * 0.04;
+      const targetIntensity = isHyperdrive ? 1.24 : hoveredFeatureKey ? 1.14 : 1.03 + Math.sin(elapsedTime * 1.4) * 0.03;
       sunUniforms.uIntensity.value = THREE.MathUtils.lerp(sunUniforms.uIntensity.value, targetIntensity, 0.08);
 
-      const haloPulse = 1 + Math.sin(elapsedTime * 1.4) * 0.04 + (isHyperdrive ? 0.12 : 0);
-      coronaBloomSprite.scale.setScalar(12.2 * haloPulse);
+      const haloPulse = 1 + Math.sin(elapsedTime * 1.3) * 0.03 + (isHyperdrive ? 0.1 : 0);
+      coronaBloomSprite.scale.setScalar(11.8 * haloPulse);
       sunPointLight.intensity = 82 * haloPulse;
 
-      // Update lightweight wave GPU uniforms
-      waveUniforms.uWaveTime.value = elapsedTime * 0.65 * hyperdriveSpeed;
-      waveUniforms.uMouseWorld.value.set(normalizedMouseX * 26, normalizedMouseY * 26);
-
-      flareLoops.forEach((f, idxLoop) => {
-        const s = 1 + Math.sin(elapsedTime * 1.8 + idxLoop * 2.1) * 0.035;
-        f.scale.setScalar(s);
-      });
-
-      orbitSystem.rotation.y += orbitSpin.y * hyperdriveSpeed;
-      orbitSystem.rotation.x += orbitSpin.x * hyperdriveSpeed;
-      sunSurfaceMesh.rotation.y += 0.0028 * hyperdriveSpeed;
-
-      if (!isDragging) {
-        orbitSpin.x = THREE.MathUtils.lerp(orbitSpin.x, Math.sin(elapsedTime * 0.3) * 0.0008 * hyperdriveSpeed, 0.02);
-        orbitSpin.y = THREE.MathUtils.lerp(orbitSpin.y, 0.002 * hyperdriveSpeed, 0.02);
-      }
+      // Update wave shader uniforms & smooth focus accent color
+      waveUniforms.uWaveTime.value = elapsedTime * 0.55 * hyperdriveSpeed;
+      waveUniforms.uMouseWorld.value.set(normalizedMouseX * 22, normalizedMouseY * 22);
 
       const currentActive = activeFeatureRef.current;
+      const activeSat = satellites.find((s) => s.key === currentActive);
+      const targetWaveColor = activeSat ? activeSat.accentColor : defaultAccentColor;
+      waveUniforms.uAccentColor.value.lerp(targetWaveColor, 0.06);
 
-      for (let i = 0; i < planetMeshes.length; i++) {
-        const p = planetMeshes[i];
-        const isFocused = p.key === hoveredFeatureKey || p.key === currentActive;
-        const pauseFactor = p.key === hoveredFeatureKey ? 0.15 : 1.0;
-        p.angle += p.speed * activeDelta * hyperdriveSpeed * pauseFactor;
-        p.mesh.position.set(Math.cos(p.angle) * p.radius, Math.sin(p.angle) * p.radius, 0);
+      flareLoops.forEach((f, idxLoop) => {
+        f.scale.setScalar(1 + Math.sin(elapsedTime * 1.6 + idxLoop * 2.1) * 0.028);
+      });
 
-        const targetPlanetScale = isFocused ? 1.45 : 1.0;
-        p.mesh.scale.setScalar(THREE.MathUtils.lerp(p.mesh.scale.x, targetPlanetScale, 0.12));
-        p.mat.emissiveIntensity = isFocused ? 1.9 : 1.0;
-      }
+      sunSurfaceMesh.rotation.y += 0.002 * hyperdriveSpeed * calmFactor;
+      cyanRing.rotation.z += 0.0025 * hyperdriveSpeed * calmFactor;
+      dialTicks.rotation.z -= 0.0008 * calmFactor;
 
-      const scrollShift = Math.min(currentScrollY * 0.015, 14);
-      sunGroup.position.x = basePosition.x + Math.sin(elapsedTime * 0.4) * floatRange.x;
-      sunGroup.position.y = basePosition.y + Math.cos(elapsedTime * 0.35) * floatRange.y - scrollShift * 0.35;
-      sunGroup.position.z = basePosition.z + Math.sin(elapsedTime * 0.5) * floatRange.z - scrollShift * 0.2;
+      // Steady position (gentle vertical breathing only — zero horizontal drift!)
+      const scrollShift = Math.min(currentScrollY * 0.012, 12);
+      sunGroup.position.x = basePosition.x;
+      sunGroup.position.y = basePosition.y + Math.sin(elapsedTime * 0.7) * 0.14 - scrollShift * 0.3;
+      sunGroup.position.z = basePosition.z - scrollShift * 0.15;
       sunPointLight.position.copy(sunGroup.position);
       waveUniforms.uShockCenter.value.set(sunGroup.position.x, 0);
 
-      for (let n = 0; n < orbitNodes.length; n++) {
-        const node = orbitNodes[n];
-        const isFocused = node.key === hoveredFeatureKey || node.key === currentActive;
-        const speedMod = node.key === hoveredFeatureKey ? 0.1 : 1.0;
+      // Gentle tilt return when not dragging
+      if (!isDragging) {
+        orbitTiltGroup.rotation.x = THREE.MathUtils.lerp(orbitTiltGroup.rotation.x, manualTiltX, 0.06);
 
-        node.angle += node.speed * activeDelta * hyperdriveSpeed * speedMod;
-        node.currentRadius = THREE.MathUtils.lerp(node.currentRadius, node.originalRadius, 0.06);
-
-        const targetScale = node.key === hoveredFeatureKey ? 1.18 : node.key === currentActive ? 1.1 : 1.0;
-        node.currentScale = THREE.MathUtils.lerp(node.currentScale, targetScale, 0.12);
-        node.sprite.scale.set(3.2 * node.currentScale, 0.8 * node.currentScale, 1);
-        node.sprite.material.opacity = isFocused ? 1.0 : 0.86;
-
-        tempNodePos
-          .copy(node.startVec)
-          .applyAxisAngle(node.axis, node.angle)
-          .multiplyScalar(node.currentRadius);
-
-        node.sprite.position.copy(tempNodePos);
+        if (activeSat) {
+          // Focus-Lock: Smoothly glide selected satellite to the front-bottom angle (-PI/2)
+          const frontTarget = -Math.PI * 0.5 - activeSat.baseOffset;
+          const diff = Math.atan2(Math.sin(frontTarget - orbitalPhase), Math.cos(frontTarget - orbitalPhase));
+          orbitalPhase += diff * 0.075;
+        } else if (!hoveredFeatureKey) {
+          // Calm continuous equatorial orbit
+          orbitalPhase += activeDelta * 0.16 * hyperdriveSpeed;
+        }
+      } else {
+        orbitTiltGroup.rotation.x = manualTiltX;
       }
 
-      const targetCamX = baseCameraPos.x - normalizedMouseX * 2.5;
-      const targetCamY = baseCameraPos.y - normalizedMouseY * 1.8;
-      camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, 0.035);
-      camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, 0.035);
+      // Position all 3 satellites cleanly along the equatorial ring (never overlap!)
+      for (let i = 0; i < satellites.length; i++) {
+        const sat = satellites[i];
+        const a = orbitalPhase + sat.baseOffset;
+        const px = Math.cos(a) * mainOrbitRadius;
+        const py = Math.sin(a) * mainOrbitRadius;
+
+        sat.mesh.position.set(px, py, 0);
+        // Place pill cleanly just outward & slightly elevated above its planet sphere
+        sat.sprite.position.set(
+          Math.cos(a) * (mainOrbitRadius + 0.95),
+          Math.sin(a) * (mainOrbitRadius + 0.95),
+          0.65
+        );
+
+        const isFocused = sat.key === hoveredFeatureKey || sat.key === currentActive;
+        const targetScale = sat.key === hoveredFeatureKey ? 1.18 : sat.key === currentActive ? 1.14 : 1.0;
+        sat.currentScale = THREE.MathUtils.lerp(sat.currentScale, targetScale, 0.12);
+
+        sat.mesh.scale.setScalar(sat.key === hoveredFeatureKey || sat.key === currentActive ? 1.45 : 1.0);
+        sat.mat.emissiveIntensity = isFocused ? 2.0 : 1.0;
+        sat.sprite.scale.set(3.15 * sat.currentScale, 0.78 * sat.currentScale, 1);
+        sat.sprite.material.opacity = isFocused ? 1.0 : 0.88;
+      }
+
+      // Rock-steady subtle camera parallax (max ±0.9 units so UI never feels shaky)
+      const targetCamX = baseCameraPos.x - normalizedMouseX * 0.9;
+      const targetCamY = baseCameraPos.y - normalizedMouseY * 0.6;
+      camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, 0.04);
+      camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, 0.04);
       camera.lookAt(0, 0, 0);
 
       if (shockwaveActive) {
@@ -940,8 +951,8 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         }
       }
 
-      bgStarMesh.position.x = THREE.MathUtils.lerp(bgStarMesh.position.x, -normalizedMouseX * 4.5, 0.02);
-      bgStarMesh.position.y = THREE.MathUtils.lerp(bgStarMesh.position.y, normalizedMouseY * 4.5, 0.02);
+      bgStarMesh.position.x = THREE.MathUtils.lerp(bgStarMesh.position.x, -normalizedMouseX * 2.0, 0.02);
+      bgStarMesh.position.y = THREE.MathUtils.lerp(bgStarMesh.position.y, normalizedMouseY * 2.0, 0.02);
 
       if (composer) {
         composer.render();
@@ -960,7 +971,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
 
       camera.aspect = w / h;
       const zDist = w < 768 ? 38 : 34;
-      baseCameraPos.set(0, w < 768 ? 1.5 : 2.5, zDist);
+      baseCameraPos.set(0, w < 768 ? 1.4 : 2.2, zDist);
       camera.position.copy(baseCameraPos);
 
       const hHalf = Math.tan((camera.fov * Math.PI) / 360) * zDist;
@@ -968,12 +979,10 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
 
       if (w < 1024) {
         basePosition.set(0, hHalf * 0.56, 0);
-        floatRange.set(0.18, 0.2, 0.12);
-        sunGroup.scale.setScalar(w < 640 ? 0.66 : 0.82);
+        sunGroup.scale.setScalar(w < 640 ? 0.65 : 0.8);
       } else {
         basePosition.set(wHalf * 0.45, hHalf * 0.24, 0);
-        floatRange.set(0.28, 0.3, 0.18);
-        sunGroup.scale.setScalar(Math.min(1.16, Math.max(0.92, w / 1320)));
+        sunGroup.scale.setScalar(Math.min(1.14, Math.max(0.92, w / 1320)));
       }
 
       camera.updateProjectionMatrix();
@@ -995,6 +1004,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.triggerHyperdrive = undefined;
+      window.triggerSolarPulse = undefined;
       container.removeEventListener('mousedown', onPointerDown);
       window.removeEventListener('mousemove', onPointerMove);
       window.removeEventListener('mouseup', onPointerUp);
@@ -1013,16 +1023,16 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       scene.clear();
       [
         waveGeometry, waveLineGeo, bgStarGeo, raysGeo, sunSurfaceGeo, coronaShellGeo,
-        goldRingGeo, cyanRingGeo, emeraldRingGeo, emberGeo, shockwaveGeo,
+        goldRingGeo, cyanRingGeo, dialGeo, emberGeo, shockwaveGeo,
         ...flareGeos,
-        ...planetGeos,
+        ...satGeos,
       ].forEach((g) => g.dispose());
       [
         waveMaterial, waveLineMat, bgStarMat, raysMat, sunSurfaceMat, coronaShellMat,
-        goldRingMat, cyanRingMat, emeraldRingMat, emberMat, shockwaveMat,
+        goldRingMat, cyanRingMat, dialMat, emberMat, shockwaveMat,
         coronaBloomMat,
         ...flareMats,
-        ...planetMats,
+        ...satMats,
         ...createdNodeMaterials,
       ].forEach((m) => m.dispose());
       [coronaBloomTex, ...createdNodeTextures].forEach((t) => t.dispose());
@@ -1038,7 +1048,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     <div
       ref={containerRef}
       className="absolute inset-0 z-0 overflow-hidden select-none cursor-grab active:cursor-grabbing"
-      title="Drag sky to orbit Sun · Click orbiting badges to inspect guarantees"
+      title="Drag to tilt orbital dial · Click satellites to lock focus"
     />
   );
 }
