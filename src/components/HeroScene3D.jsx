@@ -24,12 +24,14 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isSmallScreen = window.innerWidth < 768;
+    const lowCores = typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+    const isLowPowerDevice = isSmallScreen || lowCores || prefersReducedMotion;
 
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: false,
-        antialias: true,
+        antialias: !isSmallScreen,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -45,34 +47,36 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     camera.position.set(0, 2.5, 34);
     camera.lookAt(0, 0, 0);
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, isLowPowerDevice ? 1.25 : 1.75);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.06;
     container.appendChild(renderer.domElement);
 
-    // Optional Selective HDR Bloom Post-Processing
+    // Selective HDR Bloom only on capable non-reduced-motion devices for locked 60 FPS
     let composer = null;
-    try {
-      composer = new EffectComposer(renderer);
-      const renderPass = new RenderPass(scene, camera);
-      composer.addPass(renderPass);
+    if (!isLowPowerDevice) {
+      try {
+        composer = new EffectComposer(renderer);
+        const renderPass = new RenderPass(scene, camera);
+        composer.addPass(renderPass);
 
-      const bloomPass = new UnrealBloomPass(
-        new THREE.Vector2(width, height),
-        isSmallScreen ? 0.38 : 0.5, // strength
-        0.45, // radius
-        0.72  // luminance threshold (keeps background stars & dark space clean)
-      );
-      composer.addPass(bloomPass);
+        const bloomPass = new UnrealBloomPass(
+          new THREE.Vector2(width, height),
+          0.48,
+          0.42,
+          0.72
+        );
+        composer.addPass(bloomPass);
 
-      const outputPass = new OutputPass();
-      composer.addPass(outputPass);
-      composer.setPixelRatio(dpr);
-      composer.setSize(width, height);
-    } catch {
-      composer = null;
+        const outputPass = new OutputPass();
+        composer.addPass(outputPass);
+        composer.setPixelRatio(dpr);
+        composer.setSize(width, height);
+      } catch {
+        composer = null;
+      }
     }
 
     // =========================================================
@@ -93,33 +97,31 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     scene.add(rimLight);
 
     // =========================================================
-    // 2. SUNLIT 3D HORIZON GRID & PARTICLES
+    // 2. 100% GPU-DRIVEN 3D HORIZON GRID & WAVE PARTICLES
     // =========================================================
     const COLOR_GOLD = new THREE.Color(0xffd06b);
     const COLOR_AMBER = new THREE.Color(0xe58e26);
     const COLOR_CYAN = new THREE.Color(0x4cd7f6);
     const COLOR_DARK = new THREE.Color(0x181b24);
 
-    const cols = isSmallScreen ? 32 : 48;
+    const cols = isSmallScreen ? 32 : 46;
     const rows = isSmallScreen ? 18 : 26;
     const count = cols * rows;
-    const separation = 1.85;
+    const separation = 1.88;
 
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const baseHeights = new Float32Array(count);
 
     let pIdx = 0;
     for (let ix = 0; ix < cols; ix++) {
       for (let iy = 0; iy < rows; iy++) {
         const x = (ix - cols / 2) * separation;
         const z = (iy - rows / 2) * separation - 6;
-        const y = Math.sin(ix * 0.25) * 1.1 + Math.cos(iy * 0.25) * 1.1 - 8.2;
+        const baseY = Math.sin(ix * 0.25) * 1.1 + Math.cos(iy * 0.25) * 1.1 - 8.2;
 
         positions[pIdx * 3] = x;
-        positions[pIdx * 3 + 1] = y;
+        positions[pIdx * 3 + 1] = baseY;
         positions[pIdx * 3 + 2] = z;
-        baseHeights[pIdx] = y;
 
         const dist = Math.hypot(x - 6, z + 6) / 36;
         const c = new THREE.Color();
@@ -138,33 +140,74 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       }
     }
 
+    const posAttr = new THREE.BufferAttribute(positions, 3);
+    const colAttr = new THREE.BufferAttribute(colors, 3);
+
     const waveGeometry = new THREE.BufferGeometry();
-    waveGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    waveGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    waveGeometry.setAttribute('position', posAttr);
+    waveGeometry.setAttribute('aColor', colAttr);
 
-    const pCanvas = document.createElement('canvas');
-    pCanvas.width = 64;
-    pCanvas.height = 64;
-    const pCtx = pCanvas.getContext('2d');
-    const pGrad = pCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    pGrad.addColorStop(0.0, 'rgba(255, 255, 255, 1)');
-    pGrad.addColorStop(0.22, 'rgba(255, 215, 128, 0.92)');
-    pGrad.addColorStop(0.55, 'rgba(229, 142, 38, 0.2)');
-    pGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
-    pCtx.fillStyle = pGrad;
-    pCtx.fillRect(0, 0, 64, 64);
-    const particleTexture = new THREE.CanvasTexture(pCanvas);
+    const waveUniforms = {
+      uWaveTime: { value: 0 },
+      uMouseWorld: { value: new THREE.Vector2(0, 0) },
+      uShockCenter: { value: new THREE.Vector2(7.5, 0) },
+      uShockRadius: { value: 0 },
+      uShockStrength: { value: 0 },
+      uPointSize: { value: isSmallScreen ? 11.0 : 14.0 },
+    };
 
-    const waveMaterial = new THREE.PointsMaterial({
-      size: 0.45,
-      vertexColors: true,
-      map: particleTexture,
+    const sharedWaveVertexShader = `
+      uniform float uWaveTime;
+      uniform vec2 uMouseWorld;
+      uniform vec2 uShockCenter;
+      uniform float uShockRadius;
+      uniform float uShockStrength;
+      uniform float uPointSize;
+      attribute vec3 aColor;
+      varying vec3 vColor;
+
+      void main() {
+        vColor = aColor;
+        vec3 pos = position;
+
+        float w1 = sin(pos.x * 0.13 + uWaveTime) * 1.45;
+        float w2 = cos(pos.z * 0.12 + uWaveTime * 0.8) * 1.45;
+        float w3 = sin((pos.x + pos.z) * 0.075 + uWaveTime * 0.75) * 0.85;
+
+        float mDist = distance(pos.xz, uMouseWorld);
+        float mRipple = mDist < 12.0 ? -(12.0 - mDist) * 0.18 : 0.0;
+
+        float swDist = abs(distance(pos.xz, uShockCenter) - uShockRadius);
+        float swRipple = (uShockStrength > 0.001 && swDist < 4.5)
+          ? sin(((4.5 - swDist) * 3.14159265) / 4.5) * 3.8 * uShockStrength
+          : 0.0;
+
+        pos.y += w1 + w2 + w3 + mRipple + swRipple;
+        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+        gl_PointSize = uPointSize * (28.0 / max(1.0, -mvPosition.z));
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `;
+
+    const waveMaterial = new THREE.ShaderMaterial({
+      uniforms: waveUniforms,
       transparent: true,
-      opacity: 0.85,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
+      vertexShader: sharedWaveVertexShader,
+      fragmentShader: `
+        varying vec3 vColor;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          float glow = pow(1.0 - d * 2.0, 1.8);
+          vec3 col = mix(vColor, vec3(1.0, 0.96, 0.85), glow * 0.45);
+          gl_FragColor = vec4(col, glow * 0.85);
+        }
+      `,
     });
     const waveParticles = new THREE.Points(waveGeometry, waveMaterial);
+    waveParticles.frustumCulled = false;
     scene.add(waveParticles);
 
     const lineIndices = [];
@@ -176,22 +219,31 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       }
     }
     const waveLineGeo = new THREE.BufferGeometry();
-    waveLineGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    waveLineGeo.setAttribute('position', posAttr);
+    waveLineGeo.setAttribute('aColor', colAttr);
     waveLineGeo.setIndex(lineIndices);
 
-    const waveLineMat = new THREE.LineBasicMaterial({
-      color: 0xe58e26,
+    const waveLineMat = new THREE.ShaderMaterial({
+      uniforms: waveUniforms,
       transparent: true,
-      opacity: 0.14,
       blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      vertexShader: sharedWaveVertexShader,
+      fragmentShader: `
+        varying vec3 vColor;
+        void main() {
+          gl_FragColor = vec4(mix(vColor, vec3(0.90, 0.56, 0.15), 0.35), 0.14);
+        }
+      `,
     });
     const waveLines = new THREE.LineSegments(waveLineGeo, waveLineMat);
+    waveLines.frustumCulled = false;
     scene.add(waveLines);
 
     // =========================================================
     // 3. DEEP-SPACE STARFIELD
     // =========================================================
-    const bgStarCount = isSmallScreen ? 320 : 700;
+    const bgStarCount = isSmallScreen ? 280 : 620;
     const bgStarGeo = new THREE.BufferGeometry();
     const bgStarPos = new Float32Array(bgStarCount * 3);
     for (let i = 0; i < bgStarCount * 3; i += 3) {
@@ -255,7 +307,6 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       uIntensity: { value: 1.0 },
     };
 
-    // Volumetric Sun Rays behind core
     const raysGeo = new THREE.PlaneGeometry(15.5, 15.5);
     const raysMat = new THREE.ShaderMaterial({
       uniforms: sunUniforms,
@@ -295,8 +346,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     raysMesh.position.z = -0.35;
     sunGroup.add(raysMesh);
 
-    // High-Detail Incandescent Solar Sphere
-    const sunSurfaceGeo = new THREE.SphereGeometry(3.25, 64, 64);
+    const sunSurfaceGeo = new THREE.SphereGeometry(3.25, isSmallScreen ? 40 : 64, isSmallScreen ? 40 : 64);
     const sunSurfaceMat = new THREE.ShaderMaterial({
       uniforms: sunUniforms,
       vertexShader: `
@@ -354,8 +404,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     const sunSurfaceMesh = new THREE.Mesh(sunSurfaceGeo, sunSurfaceMat);
     sunGroup.add(sunSurfaceMesh);
 
-    // Corona Rim Shell
-    const coronaShellGeo = new THREE.SphereGeometry(3.62, 64, 64);
+    const coronaShellGeo = new THREE.SphereGeometry(3.62, isSmallScreen ? 36 : 56, isSmallScreen ? 36 : 56);
     const coronaShellMat = new THREE.ShaderMaterial({
       uniforms: sunUniforms,
       transparent: true,
@@ -388,7 +437,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     const coronaShellMesh = new THREE.Mesh(coronaShellGeo, coronaShellMat);
     sunGroup.add(coronaShellMesh);
 
-    // 4b. Graceful 3D Solar Prominence Flare Loops arching from the core
+    // 3D Solar Prominence Flare Loops
     const flareLoops = [];
     const flareGeos = [];
     const flareMats = [];
@@ -400,26 +449,14 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
 
     flareConfigs.forEach((cfg) => {
       const rCore = 3.15;
-      const p0 = new THREE.Vector3(
-        Math.cos(cfg.startAngle) * rCore,
-        Math.sin(cfg.startAngle) * rCore,
-        0
-      );
+      const p0 = new THREE.Vector3(Math.cos(cfg.startAngle) * rCore, Math.sin(cfg.startAngle) * rCore, 0);
       const midAngle = cfg.startAngle + cfg.span * 0.5;
-      const pMid = new THREE.Vector3(
-        Math.cos(midAngle) * cfg.height,
-        Math.sin(midAngle) * cfg.height,
-        0.55
-      );
+      const pMid = new THREE.Vector3(Math.cos(midAngle) * cfg.height, Math.sin(midAngle) * cfg.height, 0.55);
       const endAngle = cfg.startAngle + cfg.span;
-      const p2 = new THREE.Vector3(
-        Math.cos(endAngle) * rCore,
-        Math.sin(endAngle) * rCore,
-        0
-      );
+      const p2 = new THREE.Vector3(Math.cos(endAngle) * rCore, Math.sin(endAngle) * rCore, 0);
 
       const curve = new THREE.QuadraticBezierCurve3(p0, pMid, p2);
-      const tGeo = new THREE.TubeGeometry(curve, 32, 0.045, 8, false);
+      const tGeo = new THREE.TubeGeometry(curve, 28, 0.045, 8, false);
       const tMat = new THREE.MeshBasicMaterial({
         color: cfg.color,
         transparent: true,
@@ -434,7 +471,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       flareLoops.push(flareMesh);
     });
 
-    // 4c. Precision Metallic & Luminous Orbital Rings
+    // Precision Orbital Rings
     const orbitSystem = new THREE.Group();
     sunGroup.add(orbitSystem);
 
@@ -475,7 +512,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     emeraldRing.rotation.set(Math.PI / 2.1, -Math.PI / 5, 0);
     orbitSystem.add(emeraldRing);
 
-    // 4d. Clickable Orbiting Micro-Planets (Synced to Trust Topics)
+    // Clickable Orbiting Micro-Planets
     const clickableObjects = [];
     const planetSpecs = [
       { key: 'github', ringRadius: 4.85, tilt: goldRing.rotation, size: 0.28, color: 0xffd166, emissive: 0xe58e26, speed: 0.45, offset: 0.5 },
@@ -510,7 +547,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       planetMeshes.push({ key: spec.key, mesh, mat: pMat, radius: spec.ringRadius, speed: spec.speed, angle: spec.offset });
     });
 
-    // 4e. Clickable Sharp 512px High-DPI Trust Pill Sprites
+    // Clickable High-DPI Trust Pills
     const nodeLabels = [
       { key: 'github', text: 'Day-1 GitHub', color: '#ffcf70' },
       { key: 'speed', text: '99+ Speed', color: '#10b981' },
@@ -593,31 +630,54 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       });
     });
 
-    // 4f. Golden Ember Dust
-    const emberCount = isSmallScreen ? 70 : 120;
+    // GPU-Driven Golden Ember Dust (Zero per-frame CPU buffer re-uploads)
+    const emberCount = isSmallScreen ? 64 : 110;
     const emberGeo = new THREE.BufferGeometry();
-    const emberPos = new Float32Array(emberCount * 3);
-    const emberBase = [];
+    const emberDummyPos = new Float32Array(emberCount * 3);
+    const emberOrbitData = new Float32Array(emberCount * 4);
     for (let i = 0; i < emberCount; i++) {
-      const r = 4.1 + Math.random() * 3.8;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(Math.random() * 2 - 1);
-      emberBase.push({ r, theta, phi, speed: 0.2 + Math.random() * 0.32 });
-      emberPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      emberPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      emberPos[i * 3 + 2] = r * Math.cos(phi);
+      emberOrbitData[i * 4] = 4.1 + Math.random() * 3.8; // radius
+      emberOrbitData[i * 4 + 1] = Math.random() * Math.PI * 2; // theta
+      emberOrbitData[i * 4 + 2] = Math.acos(Math.random() * 2 - 1); // phi
+      emberOrbitData[i * 4 + 3] = 0.2 + Math.random() * 0.32; // angular speed
     }
-    emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
-    const emberMat = new THREE.PointsMaterial({
-      color: 0xffd778,
-      size: 0.2,
-      map: particleTexture,
+    emberGeo.setAttribute('position', new THREE.BufferAttribute(emberDummyPos, 3));
+    emberGeo.setAttribute('aOrbit', new THREE.BufferAttribute(emberOrbitData, 4));
+    const emberMat = new THREE.ShaderMaterial({
+      uniforms: sunUniforms,
       transparent: true,
-      opacity: 0.9,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
+      vertexShader: `
+        uniform float uTime;
+        attribute vec4 aOrbit;
+
+        void main() {
+          float r = aOrbit.x + sin(uTime * 1.6 + aOrbit.y) * 0.28;
+          float t = aOrbit.y + uTime * aOrbit.w;
+          float phi = aOrbit.z;
+
+          vec3 pos = vec3(
+            r * sin(phi) * cos(t),
+            r * sin(phi) * sin(t),
+            r * cos(phi)
+          );
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_PointSize = 11.0 * (24.0 / max(1.0, -mvPosition.z));
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          float glow = pow(1.0 - d * 2.0, 2.0);
+          gl_FragColor = vec4(1.0, 0.85, 0.48, glow * 0.9);
+        }
+      `,
     });
     const emberMesh = new THREE.Points(emberGeo, emberMat);
+    emberMesh.frustumCulled = false;
     sunGroup.add(emberMesh);
 
     // Click Shockwave Ring
@@ -634,7 +694,6 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
 
     let shockwaveActive = false;
     let shockwaveScale = 0.7;
-    let quantumRippleRadius = 0;
 
     let isHyperdrive = false;
     let hyperdriveSpeed = 1.0;
@@ -648,6 +707,9 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     const raycaster = new THREE.Raycaster();
     const pointerVec = new THREE.Vector2();
     let hoveredFeatureKey = null;
+    let hoverCheckDirty = false;
+    let lastClientX = 0;
+    let lastClientY = 0;
 
     let isDragging = false;
     let pointerDownX = 0;
@@ -662,7 +724,8 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     const triggerPulse = () => {
       shockwaveActive = true;
       shockwaveScale = 0.8;
-      quantumRippleRadius = 0;
+      waveUniforms.uShockRadius.value = 0;
+      waveUniforms.uShockStrength.value = 0.95;
       shockwaveMesh.scale.setScalar(0.8);
       shockwaveMat.opacity = 0.95;
       orbitNodes.forEach((node) => {
@@ -670,7 +733,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       });
     };
 
-    const updateRaycaster = (clientX, clientY) => {
+    const runRaycastAt = (clientX, clientY) => {
       const rect = container.getBoundingClientRect();
       if (!rect.width || !rect.height) return null;
       pointerVec.x = ((clientX - rect.left) / rect.width) * 2 - 1;
@@ -695,6 +758,8 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
       const clientY = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
 
+      lastClientX = clientX;
+      lastClientY = clientY;
       normalizedMouseX = (clientX / window.innerWidth) * 2 - 1;
       normalizedMouseY = -(clientY / window.innerHeight) * 2 + 1;
 
@@ -707,9 +772,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         pointerStartX = clientX;
         pointerStartY = clientY;
       } else {
-        const hitKey = updateRaycaster(clientX, clientY);
-        hoveredFeatureKey = hitKey;
-        container.style.cursor = hitKey ? 'pointer' : 'grab';
+        hoverCheckDirty = true;
       }
     };
 
@@ -718,12 +781,9 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
     };
 
     const onClick = (e) => {
-      // Skip click if user dragged to spin the 3D scene
       if (pointerMoveDistance > 8) return;
-
-      const hitKey = updateRaycaster(e.clientX, e.clientY);
+      const hitKey = runRaycastAt(e.clientX, e.clientY);
       triggerPulse();
-
       if (hitKey && onSelectFeatureRef.current) {
         onSelectFeatureRef.current(hitKey);
       }
@@ -774,6 +834,16 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       const rawDelta = getDelta();
       if (document.hidden || !isVisible) return;
 
+      // Run hover raycast at most once per animation frame when pointer moved
+      if (hoverCheckDirty && !isDragging) {
+        hoverCheckDirty = false;
+        const hitKey = runRaycastAt(lastClientX, lastClientY);
+        if (hitKey !== hoveredFeatureKey) {
+          hoveredFeatureKey = hitKey;
+          container.style.cursor = hitKey ? 'pointer' : 'grab';
+        }
+      }
+
       const delta = Math.min(rawDelta, 0.04);
       hyperdriveSpeed = THREE.MathUtils.lerp(hyperdriveSpeed, isHyperdrive ? 2.4 : 1.0, 0.07);
 
@@ -792,62 +862,15 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       coronaBloomSprite.scale.setScalar(12.2 * haloPulse);
       sunPointLight.intensity = 82 * haloPulse;
 
-      // Dynamic Wave Terrain
-      const wavePos = waveGeometry.attributes.position.array;
-      const dynamicWaveSpeed = 0.65 * hyperdriveSpeed;
-      let idx = 0;
+      // Update lightweight wave GPU uniforms
+      waveUniforms.uWaveTime.value = elapsedTime * 0.65 * hyperdriveSpeed;
+      waveUniforms.uMouseWorld.value.set(normalizedMouseX * 26, normalizedMouseY * 26);
 
-      const mouseWorldX = normalizedMouseX * 26;
-      const mouseWorldZ = normalizedMouseY * 26;
-
-      for (let ix = 0; ix < cols; ix++) {
-        for (let iy = 0; iy < rows; iy++) {
-          const w1 = Math.sin(ix * 0.24 + elapsedTime * dynamicWaveSpeed) * 1.45;
-          const w2 = Math.cos(iy * 0.22 + elapsedTime * (dynamicWaveSpeed * 0.8)) * 1.45;
-          const w3 = Math.sin((ix + iy) * 0.14 + elapsedTime * 0.5 * hyperdriveSpeed) * 0.85;
-
-          let ripple = 0;
-          const pointX = wavePos[idx * 3];
-          const pointZ = wavePos[idx * 3 + 2];
-          const dist = Math.hypot(pointX - mouseWorldX, pointZ - mouseWorldZ);
-
-          if (dist < 12) {
-            ripple = -(12 - dist) * 0.18;
-          }
-
-          if (shockwaveActive) {
-            const swDist = Math.abs(Math.hypot(pointX - sunGroup.position.x, pointZ) - quantumRippleRadius);
-            if (swDist < 4.5) {
-              ripple += Math.sin(((4.5 - swDist) * Math.PI) / 4.5) * 3.8 * shockwaveMat.opacity;
-            }
-          }
-
-          wavePos[idx * 3 + 1] = baseHeights[idx] + w1 + w2 + w3 + ripple;
-          idx++;
-        }
-      }
-      waveGeometry.attributes.position.needsUpdate = true;
-      waveLineGeo.attributes.position.needsUpdate = true;
-
-      // Subtle flare loop breathing
       flareLoops.forEach((f, idxLoop) => {
         const s = 1 + Math.sin(elapsedTime * 1.8 + idxLoop * 2.1) * 0.035;
         f.scale.setScalar(s);
       });
 
-      // Orbiting Solar Embers
-      const embers = emberGeo.attributes.position.array;
-      for (let i = 0; i < emberCount; i++) {
-        const eb = emberBase[i];
-        const t = eb.theta + elapsedTime * eb.speed * hyperdriveSpeed;
-        const radialPulse = eb.r + Math.sin(elapsedTime * 1.6 + i) * 0.3;
-        embers[i * 3] = radialPulse * Math.sin(eb.phi) * Math.cos(t);
-        embers[i * 3 + 1] = radialPulse * Math.sin(eb.phi) * Math.sin(t);
-        embers[i * 3 + 2] = radialPulse * Math.cos(eb.phi);
-      }
-      emberGeo.attributes.position.needsUpdate = true;
-
-      // Orbit rings & smooth drag physics
       orbitSystem.rotation.y += orbitSpin.y * hyperdriveSpeed;
       orbitSystem.rotation.x += orbitSpin.x * hyperdriveSpeed;
       sunSurfaceMesh.rotation.y += 0.0028 * hyperdriveSpeed;
@@ -859,7 +882,6 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
 
       const currentActive = activeFeatureRef.current;
 
-      // Clickable Micro-planets orbiting along tilted rings
       for (let i = 0; i < planetMeshes.length; i++) {
         const p = planetMeshes[i];
         const isFocused = p.key === hoveredFeatureKey || p.key === currentActive;
@@ -872,14 +894,13 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         p.mat.emissiveIntensity = isFocused ? 1.9 : 1.0;
       }
 
-      // Smooth floating & scroll offset
       const scrollShift = Math.min(currentScrollY * 0.015, 14);
       sunGroup.position.x = basePosition.x + Math.sin(elapsedTime * 0.4) * floatRange.x;
       sunGroup.position.y = basePosition.y + Math.cos(elapsedTime * 0.35) * floatRange.y - scrollShift * 0.35;
       sunGroup.position.z = basePosition.z + Math.sin(elapsedTime * 0.5) * floatRange.z - scrollShift * 0.2;
       sunPointLight.position.copy(sunGroup.position);
+      waveUniforms.uShockCenter.value.set(sunGroup.position.x, 0);
 
-      // Clickable Sharp Trust Pills (Slow orbit on hover so clicking is effortless)
       for (let n = 0; n < orbitNodes.length; n++) {
         const node = orbitNodes[n];
         const isFocused = node.key === hoveredFeatureKey || node.key === currentActive;
@@ -901,21 +922,21 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         node.sprite.position.copy(tempNodePos);
       }
 
-      // Gentle camera parallax
       const targetCamX = baseCameraPos.x - normalizedMouseX * 2.5;
       const targetCamY = baseCameraPos.y - normalizedMouseY * 1.8;
       camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, 0.035);
       camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, 0.035);
       camera.lookAt(0, 0, 0);
 
-      // Shockwave update
       if (shockwaveActive) {
         shockwaveScale += delta * 18;
-        quantumRippleRadius += delta * 46;
+        waveUniforms.uShockRadius.value += delta * 46;
+        waveUniforms.uShockStrength.value = Math.max(0, waveUniforms.uShockStrength.value - delta * 1.4);
         shockwaveMesh.scale.setScalar(shockwaveScale);
         shockwaveMat.opacity -= delta * 1.4;
         if (shockwaveMat.opacity <= 0) {
           shockwaveActive = false;
+          waveUniforms.uShockStrength.value = 0;
         }
       }
 
@@ -929,12 +950,6 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
       }
     };
 
-    const dynamicMeshes = [waveParticles, waveLines, bgStarMesh, emberMesh];
-    dynamicMeshes.forEach((m) => {
-      if (m) m.frustumCulled = false;
-    });
-
-    // Viewport-Calculated Responsive Sun Placement
     let lastWidth = 0;
     const handleResize = () => {
       if (!container) return;
@@ -1010,7 +1025,7 @@ export default function HeroScene3D({ activeFeature = null, onSelectFeature }) {
         ...planetMats,
         ...createdNodeMaterials,
       ].forEach((m) => m.dispose());
-      [particleTexture, coronaBloomTex, ...createdNodeTextures].forEach((t) => t.dispose());
+      [coronaBloomTex, ...createdNodeTextures].forEach((t) => t.dispose());
 
       renderer.dispose();
       if (container.contains(renderer.domElement)) {

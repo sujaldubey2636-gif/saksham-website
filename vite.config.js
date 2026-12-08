@@ -1,23 +1,33 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   base: '/saksham-website/',
-  plugins: [
-    tailwindcss(),
-    react(),
-  ],
+  plugins: [tailwindcss(), react()],
   build: {
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (id.includes('node_modules/three/examples')) {
+            return 'three-addons';
+          }
           if (id.includes('node_modules/three')) {
-            return 'three';
+            return 'three-core';
+          }
+          if (id.includes('node_modules/@supabase')) {
+            return 'supabase';
+          }
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/react-router-dom/') ||
+            id.includes('node_modules/react-router/')
+          ) {
+            return 'react-vendor';
           }
         },
       },
     },
   },
-})
-
+});

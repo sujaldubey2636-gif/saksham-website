@@ -16,6 +16,11 @@ const PROJECTS = [
     imageAlt: 'Life First Healthcare live website homepage showcasing home healthcare services',
     domainLabel: 'life-first-healthcare.netlify.app',
     url: 'https://life-first-healthcare.netlify.app/',
+    architectureHighlights: [
+      { label: 'Frontend', value: 'Mobile-first responsive layout' },
+      { label: 'Conversion', value: 'One-tap Call, WhatsApp & Callback modal' },
+      { label: 'Trust Proof', value: 'Integrated verified Google reviews & Pay Online' },
+    ],
     caseStudy: {
       problem:
         'Life First Healthcare relied primarily on phone inquiries and word-of-mouth across Navi Mumbai, making it harder for families facing urgent elder-care or ICU-at-home needs to discover verified services online 24/7.',
@@ -38,6 +43,11 @@ const PROJECTS = [
       'https://lh3.googleusercontent.com/aida-public/AB6AXuC9G-TwQ1GEcGHRP8HHQPO9L0XjBmhhFQKaaCQdemTy5Skq_D1nX1m3BC5Nhsd4a2mYHuwOYnmnxknMP_gFRRq_vQFab0VxUmp2Yk3wOc5HG43BMY4BUImTJhA0VnavOIWwKmmdSNPbSh4Tds8rxQUgG4qphSVNL3E9m5Vy09lNd0KXfXWF1MCT3d9BV8FqoRaCEyUMBE2SIXTY8oazKR_lJHB2ueXIyQ1VeCmC44angNiO2llUiLAi',
     imageAlt: 'Aura Studio dental booking app dark mode UI showcase',
     domainLabel: 'aura-booking.showcase',
+    architectureHighlights: [
+      { label: 'Frontend', value: 'Next.js 14 + Instant Hero Slot Booking' },
+      { label: 'Automation', value: 'Cal.com + Twilio SMS Confirmation Sync' },
+      { label: 'Performance', value: 'Edge-cached sub-second load speed' },
+    ],
     caseStudy: {
       problem:
         'Legacy WordPress booking sites often take 4+ seconds to load on mobile and force patients into manual back-and-forth WhatsApp coordination.',
@@ -60,6 +70,11 @@ const PROJECTS = [
       'https://lh3.googleusercontent.com/aida-public/AB6AXuB-jbbPrfdESCP2GDAgwHSnUU2IWrJYWzdyeNOZJzZRTSh6OkzFriuO4L8P-HpIGtPzu5gJ4xAEtSJu74oSD_QwdI_SIAFRWMVHhMGGuwHePXP4xU0gBxYbbrQEIxl7aJOhf2Skz90CFBA84U_YPp5SLYY53UjrywmOE1IAiJ6vzUdvlD8JxQE9HF8fvwm-Y29Wk20DtN-vrjjvESFZ6lppXjN1Et8N9Xii2uVn1TdF30SuEQ5-yteE',
     imageAlt: 'Apex Logistics dark automation dashboard showcase',
     domainLabel: 'apex-dispatch.showcase',
+    architectureHighlights: [
+      { label: 'Pipeline', value: 'Automated Make + Airtable Route Engine' },
+      { label: 'Documents', value: 'Auto-generated branded PDF receipts' },
+      { label: 'Notifications', value: 'Instant Webhook Tracking Emails' },
+    ],
     caseStudy: {
       problem:
         'Manual re-keying of driver manifests into spreadsheets, creating Word invoices, and emailing PDFs one by one wastes hours every morning.',
@@ -74,14 +89,19 @@ const PROJECTS = [
 
 export default function ProjectsSection() {
   const [activeProject, setActiveProject] = useState(null);
+  const [cardModes, setCardModes] = useState({});
+
+  const toggleCardMode = (title, mode) => {
+    setCardModes((prev) => ({ ...prev, [title]: mode }));
+  };
 
   return (
     <section
       id="work-section"
-      className="scroll-mt-24 py-24 lg:py-32 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-[#2A2D35]"
+      className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-[#2A2D35]"
     >
       <div className="max-w-7xl mx-auto">
-        <header className="mb-16 md:mb-20 animate-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <header className="mb-14 md:mb-16 animate-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#E58E26] mb-3">
               <span>// RECENT SHIPS &amp; CAPABILITIES</span>
@@ -90,7 +110,7 @@ export default function ProjectsSection() {
               Real systems in production.
             </h2>
             <p className="text-base text-[#8A919E] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
-              Explore our verified client launches and production blueprints. Click any 3D preview to inspect the technical solution or visit the live site.
+              Switch between visual previews and live system architecture, inspect any case study, or open verified client launches directly.
             </p>
           </div>
 
@@ -100,118 +120,181 @@ export default function ProjectsSection() {
           </Link>
         </header>
 
-        <div className="flex flex-col gap-16">
-          {PROJECTS.map((project) => (
-            <article
-              key={project.title}
-              className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center group"
-            >
-              {/* 3D Browser Showcase Frame */}
-              <div className="w-full lg:w-3/5 shrink-0 perspective-1200">
-                <Card3D
-                  maxTilt={8}
-                  glare={true}
-                  scale={1.02}
-                  borderGlow={true}
-                  glowColor={project.isLiveVerified ? 'rgba(16,185,129,0.55)' : 'rgba(229,142,38,0.55)'}
-                  className="rounded-xl"
-                >
-                  <div
-                    onClick={() => setActiveProject(project)}
-                    className="w-full rounded-xl bg-[#1A1C21] border border-[#2A2D35] overflow-hidden cursor-pointer shadow-2xl group-hover:border-[#4cd7f6]/50 transition-colors preserve-3d"
+        <div className="flex flex-col gap-14">
+          {PROJECTS.map((project) => {
+            const mode = cardModes[project.title] || 'preview';
+            return (
+              <article
+                key={project.title}
+                className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center group"
+              >
+                {/* 3D Browser Showcase Frame with Visual / Architecture Switcher */}
+                <div className="w-full lg:w-3/5 shrink-0 perspective-1200">
+                  <Card3D
+                    maxTilt={8}
+                    glare={true}
+                    scale={1.02}
+                    borderGlow={true}
+                    glowColor={project.isLiveVerified ? 'rgba(16,185,129,0.55)' : 'rgba(229,142,38,0.55)'}
+                    className="rounded-xl"
                   >
-                    {/* MacOS Browser Chrome */}
-                    <div className="w-full h-8 bg-[#22252C] flex items-center justify-between px-3.5 border-b border-[#2A2D35]">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                      </div>
-                      <div className="px-3 py-0.5 rounded bg-[#121316]/90 border border-[#2A2D35] text-[10px] font-mono text-[#8A919E] truncate max-w-[210px] sm:max-w-xs">
-                        {project.domainLabel}
-                      </div>
-                      <span
-                        className={`text-[9px] font-mono px-2 py-0.5 rounded uppercase tracking-wider ${
-                          project.isLiveVerified
-                            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                            : 'bg-[#2A2D35] text-[#8A919E]'
-                        }`}
-                      >
-                        {project.isLiveVerified ? 'Live' : 'Demo'}
-                      </span>
-                    </div>
+                    <div className="w-full rounded-xl bg-[#1A1C21] border border-[#2A2D35] overflow-hidden shadow-2xl group-hover:border-[#4cd7f6]/50 transition-colors preserve-3d">
+                      {/* MacOS Browser Chrome + Mode Toggle */}
+                      <div className="w-full h-9 bg-[#22252C] flex items-center justify-between px-3.5 border-b border-[#2A2D35] gap-2">
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                        </div>
 
-                    <div className="relative aspect-video overflow-hidden bg-[#121316]">
-                      <img
-                        src={project.imageSrc}
-                        alt={project.imageAlt}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/70 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
-                    </div>
-                  </div>
-                </Card3D>
-              </div>
+                        <div className="hidden sm:block px-3 py-0.5 rounded bg-[#121316]/90 border border-[#2A2D35] text-[10px] font-mono text-[#8A919E] truncate max-w-[220px]">
+                          {project.domainLabel}
+                        </div>
 
-              {/* Project Narrative & Actions */}
-              <div className="w-full lg:w-2/5 flex flex-col items-start font-['IBM_Plex_Sans',sans-serif]">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-mono text-[#4cd7f6] bg-[#276375]/20 px-2.5 py-1 rounded border border-[#276375]/40 uppercase tracking-wide">
-                    {project.category}
-                  </span>
-                  <span
-                    className={`text-[10px] font-mono px-2 py-1 rounded border uppercase tracking-wider ${
-                      project.isLiveVerified
-                        ? 'text-emerald-300 bg-emerald-950/60 border-emerald-500/40'
-                        : 'text-[#8A919E] bg-[#1A1C21] border-[#2A2D35]'
-                    }`}
-                  >
-                    {project.badge}
-                  </span>
+                        <div className="flex items-center gap-1 bg-[#121316] p-0.5 rounded border border-[#2A2D35] font-mono text-[10px]">
+                          <button
+                            type="button"
+                            onClick={() => toggleCardMode(project.title, 'preview')}
+                            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+                              mode === 'preview'
+                                ? 'bg-[#E58E26] text-[#121316] font-semibold'
+                                : 'text-[#8A919E] hover:text-[#F0F1F3]'
+                            }`}
+                          >
+                            Preview
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleCardMode(project.title, 'specs')}
+                            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+                              mode === 'specs'
+                                ? 'bg-[#4cd7f6] text-[#121316] font-semibold'
+                                : 'text-[#8A919E] hover:text-[#F0F1F3]'
+                            }`}
+                          >
+                            Architecture
+                          </button>
+                        </div>
+                      </div>
+
+                      {mode === 'preview' ? (
+                        <div
+                          onClick={() => setActiveProject(project)}
+                          className="relative aspect-video overflow-hidden bg-[#121316] cursor-pointer"
+                        >
+                          <img
+                            src={project.imageSrc}
+                            alt={project.imageAlt}
+                            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/70 via-transparent to-transparent opacity-55 group-hover:opacity-25 transition-opacity duration-500" />
+                          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#121316]/85 border border-[#2A2D35] text-[10px] font-mono text-[#F0F1F3] opacity-90">
+                            Click to inspect case study
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="aspect-video p-5 sm:p-7 bg-[#14161B] flex flex-col justify-between animate-fade-in">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-mono text-[#4cd7f6] uppercase tracking-wider">
+                              // SYSTEM BLUEPRINT
+                            </span>
+                            <span className="text-[10px] font-mono text-emerald-400">
+                              {project.metric.label}
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto py-3">
+                            {project.architectureHighlights.map((item) => (
+                              <div
+                                key={item.label}
+                                className="p-3.5 rounded-lg bg-[#1A1C21] border border-[#2A2D35] flex flex-col justify-between gap-1.5"
+                              >
+                                <span className="text-[10px] font-mono text-[#E58E26] uppercase tracking-wider">
+                                  {item.label}
+                                </span>
+                                <span className="text-xs text-[#F0F1F3] font-['IBM_Plex_Sans',sans-serif] leading-snug">
+                                  {item.value}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#2A2D35]/70">
+                            {project.caseStudy.stack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="px-2 py-0.5 rounded bg-[#1A1C21] border border-[#2A2D35] text-[10px] font-mono text-[#9BA3B0]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </Card3D>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#F0F1F3] mt-3 font-['Bricolage_Grotesque',sans-serif]">
-                  {project.title}
-                </h3>
-
-                <p className="text-sm text-[#8A919E] mt-3 leading-relaxed">
-                  {project.description}
-                </p>
-
-                <div className="mt-4 flex items-center gap-2 text-sm font-mono text-emerald-400">
-                  <span className="material-symbols-outlined text-[18px]">
-                    {project.metric.icon}
-                  </span>
-                  <span>{project.metric.label}</span>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#E58E26] hover:text-[#d07e1e] font-semibold tracking-tight border-b border-[#E58E26]/40 pb-0.5 cursor-pointer"
-                  >
-                    <span>Inspect Case Study &amp; Architecture &rarr;</span>
-                  </button>
-                  {project.url && (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#4cd7f6]/10 border border-[#4cd7f6]/30 text-xs font-mono text-[#4cd7f6] hover:bg-[#4cd7f6]/20 transition-colors"
+                {/* Project Narrative & Actions */}
+                <div className="w-full lg:w-2/5 flex flex-col items-start font-['IBM_Plex_Sans',sans-serif]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-mono text-[#4cd7f6] bg-[#276375]/20 px-2.5 py-1 rounded border border-[#276375]/40 uppercase tracking-wide">
+                      {project.category}
+                    </span>
+                    <span
+                      className={`text-[10px] font-mono px-2 py-1 rounded border uppercase tracking-wider ${
+                        project.isLiveVerified
+                          ? 'text-emerald-300 bg-emerald-950/60 border-emerald-500/40'
+                          : 'text-[#8A919E] bg-[#1A1C21] border-[#2A2D35]'
+                      }`}
                     >
-                      <span>Visit Live Site</span>
-                      <span className="material-symbols-outlined text-[14px]">open_in_new</span>
-                    </a>
-                  )}
+                      {project.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl font-bold text-[#F0F1F3] mt-3 font-['Bricolage_Grotesque',sans-serif]">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-sm text-[#8A919E] mt-3 leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-4 flex items-center gap-2 text-sm font-mono text-emerald-400">
+                    <span className="material-symbols-outlined text-[18px]">
+                      {project.metric.icon}
+                    </span>
+                    <span>{project.metric.label}</span>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setActiveProject(project)}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[#E58E26] hover:text-[#d07e1e] font-semibold tracking-tight border-b border-[#E58E26]/40 pb-0.5 cursor-pointer"
+                    >
+                      <span>Inspect Full Case Study &rarr;</span>
+                    </button>
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#4cd7f6]/10 border border-[#4cd7f6]/30 text-xs font-mono text-[#4cd7f6] hover:bg-[#4cd7f6]/20 transition-colors"
+                      >
+                        <span>Visit Live Site</span>
+                        <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
-        <div className="mt-16 md:mt-20 flex justify-center">
+        <div className="mt-14 md:mt-16 flex justify-center">
           <Link to="/portfolio" className="btn-primary flex items-center gap-2">
             View All Client Websites &amp; Ships <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
           </Link>
