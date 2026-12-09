@@ -3,35 +3,43 @@ import Card3D from './Card3D';
 
 const FAQ_ITEMS = [
   {
+    tag: 'Payments',
     q: 'How do milestone payments protect me?',
     a: 'You never pay the full amount blindly upfront. Every project starts with a fixed written scope and is split into clear milestones — you test the live working build on a staging link and sign off before releasing the final payout.',
   },
   {
+    tag: 'Revisions',
     q: 'What if I want design or text changes mid-project?',
     a: 'We share live clickable staging previews every 3 days specifically so you can inspect pages on your own phone and request layout, copy, or color adjustments directly with Saksham on WhatsApp.',
   },
   {
+    tag: 'Ownership',
     q: 'Who owns the code, domain, and hosting accounts?',
     a: 'You own 100% of everything. Your GitHub repository, domain DNS, and hosting deployment stay under your credentials from day one — zero proprietary lock-in or mandatory monthly retainers.',
   },
   {
+    tag: 'Post-Launch',
     q: 'What happens if a bug or update comes up after launch?',
     a: 'Every launch includes 30 days of complimentary post-launch care covering bug fixes, speed checks, and minor content tweaks. After 30 days, you can request updates pay-as-you-need or manage it independently.',
   },
 ];
 
 export default function OnboardingFaqSection() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = FAQ_ITEMS[activeIndex];
+
+  const goPrev = () => setActiveIndex((prev) => (prev - 1 + FAQ_ITEMS.length) % FAQ_ITEMS.length);
+  const goNext = () => setActiveIndex((prev) => (prev + 1) % FAQ_ITEMS.length);
 
   return (
     <section
       id="faq-section"
       className="scroll-mt-24 w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-white/[0.06]"
     >
-      <div className="max-w-5xl mx-auto">
-        <header className="mb-12 text-left animate-on-scroll">
+      <div className="max-w-7xl mx-auto">
+        <header className="mb-12 text-left animate-on-scroll max-w-2xl">
           <span className="pill-eyebrow mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
             Zero-Surprise FAQ
           </span>
           <h2 className="text-3xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC]">
@@ -42,55 +50,128 @@ export default function OnboardingFaqSection() {
           </p>
         </header>
 
-        <div className="space-y-4 perspective-1200">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = idx === openIndex;
-            return (
-              <Card3D
-                key={item.q}
-                maxTilt={3}
-                glare={false}
-                scale={1.01}
-                borderGlow={true}
-                glowColor={isOpen ? 'rgba(229,142,38,0.5)' : 'rgba(76,215,246,0.35)'}
-                className="rounded-xl"
-              >
-                <div
-                  className={`rounded-xl border transition-colors duration-300 ${
-                    isOpen
-                      ? 'bg-[#1D2028] border-[#E58E26]/50'
-                      : 'bg-[#1A1C21] border-[#2A2D35] hover:border-[#8A919E]/60'
+        {/* Simple & Distinct Briefing Deck Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left Index Rail (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col gap-2.5">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={item.q}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-pressed={isSelected}
+                  className={`w-full text-left rounded-xl p-4 sm:p-5 border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
+                    isSelected
+                      ? 'spatial-card border-[#E58E26]/60 shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
+                      : 'bg-white/[0.015] border-white/[0.06] hover:bg-white/[0.04] hover:border-white/15'
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                    aria-expanded={isOpen}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                  >
-                    <span className="text-base sm:text-lg font-semibold text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
-                      {item.q}
-                    </span>
+                  <div className="flex items-start gap-3.5 min-w-0">
                     <span
-                      className={`material-symbols-outlined text-[20px] shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180 text-[#E58E26]' : 'text-[#8A919E]'
+                      className={`text-[11px] font-mono font-bold px-2 py-1 rounded-md shrink-0 mt-0.5 ${
+                        isSelected
+                          ? 'bg-[#E58E26]/20 text-[#ffcf70]'
+                          : 'bg-white/[0.04] text-[#8A919E]'
                       }`}
                     >
-                      expand_more
+                      0{idx + 1}
                     </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-6 pb-5 pt-1 border-t border-[#2A2D35]/60 animate-fade-in">
-                      <p className="text-sm sm:text-base text-[#9BA3B0] leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
-                        {item.a}
-                      </p>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#8A919E] block">
+                        {item.tag}
+                      </span>
+                      <span
+                        className={`text-sm sm:text-base font-['Bricolage_Grotesque',sans-serif] font-semibold leading-snug mt-0.5 block ${
+                          isSelected ? 'text-[#F8FAFC]' : 'text-[#cbd5e1]'
+                        }`}
+                      >
+                        {item.q}
+                      </span>
                     </div>
-                  )}
+                  </div>
+                  <span
+                    className={`material-symbols-outlined text-[18px] shrink-0 transition-transform ${
+                      isSelected ? 'text-[#E58E26] translate-x-0.5' : 'text-[#6b7280]'
+                    }`}
+                  >
+                    arrow_forward
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Spotlight Briefing Card (7 cols) */}
+          <div className="lg:col-span-7 perspective-1200 flex">
+            <Card3D
+              maxTilt={4}
+              glare={true}
+              scale={1.01}
+              borderGlow={true}
+              glowColor="rgba(229,142,38,0.5)"
+              className="w-full rounded-2xl"
+            >
+              <div className="h-full glass-3d-panel rounded-2xl border border-white/10 p-7 sm:p-9 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.08] font-mono text-[11px]">
+                    <span className="px-2.5 py-1 rounded-full bg-[#E58E26]/15 border border-[#E58E26]/35 text-[#ffcf70] uppercase tracking-wider">
+                      Topic 0{activeIndex + 1} &bull; {current.tag}
+                    </span>
+                    <span className="text-[#8A919E]">
+                      0{activeIndex + 1} / 0{FAQ_ITEMS.length}
+                    </span>
+                  </div>
+
+                  <div key={current.q} className="animate-fade-in">
+                    <h3 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC] mt-6 leading-tight">
+                      {current.q}
+                    </h3>
+                    <p className="text-base sm:text-lg text-[#cbd5e1] mt-5 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+                      {current.a}
+                    </p>
+                  </div>
                 </div>
-              </Card3D>
-            );
-          })}
+
+                {/* Simple Stepper Bar */}
+                <div className="mt-8 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+                  <div className="flex items-center gap-1.5">
+                    {FAQ_ITEMS.map((item, idx) => (
+                      <button
+                        key={item.tag}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-label={`Select question ${idx + 1}`}
+                        className="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+                        style={{
+                          width: idx === activeIndex ? '24px' : '8px',
+                          backgroundColor: idx === activeIndex ? '#E58E26' : 'rgba(255,255,255,0.16)',
+                        }}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 hover:border-white/25 text-[#cbd5e1] cursor-pointer transition-colors"
+                    >
+                      &larr; Prev
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      className="px-3.5 py-1.5 rounded-lg bg-[#E58E26] hover:bg-[#d07e1e] text-[#121316] font-semibold cursor-pointer transition-colors"
+                    >
+                      Next &rarr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </Card3D>
+          </div>
         </div>
       </div>
     </section>
