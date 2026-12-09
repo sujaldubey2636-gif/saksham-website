@@ -38,9 +38,9 @@ const TRUST_FEATURES = {
 };
 
 const SCULPTURE_MODES = [
-  { id: 'assemble', label: 'Gyro Core', icon: '360' },
-  { id: 'explode', label: 'Holo Explode', icon: 'open_in_full' },
-  { id: 'wave', label: 'Vortex Wave', icon: 'cyclone' },
+  { id: 'assemble', label: 'Full Suite', icon: 'laptop_mac' },
+  { id: 'explode', label: 'Explode Layers', icon: 'layers' },
+  { id: 'wave', label: 'Client Screen', icon: 'visibility' },
 ];
 
 export default function HeroSection() {
@@ -57,22 +57,43 @@ export default function HeroSection() {
   const featureData = activeFeature ? TRUST_FEATURES[activeFeature] : null;
 
   return (
-    <section className="relative w-full min-h-[calc(100vh)] flex items-center bg-[#0d0f14] text-[#F0F1F3] px-6 sm:px-10 lg:px-16 pt-24 pb-14 lg:pt-24 lg:pb-16 border-b border-white/[0.06] overflow-hidden">
-      {/* Subtle Ambient Architectural Depth Backdrop (Never collides with copy) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 spatial-grid-bg opacity-55" />
+    <section className="relative w-full min-h-[calc(100vh)] flex items-end lg:items-center bg-[#0c0e13] text-[#F0F1F3] px-6 sm:px-10 lg:px-16 pt-48 sm:pt-56 lg:pt-24 pb-10 lg:pb-12 border-b border-white/[0.06] overflow-hidden">
+      {/* FULL-BLEED REALISTIC 3D STUDIO HARDWARE CANVAS (UI Overlaps Cleanly Above) */}
+      <div className="absolute inset-0 z-[1]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 spatial-grid-bg opacity-40"
+        />
+        <Suspense
+          fallback={
+            <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#8A919E]">
+              Initializing Studio 3D Showcase...
+            </div>
+          }
+        >
+          <HeroScene3D
+            mode={sculptureMode}
+            activeFeature={activeFeature}
+            onSelectFeature={(key) => setActiveFeature((prev) => (prev === key ? null : key))}
+          />
+        </Suspense>
+      </div>
+
+      {/* Directional Atmospheric Contrast Scrim (Protects overlapping UI legibility without hiding 3D depth) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-[10%] w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(229,142,38,0.12)_0%,rgba(76,215,246,0.05)_45%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#0c0e13]/95 via-[#0c0e13]/58 to-transparent lg:bg-gradient-to-r lg:from-[#0c0e13]/92 lg:via-[#0c0e13]/48 lg:to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#121316] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 z-[2] bg-gradient-to-t from-[#121316] to-transparent"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column: Clean Typographic Hero + CTAs (6 cols) */}
-        <div className="lg:col-span-6 flex flex-col items-start justify-center text-left order-2 lg:order-1">
-          <div className="pill-eyebrow mb-6">
+      {/* Overlapping Foreground Hero Interface (pointer-events-none allows 3D orbit drag anywhere in open space) */}
+      <div className="relative z-10 pointer-events-none max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end lg:items-center">
+        {/* Left Overlapping Editorial Glass Block */}
+        <div className="lg:col-span-6 flex flex-col items-start justify-center text-left">
+          <div className="pill-eyebrow mb-5 pointer-events-auto backdrop-blur-md">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
@@ -80,24 +101,24 @@ export default function HeroSection() {
             <span className="text-[#E5E9F0]">Direct Senior Engineering &bull; Open for Builds</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-bold tracking-tight text-[#F8FAFC] leading-[1.07] font-['Bricolage_Grotesque',sans-serif]">
+          <h1 className="pointer-events-auto text-4xl sm:text-5xl xl:text-[3.45rem] font-bold tracking-tight text-[#F8FAFC] leading-[1.07] font-['Bricolage_Grotesque',sans-serif] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)]">
             We build the systems that grow your business —{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffcf70] via-[#E58E26] to-[#4cd7f6]">
               crafted for trust.
             </span>
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-[#B5BCC8] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+          <p className="pointer-events-auto mt-4 sm:mt-5 text-sm sm:text-lg text-[#D0D6E0] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
             Zero account managers, zero bloated retainers, zero outsourcing. Work directly with Saksham, inspect live staging builds every 3 days, and own 100% of your GitHub repository from day one.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="pointer-events-auto mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={() => scrollToSection('contact-section')}
               onMouseEnter={() => window.triggerHyperdrive && window.triggerHyperdrive(true)}
               onMouseLeave={() => window.triggerHyperdrive && window.triggerHyperdrive(false)}
-              className="btn-primary px-6 py-3.5 rounded-xl text-sm shadow-[0_10px_30px_rgba(229,142,38,0.28)] cursor-pointer select-none"
+              className="btn-primary px-6 py-3.5 rounded-xl text-sm shadow-[0_12px_34px_rgba(229,142,38,0.35)] cursor-pointer select-none"
             >
               Start Your Project &rarr;
             </button>
@@ -107,79 +128,54 @@ export default function HeroSection() {
               onClick={() => scrollToSection('onboarding-section')}
               onMouseEnter={() => window.triggerHyperdrive && window.triggerHyperdrive(true)}
               onMouseLeave={() => window.triggerHyperdrive && window.triggerHyperdrive(false)}
-              className="btn-secondary px-5 py-3.5 rounded-xl text-sm bg-[#161922]/85 border-white/10 hover:border-[#ffcf70]/50 cursor-pointer select-none flex items-center gap-2"
+              className="btn-secondary px-5 py-3.5 rounded-xl text-sm bg-[#141720]/85 backdrop-blur-md border-white/15 hover:border-[#ffcf70]/55 cursor-pointer select-none flex items-center gap-2"
             >
               <span className="material-symbols-outlined text-[18px] text-[#4cd7f6]">verified</span>
               <span>How Onboarding Works</span>
             </button>
           </div>
 
-          <div className="mt-9 pt-5 border-t border-white/10 w-full flex flex-wrap items-center gap-6 sm:gap-8 font-mono">
+          <div className="pointer-events-auto mt-7 sm:mt-8 pt-4 border-t border-white/15 w-full max-w-lg flex flex-wrap items-center gap-5 sm:gap-7 font-mono">
             <div className="flex items-center gap-2.5">
               <div className="text-xl sm:text-2xl font-bold text-[#ffcf70]">100%</div>
-              <div className="text-[11px] text-[#9BA3B0] uppercase tracking-wider leading-tight">
+              <div className="text-[11px] text-[#B5BCC8] uppercase tracking-wider leading-tight">
                 Code Ownership
               </div>
             </div>
 
-            <div className="hidden sm:block h-6 w-px bg-white/10" />
+            <div className="hidden sm:block h-6 w-px bg-white/15" />
 
             <div className="flex items-center gap-2.5">
               <div className="text-xl sm:text-2xl font-bold text-emerald-400">99+</div>
-              <div className="text-[11px] text-[#9BA3B0] uppercase tracking-wider leading-tight">
+              <div className="text-[11px] text-[#B5BCC8] uppercase tracking-wider leading-tight">
                 PageSpeed Score
               </div>
             </div>
 
-            <div className="hidden sm:block h-6 w-px bg-white/10" />
+            <div className="hidden sm:block h-6 w-px bg-white/15" />
 
             <div className="flex items-center gap-2.5">
               <div className="text-xl sm:text-2xl font-bold text-[#4cd7f6]">3-Day</div>
-              <div className="text-[11px] text-[#9BA3B0] uppercase tracking-wider leading-tight">
+              <div className="text-[11px] text-[#B5BCC8] uppercase tracking-wider leading-tight">
                 Live Demo Cycles
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Dedicated Collision-Free 3D Kinetic Sculpture Stage + Proof Dock (6 cols) */}
-        <div className="lg:col-span-6 flex flex-col items-center lg:items-end order-1 lg:order-2">
-          {/* Dedicated 3D Sculpture Canvas + Perspective Spatial Pedestal */}
-          <div className="w-full h-[310px] sm:h-[370px] lg:h-[430px] relative">
-            {/* Subtle 3D Studio Horizon Grid under the floating gyroscope */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-4 bottom-2 h-28 spatial-perspective-floor opacity-75"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 bottom-6 -translate-x-1/2 w-56 h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(76,215,246,0.22),rgba(229,142,38,0.12),transparent_72%)] blur-xl"
-            />
-
-            <Suspense
-              fallback={
-                <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#8A919E]">
-                  Initializing 3D Core...
-                </div>
-              }
-            >
-              <HeroScene3D
-                mode={sculptureMode}
-                activeFeature={activeFeature}
-                onSelectFeature={(key) => setActiveFeature((prev) => (prev === key ? null : key))}
-              />
-            </Suspense>
-
-            {/* Static Spatial Interaction Micro-Caption (never blocks mouse) */}
-            <div className="pointer-events-none absolute top-2 right-2 hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#13161E]/75 border border-white/[0.08] text-[10px] font-mono text-[#9BA3B0] backdrop-blur-md">
+        {/* Right Floating HUD Column (Open top space reveals the 3D Titanium Suite; compact Dock sits bottom-right) */}
+        <div className="lg:col-span-6 flex flex-col items-center lg:items-end justify-end">
+          {/* Open Viewport Window directly over 3D Titanium Laptop, Mobile & Floating Trust Cards */}
+          <div className="hidden lg:flex w-full h-[270px] xl:h-[300px] items-start justify-end pointer-events-none">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#13161E]/75 border border-white/10 text-[10px] font-mono text-[#B5BCC8] backdrop-blur-md">
               <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6] animate-pulse" />
-              <span>Drag 360&deg; &bull; Click glowing nodes</span>
+              <span>Drag background to orbit &bull; Click floating 3D cards</span>
             </div>
           </div>
 
-          {/* Sleek Interactive 3D Mode Switcher */}
-          <div className="w-full max-w-md -mt-1 mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#13161E]/90 border border-white/10 font-mono text-[10px] shadow-lg">
+          {/* Interactive 3D Switcher Pill Overlapping Lower Canvas */}
+          <div className="pointer-events-auto w-full max-w-md mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#12151D]/90 backdrop-blur-md border border-white/15 font-mono text-[10px] shadow-xl">
               {SCULPTURE_MODES.map((m) => {
                 const isActive = sculptureMode === m.id;
                 return (
@@ -190,7 +186,7 @@ export default function HeroSection() {
                     className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#E58E26] text-[#121316] font-semibold shadow-sm'
-                        : 'text-[#9BA3B0] hover:text-[#F0F1F3]'
+                        : 'text-[#A0A8B8] hover:text-[#F0F1F3]'
                     }`}
                   >
                     <span className="material-symbols-outlined text-[13px]">{m.icon}</span>
@@ -203,14 +199,14 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
-              className="px-2.5 py-1.5 rounded-xl bg-[#4cd7f6]/10 border border-[#4cd7f6]/35 hover:border-[#ffcf70]/60 text-[#4cd7f6] hover:text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl bg-[#12151D]/90 backdrop-blur-md border border-[#4cd7f6]/35 hover:border-[#ffcf70]/60 text-[#4cd7f6] hover:text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer shadow-lg"
             >
-              Shockwave &#9889;
+              Sync Pulse &#9889;
             </button>
           </div>
 
-          {/* Compact Verified Client & Guarantee Proof Dock */}
-          <div className="w-full max-w-md perspective-1200">
+          {/* Overlapping Verified Client & Trust Proof Glass Card */}
+          <div className="pointer-events-auto w-full max-w-md perspective-1200">
             <Card3D
               maxTilt={6}
               glare={true}
@@ -219,7 +215,7 @@ export default function HeroSection() {
               glowColor="rgba(255,207,112,0.5)"
               className="rounded-2xl"
             >
-              <div className="glass-3d-panel rounded-2xl border border-white/10 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+              <div className="glass-3d-panel rounded-2xl border border-white/15 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
                 <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-white/[0.08] font-mono text-[10px]">
                   <button
                     type="button"
