@@ -37,9 +37,15 @@ const TRUST_FEATURES = {
   },
 };
 
+const SCULPTURE_MODES = [
+  { id: 'assemble', label: 'Assemble', icon: 'view_in_ar' },
+  { id: 'explode', label: 'Explode Core', icon: 'open_in_full' },
+  { id: 'wave', label: 'Kinetic Wave', icon: 'waves' },
+];
+
 export default function HeroSection() {
   const [activeFeature, setActiveFeature] = useState(null);
-  const [calmMode, setCalmMode] = useState(false);
+  const [sculptureMode, setSculptureMode] = useState('assemble');
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -51,31 +57,21 @@ export default function HeroSection() {
   const featureData = activeFeature ? TRUST_FEATURES[activeFeature] : null;
 
   return (
-    <section className="relative w-full min-h-[100vh] flex items-end lg:items-center bg-[#0d0f14] text-[#F0F1F3] px-6 sm:px-10 lg:px-16 pb-12 pt-[270px] sm:pt-[320px] lg:pt-28 lg:pb-16 border-b border-white/[0.06] overflow-hidden">
-      {/* Natural 3D Sun & Lit Topographic Horizon Canvas */}
-      <div className="absolute inset-0 z-0 animate-fade-in">
-        <Suspense fallback={<div className="w-full h-full bg-[#0d0f14]" />}>
-          <HeroScene3D
-            activeFeature={activeFeature}
-            calmMode={calmMode}
-            onSelectFeature={(key) => setActiveFeature((prev) => (prev === key ? null : key))}
-          />
-        </Suspense>
-      </div>
-
-      {/* Left-only gentle readability scrim + seamless bottom edge blend into #121316 */}
+    <section className="relative w-full min-h-[calc(100vh)] flex items-center bg-[#0d0f14] text-[#F0F1F3] px-6 sm:px-10 lg:px-16 pt-24 pb-14 lg:pt-24 lg:pb-16 border-b border-white/[0.06] overflow-hidden">
+      {/* Subtle Ambient Architectural Depth Backdrop (Never collides with copy) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 spatial-grid-bg opacity-55" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[46%] bg-gradient-to-r from-[#0d0f14]/80 via-[#0d0f14]/30 to-transparent z-[1]"
+        className="pointer-events-none absolute -top-20 right-[10%] w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(229,142,38,0.12)_0%,rgba(76,215,246,0.05)_45%,transparent_70%)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#121316] to-transparent z-[1]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#121316] to-transparent"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end lg:items-stretch pointer-events-none">
-        {/* Left Column: Clean Spatial Headline, Pitch & CTAs (6 cols) */}
-        <div className="lg:col-span-6 flex flex-col items-start justify-center text-left pointer-events-none lg:py-6">
+      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left Column: Clean Typographic Hero + CTAs (6 cols) */}
+        <div className="lg:col-span-6 flex flex-col items-start justify-center text-left order-2 lg:order-1">
           <div className="pill-eyebrow mb-6">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -84,18 +80,18 @@ export default function HeroSection() {
             <span className="text-[#E5E9F0]">Direct Senior Engineering &bull; Open for Builds</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-bold tracking-tight text-[#F8FAFC] leading-[1.07] font-['Bricolage_Grotesque',sans-serif] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+          <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-bold tracking-tight text-[#F8FAFC] leading-[1.07] font-['Bricolage_Grotesque',sans-serif]">
             We build the systems that grow your business —{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffcf70] via-[#E58E26] to-[#4cd7f6]">
               crafted for trust.
             </span>
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-[#C2C8D2] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-            Zero account managers, zero bloated retainers, zero outsourcing. Work directly with Saksham, review live staging builds every 3 days, and own 100% of your GitHub repository from day one.
+          <p className="mt-5 text-base sm:text-lg text-[#B5BCC8] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+            Zero account managers, zero bloated retainers, zero outsourcing. Work directly with Saksham, inspect live staging builds every 3 days, and own 100% of your GitHub repository from day one.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3.5 pointer-events-auto">
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={() => scrollToSection('contact-section')}
@@ -111,7 +107,7 @@ export default function HeroSection() {
               onClick={() => scrollToSection('onboarding-section')}
               onMouseEnter={() => window.triggerHyperdrive && window.triggerHyperdrive(true)}
               onMouseLeave={() => window.triggerHyperdrive && window.triggerHyperdrive(false)}
-              className="btn-secondary px-5 py-3.5 rounded-xl text-sm backdrop-blur-md bg-[#161922]/80 border-white/10 hover:border-[#ffcf70]/50 cursor-pointer select-none flex items-center gap-2"
+              className="btn-secondary px-5 py-3.5 rounded-xl text-sm bg-[#161922]/85 border-white/10 hover:border-[#ffcf70]/50 cursor-pointer select-none flex items-center gap-2"
             >
               <span className="material-symbols-outlined text-[18px] text-[#4cd7f6]">verified</span>
               <span>How Onboarding Works</span>
@@ -146,9 +142,59 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column: Clear Stage for Natural 3D Sun + Compact Translucent Proof Dock (6 cols) */}
-        <div className="lg:col-span-6 flex flex-col justify-end items-stretch lg:items-end lg:min-h-[520px] pointer-events-none">
-          <div className="w-full max-w-md pointer-events-auto perspective-1200">
+        {/* Right Column: Dedicated Collision-Free 3D Kinetic Sculpture Stage + Proof Dock (6 cols) */}
+        <div className="lg:col-span-6 flex flex-col items-center lg:items-end order-1 lg:order-2">
+          {/* Dedicated 3D Sculpture Canvas */}
+          <div className="w-full h-[300px] sm:h-[360px] lg:h-[420px] relative">
+            <Suspense
+              fallback={
+                <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#8A919E]">
+                  Initializing 3D Core...
+                </div>
+              }
+            >
+              <HeroScene3D
+                mode={sculptureMode}
+                activeFeature={activeFeature}
+                onSelectFeature={(key) => setActiveFeature((prev) => (prev === key ? null : key))}
+              />
+            </Suspense>
+          </div>
+
+          {/* Sleek Interactive 3D Mode Switcher */}
+          <div className="w-full max-w-md -mt-2 mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#13161E]/90 border border-white/10 font-mono text-[10px] shadow-lg">
+              {SCULPTURE_MODES.map((m) => {
+                const isActive = sculptureMode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setSculptureMode(m.id)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#E58E26] text-[#121316] font-semibold shadow-sm'
+                        : 'text-[#9BA3B0] hover:text-[#F0F1F3]'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[13px]">{m.icon}</span>
+                    <span>{m.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
+              className="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#ffcf70]/50 text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer"
+            >
+              Pulse &#9889;
+            </button>
+          </div>
+
+          {/* Compact Verified Client & Guarantee Proof Dock */}
+          <div className="w-full max-w-md perspective-1200">
             <Card3D
               maxTilt={6}
               glare={true}
@@ -158,7 +204,6 @@ export default function HeroSection() {
               className="rounded-2xl"
             >
               <div className="glass-3d-panel rounded-2xl border border-white/10 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
-                {/* Interactive Pill Tabs Synced With Sculpted Orbital Orbs */}
                 <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-white/[0.08] font-mono text-[10px]">
                   <button
                     type="button"
@@ -252,77 +297,8 @@ export default function HeroSection() {
                     </div>
                   </div>
                 )}
-
-                <div className="mt-3 pt-3 border-t border-white/[0.08] grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
-                  <button
-                    type="button"
-                    onClick={() => setActiveFeature('github')}
-                    className={`rounded-lg px-2 py-1.5 border transition-colors cursor-pointer ${
-                      activeFeature === 'github'
-                        ? 'bg-[#E58E26]/15 border-[#E58E26]/60'
-                        : 'bg-white/[0.02] border-white/[0.06] hover:border-white/20'
-                    }`}
-                  >
-                    <span className="text-[#ffcf70] block font-semibold">DAY 01</span>
-                    <span className="text-[#9BA3B0]">Your GitHub</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveFeature('demos')}
-                    className={`rounded-lg px-2 py-1.5 border transition-colors cursor-pointer ${
-                      activeFeature === 'demos'
-                        ? 'bg-[#4cd7f6]/15 border-[#4cd7f6]/60'
-                        : 'bg-white/[0.02] border-white/[0.06] hover:border-white/20'
-                    }`}
-                  >
-                    <span className="text-[#4cd7f6] block font-semibold">DAY 03</span>
-                    <span className="text-[#9BA3B0]">Live Staging</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveFeature('speed')}
-                    className={`rounded-lg px-2 py-1.5 border transition-colors cursor-pointer ${
-                      activeFeature === 'speed'
-                        ? 'bg-emerald-500/15 border-emerald-500/60'
-                        : 'bg-white/[0.02] border-white/[0.06] hover:border-white/20'
-                    }`}
-                  >
-                    <span className="text-emerald-400 block font-semibold">LAUNCH</span>
-                    <span className="text-[#9BA3B0]">99+ &amp; Care</span>
-                  </button>
-                </div>
               </div>
             </Card3D>
-
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] font-mono text-[#8A919E]">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
-                  className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 hover:border-[#ffcf70]/50 text-[#ffcf70] transition-colors cursor-pointer"
-                >
-                  Pulse Flare &#9889;
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCalmMode((prev) => !prev)}
-                  className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
-                    calmMode
-                      ? 'bg-[#4cd7f6]/15 border-[#4cd7f6]/45 text-[#4cd7f6]'
-                      : 'bg-white/[0.04] border-white/10 hover:border-white/25 text-[#9BA3B0]'
-                  }`}
-                >
-                  {calmMode ? 'Calm Orbit: On' : 'Calm Orbit'}
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={() => scrollToSection('work-section')}
-                className="text-[#ffcf70] hover:underline cursor-pointer"
-              >
-                Case studies &rarr;
-              </button>
-            </div>
           </div>
         </div>
       </div>
