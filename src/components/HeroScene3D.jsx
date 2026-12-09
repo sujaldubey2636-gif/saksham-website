@@ -41,7 +41,7 @@ export default function HeroScene3D({
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: false,
-        antialias: !isSmallScreen,
+        antialias: true,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -49,34 +49,29 @@ export default function HeroScene3D({
     }
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x121316);
+    scene.background = new THREE.Color(0x0d0f14);
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
-    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 300);
-    camera.position.set(0, 2.2, 34);
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 250);
+    camera.position.set(0, 3.2, 30);
     camera.lookAt(0, 0, 0);
 
-    const dpr = Math.min(window.devicePixelRatio || 1, isLowPowerDevice ? 1.25 : 1.75);
+    const dpr = Math.min(window.devicePixelRatio || 1, isLowPowerDevice ? 1.3 : 1.85);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
-    // Adaptive Selective HDR Bloom
+    // Subtle HDR optical bloom on bright solar highlights only
     let composer = null;
     if (!isLowPowerDevice) {
       try {
         composer = new EffectComposer(renderer);
-        const renderPass = new RenderPass(scene, camera);
-        composer.addPass(renderPass);
-
-        const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.45, 0.42, 0.74);
-        composer.addPass(bloomPass);
-
-        const outputPass = new OutputPass();
-        composer.addPass(outputPass);
+        composer.addPass(new RenderPass(scene, camera));
+        composer.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), 0.36, 0.5, 0.78));
+        composer.addPass(new OutputPass());
         composer.setPixelRatio(dpr);
         composer.setSize(width, height);
       } catch {
@@ -85,208 +80,177 @@ export default function HeroScene3D({
     }
 
     // =========================================================
-    // 1. STUDIO & SOLAR LIGHTING
+    // 1. NATURAL STUDIO & SOLAR LIGHTING
     // =========================================================
-    const ambientLight = new THREE.AmbientLight(0x283044, 1.4);
+    const ambientLight = new THREE.AmbientLight(0x283248, 1.3);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.0);
-    keyLight.position.set(12, 16, 18);
+    const keyLight = new THREE.DirectionalLight(0xfff4df, 1.6);
+    keyLight.position.set(10, 14, 16);
     scene.add(keyLight);
 
-    const sunPointLight = new THREE.PointLight(0xffb444, 85, 110, 1.3);
+    const sunPointLight = new THREE.PointLight(0xffb558, 70, 95, 1.4);
     scene.add(sunPointLight);
 
-    const rimLight = new THREE.PointLight(0x4cd7f6, 34, 90, 1.4);
-    rimLight.position.set(-14, -6, 16);
-    scene.add(rimLight);
+    const coolRimLight = new THREE.PointLight(0x52b6ff, 22, 80, 1.5);
+    coolRimLight.position.set(-14, 4, 14);
+    scene.add(coolRimLight);
 
     // =========================================================
-    // 2. GPU-DRIVEN STEADY HORIZON WAVE GRID
+    // 2. NATURAL LIT 3D SCULPTED TERRAIN / SILK OCEAN
+    //    Continuous GLSL heightfield + analytical normals reflecting sunlight
     // =========================================================
-    const COLOR_GOLD = new THREE.Color(0xffd06b);
-    const COLOR_AMBER = new THREE.Color(0xe58e26);
-    const COLOR_CYAN = new THREE.Color(0x4cd7f6);
-    const COLOR_DARK = new THREE.Color(0x181b24);
+    const terrainGeo = new THREE.PlaneGeometry(88, 52, isSmallScreen ? 64 : 96, isSmallScreen ? 42 : 64);
+    terrainGeo.rotateX(-Math.PI / 2);
 
-    const cols = isSmallScreen ? 32 : 46;
-    const rows = isSmallScreen ? 18 : 26;
-    const count = cols * rows;
-    const separation = 1.88;
-
-    const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
-
-    let pIdx = 0;
-    for (let ix = 0; ix < cols; ix++) {
-      for (let iy = 0; iy < rows; iy++) {
-        const x = (ix - cols / 2) * separation;
-        const z = (iy - rows / 2) * separation - 6;
-        const baseY = Math.sin(ix * 0.25) * 0.9 + Math.cos(iy * 0.25) * 0.9 - 8.2;
-
-        positions[pIdx * 3] = x;
-        positions[pIdx * 3 + 1] = baseY;
-        positions[pIdx * 3 + 2] = z;
-
-        const dist = Math.hypot(x - 6, z + 6) / 36;
-        const c = new THREE.Color();
-        if (dist < 0.35) {
-          c.lerpColors(COLOR_GOLD, COLOR_AMBER, dist / 0.35);
-        } else if (dist < 0.72) {
-          c.lerpColors(COLOR_AMBER, COLOR_CYAN, (dist - 0.35) / 0.37);
-        } else {
-          c.lerpColors(COLOR_CYAN, COLOR_DARK, Math.min(1, (dist - 0.72) / 0.35));
-        }
-
-        colors[pIdx * 3] = c.r;
-        colors[pIdx * 3 + 1] = c.g;
-        colors[pIdx * 3 + 2] = c.b;
-        pIdx++;
-      }
-    }
-
-    const posAttr = new THREE.BufferAttribute(positions, 3);
-    const colAttr = new THREE.BufferAttribute(colors, 3);
-
-    const waveGeometry = new THREE.BufferGeometry();
-    waveGeometry.setAttribute('position', posAttr);
-    waveGeometry.setAttribute('aColor', colAttr);
-
-    const waveUniforms = {
-      uWaveTime: { value: 0 },
+    const terrainUniforms = {
+      uTime: { value: 0 },
       uMouseWorld: { value: new THREE.Vector2(0, 0) },
-      uShockCenter: { value: new THREE.Vector2(7.5, 0) },
-      uShockRadius: { value: 0 },
-      uShockStrength: { value: 0 },
-      uPointSize: { value: isSmallScreen ? 10.5 : 13.5 },
-      uAccentColor: { value: new THREE.Color(0xe58e26) },
+      uSunPos: { value: new THREE.Vector3(6.8, 1.8, 0) },
+      uPulseRadius: { value: 0 },
+      uPulseStrength: { value: 0 },
+      uAccentTint: { value: new THREE.Color(0xe58e26) },
     };
 
-    const sharedWaveVertexShader = `
-      uniform float uWaveTime;
-      uniform vec2 uMouseWorld;
-      uniform vec2 uShockCenter;
-      uniform float uShockRadius;
-      uniform float uShockStrength;
-      uniform float uPointSize;
-      attribute vec3 aColor;
-      varying vec3 vColor;
-
-      void main() {
-        vColor = aColor;
-        vec3 pos = position;
-
-        float w1 = sin(pos.x * 0.13 + uWaveTime) * 1.15;
-        float w2 = cos(pos.z * 0.12 + uWaveTime * 0.8) * 1.15;
-        float w3 = sin((pos.x + pos.z) * 0.075 + uWaveTime * 0.75) * 0.65;
-
-        float mDist = distance(pos.xz, uMouseWorld);
-        float mRipple = mDist < 12.0 ? -(12.0 - mDist) * 0.14 : 0.0;
-
-        float swDist = abs(distance(pos.xz, uShockCenter) - uShockRadius);
-        float swRipple = (uShockStrength > 0.001 && swDist < 4.5)
-          ? sin(((4.5 - swDist) * 3.14159265) / 4.5) * 3.4 * uShockStrength
-          : 0.0;
-
-        pos.y += w1 + w2 + w3 + mRipple + swRipple;
-        vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-        gl_PointSize = uPointSize * (28.0 / max(1.0, -mvPosition.z));
-        gl_Position = projectionMatrix * mvPosition;
-      }
-    `;
-
-    const waveMaterial = new THREE.ShaderMaterial({
-      uniforms: waveUniforms,
+    const terrainMat = new THREE.ShaderMaterial({
+      uniforms: terrainUniforms,
       transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      vertexShader: sharedWaveVertexShader,
-      fragmentShader: `
-        uniform vec3 uAccentColor;
-        varying vec3 vColor;
+      vertexShader: `
+        uniform float uTime;
+        uniform vec2 uMouseWorld;
+        uniform vec3 uSunPos;
+        uniform float uPulseRadius;
+        uniform float uPulseStrength;
+
+        varying vec3 vWorldPos;
+        varying vec3 vNormalDir;
+        varying float vHeight;
+
+        float waveHeight(vec2 xz) {
+          float s1 = sin(xz.x * 0.14 + uTime * 0.55) * cos(xz.y * 0.12 - uTime * 0.4) * 1.1;
+          float s2 = sin((xz.x + xz.y) * 0.08 + uTime * 0.35) * 0.65;
+          float s3 = cos(xz.x * 0.27 - xz.y * 0.19 + uTime * 0.45) * 0.32;
+
+          float md = distance(xz, uMouseWorld);
+          float mWave = md < 9.0 ? -sin((1.0 - md / 9.0) * 1.5707) * 0.75 : 0.0;
+
+          float sd = abs(distance(xz, uSunPos.xz) - uPulseRadius);
+          float pWave = (uPulseStrength > 0.001 && sd < 4.2)
+            ? sin(((4.2 - sd) * 3.14159265) / 4.2) * 1.6 * uPulseStrength
+            : 0.0;
+
+          return s1 + s2 + s3 + mWave + pWave;
+        }
+
         void main() {
-          float d = length(gl_PointCoord - vec2(0.5));
-          if (d > 0.5) discard;
-          float glow = pow(1.0 - d * 2.0, 1.8);
-          vec3 tinted = mix(vColor, uAccentColor, 0.28);
-          vec3 col = mix(tinted, vec3(1.0, 0.97, 0.88), glow * 0.42);
-          gl_FragColor = vec4(col, glow * 0.84);
+          vec3 pos = position;
+          float h = waveHeight(pos.xz);
+          pos.y += h;
+
+          // Analytical finite-difference normal for smooth sunlit specular shading
+          float eps = 0.25;
+          float hx = waveHeight(pos.xz + vec2(eps, 0.0));
+          float hz = waveHeight(pos.xz + vec2(0.0, eps));
+          vec3 n = normalize(vec3(h - hx, eps, h - hz));
+
+          vec4 worldPosition = modelMatrix * vec4(pos, 1.0);
+          vWorldPos = worldPosition.xyz;
+          vNormalDir = normalize(mat3(modelMatrix) * n);
+          vHeight = h;
+
+          gl_Position = projectionMatrix * viewMatrix * worldPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uSunPos;
+        uniform vec3 uAccentTint;
+        varying vec3 vWorldPos;
+        varying vec3 vNormalDir;
+        varying float vHeight;
+
+        void main() {
+          vec3 N = normalize(vNormalDir);
+          vec3 V = normalize(cameraPosition - vWorldPos);
+          vec3 L = normalize(uSunPos - vWorldPos);
+          vec3 H = normalize(L + V);
+
+          // Base deep silk-obsidian surface
+          vec3 baseDark = vec3(0.048, 0.055, 0.078);
+          vec3 crestSlate = vec3(0.09, 0.11, 0.155);
+          vec3 surface = mix(baseDark, crestSlate, clamp(vHeight * 0.35 + 0.5, 0.0, 1.0));
+
+          // Natural golden sunlight diffuse + smooth specular reflection path across water/silk waves
+          float sunDist = length(uSunPos - vWorldPos);
+          float atten = 1.0 / (1.0 + sunDist * sunDist * 0.0045);
+          float diff = max(dot(N, L), 0.0);
+          float spec = pow(max(dot(N, H), 0.0), 42.0);
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+
+          surface += uAccentTint * diff * atten * 0.42;
+          surface += mix(vec3(1.0, 0.88, 0.62), uAccentTint, 0.35) * spec * atten * 1.1;
+          surface += vec3(0.28, 0.65, 0.92) * fresnel * 0.08;
+
+          // Ultra-subtle architectural contour lines etched delicately on the waves
+          vec2 grid = abs(fract(vWorldPos.xz * 0.32 - 0.5) - 0.5) / fwidth(vWorldPos.xz * 0.32);
+          float line = 1.0 - min(min(grid.x, grid.y), 1.0);
+          surface += mix(vec3(0.18, 0.22, 0.30), uAccentTint, 0.3) * line * 0.09;
+
+          // Natural radial horizon vignette so edges melt seamlessly into #0d0f14
+          float edgeX = smoothstep(42.0, 16.0, abs(vWorldPos.x));
+          float edgeZ = smoothstep(25.0, 8.0, abs(vWorldPos.z + 2.0));
+          float alpha = edgeX * edgeZ * 0.96;
+
+          gl_FragColor = vec4(surface, alpha);
         }
       `,
     });
-    const waveParticles = new THREE.Points(waveGeometry, waveMaterial);
-    waveParticles.frustumCulled = false;
-    scene.add(waveParticles);
-
-    const lineIndices = [];
-    for (let ix = 0; ix < cols; ix++) {
-      for (let iy = 0; iy < rows; iy++) {
-        const current = ix * rows + iy;
-        if (ix < cols - 1) lineIndices.push(current, (ix + 1) * rows + iy);
-        if (iy < rows - 1) lineIndices.push(current, ix * rows + (iy + 1));
-      }
-    }
-    const waveLineGeo = new THREE.BufferGeometry();
-    waveLineGeo.setAttribute('position', posAttr);
-    waveLineGeo.setAttribute('aColor', colAttr);
-    waveLineGeo.setIndex(lineIndices);
-
-    const waveLineMat = new THREE.ShaderMaterial({
-      uniforms: waveUniforms,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      vertexShader: sharedWaveVertexShader,
-      fragmentShader: `
-        uniform vec3 uAccentColor;
-        varying vec3 vColor;
-        void main() {
-          gl_FragColor = vec4(mix(vColor, uAccentColor, 0.4), 0.13);
-        }
-      `,
-    });
-    const waveLines = new THREE.LineSegments(waveLineGeo, waveLineMat);
-    waveLines.frustumCulled = false;
-    scene.add(waveLines);
+    const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+    terrainMesh.position.set(0, -6.2, -3);
+    scene.add(terrainMesh);
 
     // =========================================================
-    // 3. CALM DEEP-SPACE STARFIELD
+    // 3. SUBTLE NATURAL STAR DUST (Calm atmospheric depth)
     // =========================================================
-    const bgStarCount = isSmallScreen ? 260 : 560;
-    const bgStarGeo = new THREE.BufferGeometry();
-    const bgStarPos = new Float32Array(bgStarCount * 3);
-    for (let i = 0; i < bgStarCount * 3; i += 3) {
-      bgStarPos[i] = (Math.random() - 0.5) * 160;
-      bgStarPos[i + 1] = (Math.random() - 0.5) * 100;
-      bgStarPos[i + 2] = -25 - Math.random() * 80;
+    const starCount = isSmallScreen ? 180 : 380;
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount * 3; i += 3) {
+      starPos[i] = (Math.random() - 0.5) * 110;
+      starPos[i + 1] = -2 + Math.random() * 44;
+      starPos[i + 2] = -18 - Math.random() * 60;
     }
-    bgStarGeo.setAttribute('position', new THREE.BufferAttribute(bgStarPos, 3));
-    const bgStarMat = new THREE.PointsMaterial({
-      color: 0xffe8bf,
-      size: 0.15,
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({
+      color: 0xffeacc,
+      size: 0.12,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.32,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const bgStarMesh = new THREE.Points(bgStarGeo, bgStarMat);
-    scene.add(bgStarMesh);
+    const starMesh = new THREE.Points(starGeo, starMat);
+    scene.add(starMesh);
 
     // =========================================================
-    // 4. STEADY PRECISION 3D GLOWING SUN & EQUATORIAL DIAL
+    // 4. NATURAL PROPORTIONED 3D GLOWING SUN & GLASS ORBITAL SYSTEM
+    //    Refined ~35% smaller footprint, natural limb darkening, zero clunky text boxes
     // =========================================================
     const sunGroup = new THREE.Group();
-    const basePosition = new THREE.Vector3(7.5, 2.0, 0);
+    const basePosition = new THREE.Vector3(6.8, 1.5, 0);
     sunGroup.position.copy(basePosition);
     scene.add(sunGroup);
 
-    const createCrispHaloTex = (stops) => {
+    // Soft natural radial corona atmosphere (clean multi-stop smooth falloff)
+    const createAtmosphericHalo = () => {
       const c = document.createElement('canvas');
       c.width = 256;
       c.height = 256;
       const ctx = c.getContext('2d');
-      const g = ctx.createRadialGradient(128, 128, 18, 128, 128, 128);
-      stops.forEach(([pos, col]) => g.addColorStop(pos, col));
+      const g = ctx.createRadialGradient(128, 128, 16, 128, 128, 128);
+      g.addColorStop(0.0, 'rgba(255, 240, 200, 0.62)');
+      g.addColorStop(0.22, 'rgba(255, 178, 76, 0.34)');
+      g.addColorStop(0.55, 'rgba(229, 126, 36, 0.08)');
+      g.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, 256, 256);
       const tex = new THREE.CanvasTexture(c);
@@ -294,70 +258,25 @@ export default function HeroScene3D({
       return tex;
     };
 
-    const coronaBloomTex = createCrispHaloTex([
-      [0.0, 'rgba(255, 246, 210, 0.68)'],
-      [0.3, 'rgba(255, 185, 65, 0.38)'],
-      [0.62, 'rgba(229, 130, 28, 0.09)'],
-      [1.0, 'rgba(0, 0, 0, 0)'],
-    ]);
-    const coronaBloomMat = new THREE.SpriteMaterial({
-      map: coronaBloomTex,
+    const haloTex = createAtmosphericHalo();
+    const haloMat = new THREE.SpriteMaterial({
+      map: haloTex,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const coronaBloomSprite = new THREE.Sprite(coronaBloomMat);
-    coronaBloomSprite.scale.set(11.8, 11.8, 1);
-    sunGroup.add(coronaBloomSprite);
+    const haloSprite = new THREE.Sprite(haloMat);
+    haloSprite.scale.set(8.6, 8.6, 1);
+    sunGroup.add(haloSprite);
 
     const sunUniforms = {
       uTime: { value: 0 },
       uIntensity: { value: 1.0 },
     };
 
-    // Volumetric Rays behind core
-    const raysGeo = new THREE.PlaneGeometry(15.0, 15.0);
-    const raysMat = new THREE.ShaderMaterial({
-      uniforms: sunUniforms,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      vertexShader: `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform float uTime;
-        uniform float uIntensity;
-        varying vec2 vUv;
-
-        void main() {
-          vec2 centered = vUv - 0.5;
-          float r = length(centered);
-          float angle = atan(centered.y, centered.x);
-
-          float rays1 = pow(max(0.0, sin(angle * 12.0 + uTime * 0.14)), 6.0);
-          float rays2 = pow(max(0.0, cos(angle * 7.0 - uTime * 0.10)), 5.0);
-          float streak = (rays1 * 0.65 + rays2 * 0.45);
-
-          float radialMask = smoothstep(0.5, 0.16, r) * smoothstep(0.11, 0.21, r);
-          float alpha = streak * radialMask * 0.38 * uIntensity;
-
-          vec3 col = mix(vec3(0.95, 0.55, 0.12), vec3(1.0, 0.90, 0.52), rays1);
-          gl_FragColor = vec4(col, alpha);
-        }
-      `,
-    });
-    const raysMesh = new THREE.Mesh(raysGeo, raysMat);
-    raysMesh.position.z = -0.35;
-    sunGroup.add(raysMesh);
-
-    // Incandescent Solar Sphere
-    const sunSurfaceGeo = new THREE.SphereGeometry(3.2, isSmallScreen ? 40 : 64, isSmallScreen ? 40 : 64);
-    const sunSurfaceMat = new THREE.ShaderMaterial({
+    // Natural Sun Core Sphere (radius 2.1 — clean, refined, balanced scale)
+    const sunCoreGeo = new THREE.SphereGeometry(2.1, isSmallScreen ? 40 : 64, isSmallScreen ? 40 : 64);
+    const sunCoreMat = new THREE.ShaderMaterial({
       uniforms: sunUniforms,
       vertexShader: `
         varying vec3 vNormal;
@@ -383,39 +302,44 @@ export default function HeroScene3D({
           return dot(sin(p), cos(p.yzx));
         }
 
-        float solarPlasma(vec3 p) {
-          float g1 = gyroid(p * 1.9 + vec3(uTime * 0.26, -uTime * 0.18, uTime * 0.15));
-          float g2 = gyroid(p * 3.9 - vec3(uTime * 0.38, uTime * 0.24, -uTime * 0.28));
-          float g3 = gyroid(p * 7.4 + vec3(-uTime * 0.4, uTime * 0.32, uTime * 0.2));
-          return g1 * 0.52 + g2 * 0.32 + g3 * 0.16;
+        // Smooth natural convection flow
+        float naturalPlasma(vec3 p) {
+          float f1 = gyroid(p * 2.2 + vec3(uTime * 0.18, -uTime * 0.14, uTime * 0.12));
+          float f2 = gyroid(p * 4.4 - vec3(uTime * 0.24, uTime * 0.16, -uTime * 0.2));
+          float f3 = gyroid(p * 8.2 + vec3(-uTime * 0.28, uTime * 0.22, uTime * 0.14));
+          return f1 * 0.56 + f2 * 0.30 + f3 * 0.14;
         }
 
         void main() {
           vec3 dir = normalize(vLocalPos);
-          float p = clamp(solarPlasma(dir) * 0.35 + 0.55, 0.0, 1.0);
-
-          vec3 deepMagma = vec3(0.75, 0.22, 0.02);
-          vec3 vividAmber = vec3(0.96, 0.54, 0.09);
-          vec3 radiantGold = vec3(1.0, 0.84, 0.32);
-          vec3 coreWhite = vec3(1.0, 0.98, 0.88);
-
-          vec3 col = mix(deepMagma, vividAmber, smoothstep(0.18, 0.46, p));
-          col = mix(col, radiantGold, smoothstep(0.42, 0.76, p));
-          col = mix(col, coreWhite, smoothstep(0.74, 0.96, p));
-
+          float cell = clamp(naturalPlasma(dir) * 0.32 + 0.54, 0.0, 1.0);
           float ndotv = clamp(dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0);
-          float fresnel = pow(1.0 - ndotv, 2.3);
-          col += vec3(1.0, 0.90, 0.52) * fresnel * 1.25;
 
-          gl_FragColor = vec4(col * uIntensity, 1.0);
+          // Real solar limb darkening & warm amber-gold convection gradient
+          vec3 copperEdge = vec3(0.72, 0.26, 0.04);
+          vec3 warmAmber = vec3(0.95, 0.56, 0.14);
+          vec3 softGold = vec3(1.0, 0.84, 0.42);
+          vec3 ivoryCore = vec3(1.0, 0.97, 0.88);
+
+          vec3 surfaceCol = mix(copperEdge, warmAmber, smoothstep(0.15, 0.45, cell));
+          surfaceCol = mix(surfaceCol, softGold, smoothstep(0.42, 0.78, cell));
+          surfaceCol = mix(surfaceCol, ivoryCore, smoothstep(0.75, 0.98, cell) * (0.45 + 0.55 * ndotv));
+
+          // Natural Rayleigh limb glow transition
+          float limb = pow(1.0 - ndotv, 2.8);
+          vec3 darkened = surfaceCol * mix(0.68, 1.08, pow(ndotv, 0.45));
+          vec3 finalCol = darkened + vec3(1.0, 0.72, 0.32) * limb * 0.75;
+
+          gl_FragColor = vec4(finalCol * uIntensity, 1.0);
         }
       `,
     });
-    const sunSurfaceMesh = new THREE.Mesh(sunSurfaceGeo, sunSurfaceMat);
-    sunGroup.add(sunSurfaceMesh);
+    const sunCoreMesh = new THREE.Mesh(sunCoreGeo, sunCoreMat);
+    sunGroup.add(sunCoreMesh);
 
-    const coronaShellGeo = new THREE.SphereGeometry(3.56, isSmallScreen ? 36 : 56, isSmallScreen ? 36 : 56);
-    const coronaShellMat = new THREE.ShaderMaterial({
+    // Subtle Atmospheric Rim Shell (smooth organic transition into space)
+    const rimShellGeo = new THREE.SphereGeometry(2.38, isSmallScreen ? 36 : 56, isSmallScreen ? 36 : 56);
+    const rimShellMat = new THREE.ShaderMaterial({
       uniforms: sunUniforms,
       transparent: true,
       blending: THREE.AdditiveBlending,
@@ -438,159 +362,56 @@ export default function HeroScene3D({
         varying vec3 vViewDir;
 
         void main() {
-          float rim = pow(clamp(0.72 - dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0), 3.0);
-          vec3 glow = mix(vec3(0.95, 0.46, 0.08), vec3(1.0, 0.92, 0.58), rim);
-          gl_FragColor = vec4(glow * uIntensity, rim * 0.86);
+          float rim = pow(clamp(0.70 - dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0), 3.2);
+          vec3 col = mix(vec3(0.92, 0.44, 0.10), vec3(1.0, 0.88, 0.54), rim);
+          gl_FragColor = vec4(col * uIntensity, rim * 0.82);
         }
       `,
     });
-    const coronaShellMesh = new THREE.Mesh(coronaShellGeo, coronaShellMat);
-    sunGroup.add(coronaShellMesh);
+    const rimShellMesh = new THREE.Mesh(rimShellGeo, rimShellMat);
+    sunGroup.add(rimShellMesh);
 
-    // 3D Magnetic Solar Flare Arcs
-    const flareLoops = [];
-    const flareGeos = [];
-    const flareMats = [];
-    const flareConfigs = [
-      { startAngle: 0.4, span: 1.05, height: 4.25, tiltX: 0.35, tiltZ: 0.5, color: 0xffb84d },
-      { startAngle: 2.5, span: 0.95, height: 4.1, tiltX: -0.45, tiltZ: -0.35, color: 0xffd275 },
-      { startAngle: 4.4, span: 1.0, height: 4.18, tiltX: 0.55, tiltZ: -0.6, color: 0xe58e26 },
-    ];
-
-    flareConfigs.forEach((cfg) => {
-      const rCore = 3.1;
-      const p0 = new THREE.Vector3(Math.cos(cfg.startAngle) * rCore, Math.sin(cfg.startAngle) * rCore, 0);
-      const midAngle = cfg.startAngle + cfg.span * 0.5;
-      const pMid = new THREE.Vector3(Math.cos(midAngle) * cfg.height, Math.sin(midAngle) * cfg.height, 0.5);
-      const endAngle = cfg.startAngle + cfg.span;
-      const p2 = new THREE.Vector3(Math.cos(endAngle) * rCore, Math.sin(endAngle) * rCore, 0);
-
-      const curve = new THREE.QuadraticBezierCurve3(p0, pMid, p2);
-      const tGeo = new THREE.TubeGeometry(curve, 28, 0.04, 8, false);
-      const tMat = new THREE.MeshBasicMaterial({
-        color: cfg.color,
-        transparent: true,
-        opacity: 0.62,
-        blending: THREE.AdditiveBlending,
-      });
-      const flareMesh = new THREE.Mesh(tGeo, tMat);
-      flareMesh.rotation.set(cfg.tiltX, 0, cfg.tiltZ);
-      sunSurfaceMesh.add(flareMesh);
-      flareGeos.push(tGeo);
-      flareMats.push(tMat);
-      flareLoops.push(flareMesh);
-    });
-
-    // =========================================================
-    // 5. STEADY TILTED CHRONOMETER ORBIT RING (NO CROSSING CHAOS)
-    // =========================================================
+    // Ultra-Fine Translucent Frosted-Glass & Brushed Gold Orbital Arcs (clean, compact radius)
     const orbitTiltGroup = new THREE.Group();
-    // Classic steady planetary tilt: tilted subtly forward so satellites orbit crisply
-    orbitTiltGroup.rotation.set(Math.PI * 0.39, -Math.PI * 0.08, Math.PI * 0.05);
+    orbitTiltGroup.rotation.set(Math.PI * 0.41, -Math.PI * 0.08, Math.PI * 0.04);
     sunGroup.add(orbitTiltGroup);
 
-    // Primary Golden Ring
-    const mainOrbitRadius = 6.35;
-    const goldRingGeo = new THREE.TorusGeometry(mainOrbitRadius, 0.036, 16, 140);
-    const goldRingMat = new THREE.MeshStandardMaterial({
-      color: 0xffd070,
-      emissive: 0xe58e26,
-      emissiveIntensity: 0.72,
-      metalness: 0.85,
-      roughness: 0.16,
-    });
-    const goldRing = new THREE.Mesh(goldRingGeo, goldRingMat);
-    orbitTiltGroup.add(goldRing);
-
-    // Subtle Inner Cyan Accent Track
-    const cyanRingGeo = new THREE.TorusGeometry(4.75, 0.024, 14, 128);
-    const cyanRingMat = new THREE.MeshStandardMaterial({
-      color: 0x4cd7f6,
-      emissive: 0x4cd7f6,
-      emissiveIntensity: 0.55,
-      metalness: 0.75,
-      roughness: 0.2,
+    const orbitRadius = 3.75;
+    const primaryArcGeo = new THREE.TorusGeometry(orbitRadius, 0.022, 16, 140);
+    const primaryArcMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf7d08a,
+      emissive: 0xd97f1e,
+      emissiveIntensity: 0.35,
+      metalness: 0.65,
+      roughness: 0.18,
+      clearcoat: 1.0,
       transparent: true,
-      opacity: 0.68,
+      opacity: 0.85,
     });
-    const cyanRing = new THREE.Mesh(cyanRingGeo, cyanRingMat);
-    cyanRing.rotation.set(0.25, -0.3, 0);
-    sunGroup.add(cyanRing);
+    const primaryArc = new THREE.Mesh(primaryArcGeo, primaryArcMat);
+    orbitTiltGroup.add(primaryArc);
 
-    // Swiss Precision Degree Dial Ticks around main equatorial ring
-    const tickCount = 48;
-    const tickPositions = new Float32Array(tickCount * 2 * 3);
-    for (let i = 0; i < tickCount; i++) {
-      const angle = (i / tickCount) * Math.PI * 2;
-      const isMajor = i % 4 === 0;
-      const rIn = mainOrbitRadius + 0.18;
-      const rOut = rIn + (isMajor ? 0.34 : 0.16);
-      tickPositions[i * 6] = Math.cos(angle) * rIn;
-      tickPositions[i * 6 + 1] = Math.sin(angle) * rIn;
-      tickPositions[i * 6 + 2] = 0;
-      tickPositions[i * 6 + 3] = Math.cos(angle) * rOut;
-      tickPositions[i * 6 + 4] = Math.sin(angle) * rOut;
-      tickPositions[i * 6 + 5] = 0;
-    }
-    const dialGeo = new THREE.BufferGeometry();
-    dialGeo.setAttribute('position', new THREE.BufferAttribute(tickPositions, 3));
-    const dialMat = new THREE.LineBasicMaterial({
-      color: 0xffcf70,
+    const innerHaloArcGeo = new THREE.TorusGeometry(2.95, 0.015, 12, 128);
+    const innerHaloArcMat = new THREE.MeshPhysicalMaterial({
+      color: 0x7dd3fc,
+      emissive: 0x38bdf8,
+      emissiveIntensity: 0.28,
+      metalness: 0.4,
+      roughness: 0.15,
+      clearcoat: 1.0,
       transparent: true,
-      opacity: 0.32,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.42,
     });
-    const dialTicks = new THREE.LineSegments(dialGeo, dialMat);
-    orbitTiltGroup.add(dialTicks);
+    const innerHaloArc = new THREE.Mesh(innerHaloArcGeo, innerHaloArcMat);
+    innerHaloArc.rotation.set(0.28, -0.35, 0);
+    sunGroup.add(innerHaloArc);
 
-    // 3 Evenly Spaced (120°) Steady Satellites + Sharp Labels on Equatorial Track
+    // 3 Sculpted Glass/Metallic Interactive Satellite Orbs (Zero cluttered text stickers in 3D!)
     const clickableObjects = [];
-    const createdNodeTextures = [];
-    const createdNodeMaterials = [];
-
-    const createSharpNodeSprite = (label, colorHex) => {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 128;
-      const ctx = c.getContext('2d');
-
-      ctx.fillStyle = 'rgba(18, 20, 26, 0.94)';
-      ctx.strokeStyle = colorHex;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.roundRect(8, 8, 496, 112, 28);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = colorHex;
-      ctx.beginPath();
-      ctx.arc(54, 64, 13, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.font = '600 42px "IBM Plex Mono", monospace';
-      ctx.fillStyle = '#F8FAFC';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, 92, 66);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      createdNodeTextures.push(tex);
-      const sMat = new THREE.SpriteMaterial({
-        map: tex,
-        transparent: true,
-        opacity: 0.96,
-        depthWrite: false,
-      });
-      createdNodeMaterials.push(sMat);
-      const sprite = new THREE.Sprite(sMat);
-      sprite.scale.set(3.15, 0.78, 1);
-      return sprite;
-    };
-
     const satelliteSpecs = [
-      { key: 'github', text: 'Day-1 GitHub', hex: '#ffcf70', color: 0xffd166, emissive: 0xe58e26, offset: 0 },
-      { key: 'demos', text: '3-Day Demos', hex: '#4cd7f6', color: 0x4cd7f6, emissive: 0x4cd7f6, offset: (Math.PI * 2) / 3 },
-      { key: 'speed', text: '99+ Speed', hex: '#10b981', color: 0x10b981, emissive: 0x10b981, offset: (Math.PI * 4) / 3 },
+      { key: 'github', color: 0xffd178, emissive: 0xe58e26, offset: 0 },
+      { key: 'demos', color: 0x67e8f9, emissive: 0x38bdf8, offset: (Math.PI * 2) / 3 },
+      { key: 'speed', color: 0x6ee7b7, emissive: 0x10b981, offset: (Math.PI * 4) / 3 },
     ];
 
     const satellites = [];
@@ -598,112 +419,71 @@ export default function HeroScene3D({
     const satMats = [];
 
     satelliteSpecs.forEach((spec) => {
-      const pGeo = new THREE.SphereGeometry(0.28, 24, 24);
-      const pMat = new THREE.MeshStandardMaterial({
+      const orbGeo = new THREE.SphereGeometry(0.21, 28, 28);
+      const orbMat = new THREE.MeshPhysicalMaterial({
         color: spec.color,
         emissive: spec.emissive,
-        emissiveIntensity: 1.0,
-        metalness: 0.55,
-        roughness: 0.18,
+        emissiveIntensity: 0.65,
+        metalness: 0.45,
+        roughness: 0.12,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.1,
       });
-      const mesh = new THREE.Mesh(pGeo, pMat);
-      mesh.userData.featureKey = spec.key;
+      const orbMesh = new THREE.Mesh(orbGeo, orbMat);
+      orbMesh.userData.featureKey = spec.key;
 
-      const sprite = createSharpNodeSprite(spec.text, spec.hex);
-      sprite.userData.featureKey = spec.key;
+      // Subtle glowing focus ring around each orb
+      const ringGeo = new THREE.RingGeometry(0.29, 0.34, 32);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: spec.color,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.28,
+        blending: THREE.AdditiveBlending,
+      });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      orbMesh.add(ringMesh);
 
-      orbitTiltGroup.add(mesh);
-      orbitTiltGroup.add(sprite);
-      clickableObjects.push(mesh, sprite);
+      orbitTiltGroup.add(orbMesh);
+      clickableObjects.push(orbMesh);
 
-      satGeos.push(pGeo);
-      satMats.push(pMat);
+      satGeos.push(orbGeo, ringGeo);
+      satMats.push(orbMat, ringMat);
       satellites.push({
         key: spec.key,
         accentColor: new THREE.Color(spec.color),
-        mesh,
-        mat: pMat,
-        sprite,
+        mesh: orbMesh,
+        mat: orbMat,
+        ringMesh,
+        ringMat,
         baseOffset: spec.offset,
-        currentScale: 1.0,
       });
     });
 
-    // GPU-Driven Golden Ember Dust
-    const emberCount = isSmallScreen ? 60 : 100;
-    const emberGeo = new THREE.BufferGeometry();
-    const emberDummyPos = new Float32Array(emberCount * 3);
-    const emberOrbitData = new Float32Array(emberCount * 4);
-    for (let i = 0; i < emberCount; i++) {
-      emberOrbitData[i * 4] = 4.0 + Math.random() * 3.5;
-      emberOrbitData[i * 4 + 1] = Math.random() * Math.PI * 2;
-      emberOrbitData[i * 4 + 2] = Math.acos(Math.random() * 2 - 1);
-      emberOrbitData[i * 4 + 3] = 0.14 + Math.random() * 0.22;
-    }
-    emberGeo.setAttribute('position', new THREE.BufferAttribute(emberDummyPos, 3));
-    emberGeo.setAttribute('aOrbit', new THREE.BufferAttribute(emberOrbitData, 4));
-    const emberMat = new THREE.ShaderMaterial({
-      uniforms: sunUniforms,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      vertexShader: `
-        uniform float uTime;
-        attribute vec4 aOrbit;
-
-        void main() {
-          float r = aOrbit.x + sin(uTime * 1.4 + aOrbit.y) * 0.2;
-          float t = aOrbit.y + uTime * aOrbit.w;
-          float phi = aOrbit.z;
-
-          vec3 pos = vec3(
-            r * sin(phi) * cos(t),
-            r * sin(phi) * sin(t),
-            r * cos(phi)
-          );
-          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-          gl_PointSize = 10.0 * (24.0 / max(1.0, -mvPosition.z));
-          gl_Position = projectionMatrix * mvPosition;
-        }
-      `,
-      fragmentShader: `
-        void main() {
-          float d = length(gl_PointCoord - vec2(0.5));
-          if (d > 0.5) discard;
-          float glow = pow(1.0 - d * 2.0, 2.0);
-          gl_FragColor = vec4(1.0, 0.85, 0.48, glow * 0.85);
-        }
-      `,
-    });
-    const emberMesh = new THREE.Points(emberGeo, emberMat);
-    emberMesh.frustumCulled = false;
-    sunGroup.add(emberMesh);
-
-    // Click Shockwave Ring
-    const shockwaveGeo = new THREE.RingGeometry(0.45, 0.72, 64);
-    const shockwaveMat = new THREE.MeshBasicMaterial({
-      color: 0xffd778,
+    // Expanding Solar Ripple Ring on Click
+    const pulseRingGeo = new THREE.RingGeometry(0.3, 0.48, 64);
+    const pulseRingMat = new THREE.MeshBasicMaterial({
+      color: 0xffcf70,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
     });
-    const shockwaveMesh = new THREE.Mesh(shockwaveGeo, shockwaveMat);
-    sunGroup.add(shockwaveMesh);
+    const pulseRingMesh = new THREE.Mesh(pulseRingGeo, pulseRingMat);
+    sunGroup.add(pulseRingMesh);
 
-    let shockwaveActive = false;
-    let shockwaveScale = 0.7;
-
+    let pulseActive = false;
+    let pulseScale = 0.8;
     let isHyperdrive = false;
     let hyperdriveSpeed = 1.0;
 
     const triggerPulse = () => {
-      shockwaveActive = true;
-      shockwaveScale = 0.8;
-      waveUniforms.uShockRadius.value = 0;
-      waveUniforms.uShockStrength.value = 0.95;
-      shockwaveMesh.scale.setScalar(0.8);
-      shockwaveMat.opacity = 0.95;
+      pulseActive = true;
+      pulseScale = 0.8;
+      terrainUniforms.uPulseRadius.value = 0;
+      terrainUniforms.uPulseStrength.value = 0.9;
+      pulseRingMesh.scale.setScalar(0.8);
+      pulseRingMat.opacity = 0.78;
     };
 
     window.triggerHyperdrive = (state) => {
@@ -714,33 +494,32 @@ export default function HeroScene3D({
     };
 
     // =========================================================
-    // 6. STEADY INTERACTION: HOVER PAUSE + FOCUS-LOCK + GENTLE DRAG
+    // 5. POINTER INTERACTION (STEADY DRAG + HOVER + CLICK)
     // =========================================================
     const raycaster = new THREE.Raycaster();
     const pointerVec = new THREE.Vector2();
-    let hoveredFeatureKey = null;
-    let hoverCheckDirty = false;
+    let hoveredKey = null;
+    let hoverDirty = false;
     let lastClientX = 0;
     let lastClientY = 0;
 
     let isDragging = false;
-    let pointerDownX = 0;
-    let pointerDownY = 0;
-    let pointerStartX = 0;
-    let pointerStartY = 0;
-    let pointerMoveDistance = 0;
+    let downX = 0;
+    let downY = 0;
+    let startX = 0;
+    let startY = 0;
+    let moveDist = 0;
 
-    // Equatorial orbital phase (steady smooth sweep, or smoothly locks selected node front-center)
-    let orbitalPhase = -Math.PI * 0.35;
-    let manualTiltX = Math.PI * 0.39;
+    let orbitalPhase = -Math.PI * 0.4;
+    let manualTiltX = Math.PI * 0.41;
     let normalizedMouseX = 0;
     let normalizedMouseY = 0;
 
-    const runRaycastAt = (clientX, clientY) => {
+    const raycastAt = (cx, cy) => {
       const rect = container.getBoundingClientRect();
       if (!rect.width || !rect.height) return null;
-      pointerVec.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointerVec.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      pointerVec.x = ((cx - rect.left) / rect.width) * 2 - 1;
+      pointerVec.y = -((cy - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointerVec, camera);
       const hits = raycaster.intersectObjects(clickableObjects, false);
       return hits.length > 0 ? hits[0].object.userData.featureKey : null;
@@ -748,34 +527,33 @@ export default function HeroScene3D({
 
     const onPointerDown = (e) => {
       isDragging = true;
-      const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
-      const clientY = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
-      pointerDownX = clientX;
-      pointerDownY = clientY;
-      pointerStartX = clientX;
-      pointerStartY = clientY;
-      pointerMoveDistance = 0;
+      const cx = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
+      const cy = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
+      downX = cx;
+      downY = cy;
+      startX = cx;
+      startY = cy;
+      moveDist = 0;
     };
 
     const onPointerMove = (e) => {
-      const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
-      const clientY = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
-
-      lastClientX = clientX;
-      lastClientY = clientY;
-      normalizedMouseX = (clientX / window.innerWidth) * 2 - 1;
-      normalizedMouseY = -(clientY / window.innerHeight) * 2 + 1;
+      const cx = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
+      const cy = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
+      lastClientX = cx;
+      lastClientY = cy;
+      normalizedMouseX = (cx / window.innerWidth) * 2 - 1;
+      normalizedMouseY = -(cy / window.innerHeight) * 2 + 1;
 
       if (isDragging) {
-        const deltaX = clientX - pointerStartX;
-        const deltaY = clientY - pointerStartY;
-        pointerMoveDistance += Math.hypot(clientX - pointerDownX, clientY - pointerDownY);
-        orbitalPhase += deltaX * 0.006;
-        manualTiltX = THREE.MathUtils.clamp(manualTiltX + deltaY * 0.004, Math.PI * 0.22, Math.PI * 0.48);
-        pointerStartX = clientX;
-        pointerStartY = clientY;
+        const dx = cx - startX;
+        const dy = cy - startY;
+        moveDist += Math.hypot(cx - downX, cy - downY);
+        orbitalPhase += dx * 0.0055;
+        manualTiltX = THREE.MathUtils.clamp(manualTiltX + dy * 0.004, Math.PI * 0.25, Math.PI * 0.48);
+        startX = cx;
+        startY = cy;
       } else {
-        hoverCheckDirty = true;
+        hoverDirty = true;
       }
     };
 
@@ -784,8 +562,8 @@ export default function HeroScene3D({
     };
 
     const onClick = (e) => {
-      if (pointerMoveDistance > 8) return;
-      const hitKey = runRaycastAt(e.clientX, e.clientY);
+      if (moveDist > 8) return;
+      const hitKey = raycastAt(e.clientX, e.clientY);
       triggerPulse();
       if (hitKey && onSelectFeatureRef.current) {
         onSelectFeatureRef.current(hitKey);
@@ -800,28 +578,28 @@ export default function HeroScene3D({
     window.addEventListener('touchmove', onPointerMove, { passive: true });
     window.addEventListener('touchend', onPointerUp);
 
-    let currentScrollY = 0;
+    let scrollY = 0;
     const onScroll = () => {
-      currentScrollY = window.scrollY;
+      scrollY = window.scrollY;
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // =========================================================
-    // 7. STEADY 60FPS ANIMATION LOOP
+    // 6. SMOOTH 60FPS ANIMATION LOOP
     // =========================================================
     let animationFrameId;
     let customTime = 0;
-    let lastFrameTime = performance.now();
+    let lastTime = performance.now();
 
     const getDelta = () => {
       const now = performance.now();
-      const d = (now - lastFrameTime) / 1000;
-      lastFrameTime = now;
+      const d = (now - lastTime) / 1000;
+      lastTime = now;
       return d;
     };
 
-    const baseCameraPos = new THREE.Vector3(0, 2.2, 34);
-    const defaultAccentColor = new THREE.Color(0xe58e26);
+    const baseCameraPos = new THREE.Vector3(0, 3.2, 30);
+    const defaultAccent = new THREE.Color(0xe58e26);
     let isVisible = true;
 
     const observer = new IntersectionObserver(
@@ -837,122 +615,98 @@ export default function HeroScene3D({
       const rawDelta = getDelta();
       if (document.hidden || !isVisible) return;
 
-      if (hoverCheckDirty && !isDragging) {
-        hoverCheckDirty = false;
-        const hitKey = runRaycastAt(lastClientX, lastClientY);
-        if (hitKey !== hoveredFeatureKey) {
-          hoveredFeatureKey = hitKey;
+      if (hoverDirty && !isDragging) {
+        hoverDirty = false;
+        const hitKey = raycastAt(lastClientX, lastClientY);
+        if (hitKey !== hoveredKey) {
+          hoveredKey = hitKey;
           container.style.cursor = hitKey ? 'pointer' : 'grab';
         }
       }
 
       const delta = Math.min(rawDelta, 0.04);
       const calmFactor = calmModeRef.current ? 0.35 : 1.0;
-      hyperdriveSpeed = THREE.MathUtils.lerp(hyperdriveSpeed, isHyperdrive ? 2.1 : 1.0, 0.07);
+      hyperdriveSpeed = THREE.MathUtils.lerp(hyperdriveSpeed, isHyperdrive ? 1.85 : 1.0, 0.07);
 
       const motionFactor = (prefersReducedMotion ? 0.25 : 1.0) * calmFactor;
       const activeDelta = delta * motionFactor;
       customTime += activeDelta;
-      const elapsedTime = customTime;
+      const t = customTime;
 
-      raysMesh.quaternion.copy(camera.quaternion);
+      sunUniforms.uTime.value = t * hyperdriveSpeed;
+      const targetInt = isHyperdrive ? 1.18 : hoveredKey ? 1.1 : 1.0 + Math.sin(t * 1.2) * 0.025;
+      sunUniforms.uIntensity.value = THREE.MathUtils.lerp(sunUniforms.uIntensity.value, targetInt, 0.08);
 
-      sunUniforms.uTime.value = elapsedTime * hyperdriveSpeed;
-      const targetIntensity = isHyperdrive ? 1.24 : hoveredFeatureKey ? 1.14 : 1.03 + Math.sin(elapsedTime * 1.4) * 0.03;
-      sunUniforms.uIntensity.value = THREE.MathUtils.lerp(sunUniforms.uIntensity.value, targetIntensity, 0.08);
+      const haloPulse = 1 + Math.sin(t * 1.1) * 0.025 + (isHyperdrive ? 0.08 : 0);
+      haloSprite.scale.setScalar(8.6 * haloPulse);
+      sunPointLight.intensity = 70 * haloPulse;
 
-      const haloPulse = 1 + Math.sin(elapsedTime * 1.3) * 0.03 + (isHyperdrive ? 0.1 : 0);
-      coronaBloomSprite.scale.setScalar(11.8 * haloPulse);
-      sunPointLight.intensity = 82 * haloPulse;
-
-      // Update wave shader uniforms & smooth focus accent color
-      waveUniforms.uWaveTime.value = elapsedTime * 0.55 * hyperdriveSpeed;
-      waveUniforms.uMouseWorld.value.set(normalizedMouseX * 22, normalizedMouseY * 22);
+      terrainUniforms.uTime.value = t * hyperdriveSpeed;
+      terrainUniforms.uMouseWorld.value.set(normalizedMouseX * 18, normalizedMouseY * 14);
 
       const currentActive = activeFeatureRef.current;
       const activeSat = satellites.find((s) => s.key === currentActive);
-      const targetWaveColor = activeSat ? activeSat.accentColor : defaultAccentColor;
-      waveUniforms.uAccentColor.value.lerp(targetWaveColor, 0.06);
+      const targetAccent = activeSat ? activeSat.accentColor : defaultAccent;
+      terrainUniforms.uAccentTint.value.lerp(targetAccent, 0.06);
 
-      flareLoops.forEach((f, idxLoop) => {
-        f.scale.setScalar(1 + Math.sin(elapsedTime * 1.6 + idxLoop * 2.1) * 0.028);
-      });
+      sunCoreMesh.rotation.y += 0.0014 * hyperdriveSpeed * calmFactor;
+      innerHaloArc.rotation.z += 0.0018 * hyperdriveSpeed * calmFactor;
 
-      sunSurfaceMesh.rotation.y += 0.002 * hyperdriveSpeed * calmFactor;
-      cyanRing.rotation.z += 0.0025 * hyperdriveSpeed * calmFactor;
-      dialTicks.rotation.z -= 0.0008 * calmFactor;
-
-      // Steady position (gentle vertical breathing only — zero horizontal drift!)
-      const scrollShift = Math.min(currentScrollY * 0.012, 12);
+      const scrollShift = Math.min(scrollY * 0.01, 10);
       sunGroup.position.x = basePosition.x;
-      sunGroup.position.y = basePosition.y + Math.sin(elapsedTime * 0.7) * 0.14 - scrollShift * 0.3;
-      sunGroup.position.z = basePosition.z - scrollShift * 0.15;
+      sunGroup.position.y = basePosition.y + Math.sin(t * 0.65) * 0.1 - scrollShift * 0.25;
+      sunGroup.position.z = basePosition.z - scrollShift * 0.12;
       sunPointLight.position.copy(sunGroup.position);
-      waveUniforms.uShockCenter.value.set(sunGroup.position.x, 0);
+      terrainUniforms.uSunPos.value.copy(sunGroup.position);
 
-      // Gentle tilt return when not dragging
       if (!isDragging) {
         orbitTiltGroup.rotation.x = THREE.MathUtils.lerp(orbitTiltGroup.rotation.x, manualTiltX, 0.06);
 
         if (activeSat) {
-          // Focus-Lock: Smoothly glide selected satellite to the front-bottom angle (-PI/2)
           const frontTarget = -Math.PI * 0.5 - activeSat.baseOffset;
           const diff = Math.atan2(Math.sin(frontTarget - orbitalPhase), Math.cos(frontTarget - orbitalPhase));
-          orbitalPhase += diff * 0.075;
-        } else if (!hoveredFeatureKey) {
-          // Calm continuous equatorial orbit
-          orbitalPhase += activeDelta * 0.16 * hyperdriveSpeed;
+          orbitalPhase += diff * 0.08;
+        } else if (!hoveredKey) {
+          orbitalPhase += activeDelta * 0.14 * hyperdriveSpeed;
         }
       } else {
         orbitTiltGroup.rotation.x = manualTiltX;
       }
 
-      // Position all 3 satellites cleanly along the equatorial ring (never overlap!)
       for (let i = 0; i < satellites.length; i++) {
         const sat = satellites[i];
         const a = orbitalPhase + sat.baseOffset;
-        const px = Math.cos(a) * mainOrbitRadius;
-        const py = Math.sin(a) * mainOrbitRadius;
+        sat.mesh.position.set(Math.cos(a) * orbitRadius, Math.sin(a) * orbitRadius, 0);
+        sat.ringMesh.quaternion.copy(camera.quaternion);
 
-        sat.mesh.position.set(px, py, 0);
-        // Place pill cleanly just outward & slightly elevated above its planet sphere
-        sat.sprite.position.set(
-          Math.cos(a) * (mainOrbitRadius + 0.95),
-          Math.sin(a) * (mainOrbitRadius + 0.95),
-          0.65
-        );
-
-        const isFocused = sat.key === hoveredFeatureKey || sat.key === currentActive;
-        const targetScale = sat.key === hoveredFeatureKey ? 1.18 : sat.key === currentActive ? 1.14 : 1.0;
-        sat.currentScale = THREE.MathUtils.lerp(sat.currentScale, targetScale, 0.12);
-
-        sat.mesh.scale.setScalar(sat.key === hoveredFeatureKey || sat.key === currentActive ? 1.45 : 1.0);
-        sat.mat.emissiveIntensity = isFocused ? 2.0 : 1.0;
-        sat.sprite.scale.set(3.15 * sat.currentScale, 0.78 * sat.currentScale, 1);
-        sat.sprite.material.opacity = isFocused ? 1.0 : 0.88;
+        const isFocused = sat.key === hoveredKey || sat.key === currentActive;
+        const targetScale = isFocused ? 1.42 : 1.0;
+        sat.mesh.scale.setScalar(THREE.MathUtils.lerp(sat.mesh.scale.x, targetScale, 0.12));
+        sat.mat.emissiveIntensity = isFocused ? 1.6 : 0.65;
+        sat.ringMat.opacity = isFocused ? 0.85 : 0.25;
       }
 
-      // Rock-steady subtle camera parallax (max ±0.9 units so UI never feels shaky)
-      const targetCamX = baseCameraPos.x - normalizedMouseX * 0.9;
-      const targetCamY = baseCameraPos.y - normalizedMouseY * 0.6;
+      // Steady minimal camera breathing
+      const targetCamX = baseCameraPos.x - normalizedMouseX * 0.7;
+      const targetCamY = baseCameraPos.y - normalizedMouseY * 0.45;
       camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, 0.04);
       camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, 0.04);
       camera.lookAt(0, 0, 0);
 
-      if (shockwaveActive) {
-        shockwaveScale += delta * 18;
-        waveUniforms.uShockRadius.value += delta * 46;
-        waveUniforms.uShockStrength.value = Math.max(0, waveUniforms.uShockStrength.value - delta * 1.4);
-        shockwaveMesh.scale.setScalar(shockwaveScale);
-        shockwaveMat.opacity -= delta * 1.4;
-        if (shockwaveMat.opacity <= 0) {
-          shockwaveActive = false;
-          waveUniforms.uShockStrength.value = 0;
+      if (pulseActive) {
+        pulseScale += delta * 14;
+        terrainUniforms.uPulseRadius.value += delta * 34;
+        terrainUniforms.uPulseStrength.value = Math.max(0, terrainUniforms.uPulseStrength.value - delta * 1.3);
+        pulseRingMesh.scale.setScalar(pulseScale);
+        pulseRingMat.opacity -= delta * 1.3;
+        if (pulseRingMat.opacity <= 0) {
+          pulseActive = false;
+          terrainUniforms.uPulseStrength.value = 0;
         }
       }
 
-      bgStarMesh.position.x = THREE.MathUtils.lerp(bgStarMesh.position.x, -normalizedMouseX * 2.0, 0.02);
-      bgStarMesh.position.y = THREE.MathUtils.lerp(bgStarMesh.position.y, normalizedMouseY * 2.0, 0.02);
+      starMesh.position.x = THREE.MathUtils.lerp(starMesh.position.x, -normalizedMouseX * 1.5, 0.02);
+      starMesh.position.y = THREE.MathUtils.lerp(starMesh.position.y, normalizedMouseY * 1.5, 0.02);
 
       if (composer) {
         composer.render();
@@ -961,17 +715,17 @@ export default function HeroScene3D({
       }
     };
 
-    let lastWidth = 0;
+    let lastW = 0;
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
-      if (w === lastWidth && renderer.domElement.width > 0) return;
-      lastWidth = w;
+      if (w === lastW && renderer.domElement.width > 0) return;
+      lastW = w;
 
       camera.aspect = w / h;
-      const zDist = w < 768 ? 38 : 34;
-      baseCameraPos.set(0, w < 768 ? 1.4 : 2.2, zDist);
+      const zDist = w < 768 ? 34 : 30;
+      baseCameraPos.set(0, w < 768 ? 2.4 : 3.2, zDist);
       camera.position.copy(baseCameraPos);
 
       const hHalf = Math.tan((camera.fov * Math.PI) / 360) * zDist;
@@ -979,10 +733,11 @@ export default function HeroScene3D({
 
       if (w < 1024) {
         basePosition.set(0, hHalf * 0.56, 0);
-        sunGroup.scale.setScalar(w < 640 ? 0.65 : 0.8);
+        sunGroup.scale.setScalar(w < 640 ? 0.72 : 0.85);
       } else {
-        basePosition.set(wHalf * 0.45, hHalf * 0.24, 0);
-        sunGroup.scale.setScalar(Math.min(1.14, Math.max(0.92, w / 1320)));
+        // Balanced right-sky framing leaving generous dark space around sun
+        basePosition.set(wHalf * 0.44, hHalf * 0.24, 0);
+        sunGroup.scale.setScalar(Math.min(1.05, Math.max(0.88, w / 1400)));
       }
 
       camera.updateProjectionMatrix();
@@ -1017,25 +772,19 @@ export default function HeroScene3D({
       document.removeEventListener('visibilitychange', onVisibilityChange);
       observer.disconnect();
 
-      if (composer) {
-        composer.dispose();
-      }
+      if (composer) composer.dispose();
       scene.clear();
       [
-        waveGeometry, waveLineGeo, bgStarGeo, raysGeo, sunSurfaceGeo, coronaShellGeo,
-        goldRingGeo, cyanRingGeo, dialGeo, emberGeo, shockwaveGeo,
-        ...flareGeos,
+        terrainGeo, starGeo, sunCoreGeo, rimShellGeo, primaryArcGeo,
+        innerHaloArcGeo, pulseRingGeo,
         ...satGeos,
       ].forEach((g) => g.dispose());
       [
-        waveMaterial, waveLineMat, bgStarMat, raysMat, sunSurfaceMat, coronaShellMat,
-        goldRingMat, cyanRingMat, dialMat, emberMat, shockwaveMat,
-        coronaBloomMat,
-        ...flareMats,
+        terrainMat, starMat, sunCoreMat, rimShellMat, primaryArcMat,
+        innerHaloArcMat, pulseRingMat, haloMat,
         ...satMats,
-        ...createdNodeMaterials,
       ].forEach((m) => m.dispose());
-      [coronaBloomTex, ...createdNodeTextures].forEach((t) => t.dispose());
+      haloTex.dispose();
 
       renderer.dispose();
       if (container.contains(renderer.domElement)) {
@@ -1048,7 +797,7 @@ export default function HeroScene3D({
     <div
       ref={containerRef}
       className="absolute inset-0 z-0 overflow-hidden select-none cursor-grab active:cursor-grabbing"
-      title="Drag to tilt orbital dial · Click satellites to lock focus"
+      title="Drag to tilt orbital ring · Click glowing orbs to inspect guarantees"
     />
   );
 }

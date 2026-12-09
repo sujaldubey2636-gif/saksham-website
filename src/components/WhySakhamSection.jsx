@@ -24,18 +24,21 @@ const WhySakhamSection = () => {
   ];
 
   return (
-    <section className="w-full py-24 lg:py-32 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto bg-[#121316] border-b border-[#2A2D35]">
-      <div className="flex flex-col gap-4 text-left max-w-2xl mb-16 animate-on-scroll">
-        <span className="text-xs font-mono text-[#E58E26] uppercase tracking-widest font-semibold">// GUARANTEES</span>
-        <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F0F1F3]">
+    <section className="w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto bg-[#121316] border-b border-white/[0.06]">
+      <div className="flex flex-col gap-3 text-left max-w-2xl mb-14 animate-on-scroll">
+        <span className="pill-eyebrow self-start">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          Guarantees
+        </span>
+        <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC]">
           Built-in guarantees
         </h2>
-        <p className="text-lg text-[#8A919E] max-w-2xl mt-4">
+        <p className="text-lg text-[#9BA3B0] max-w-2xl mt-2">
           We strip away the risk of working with external partners by embedding trust and accountability into our core offering.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 perspective-1200">
         {guarantees.map((item, idx) => (
           <Card3D
             key={item.title}
@@ -44,10 +47,10 @@ const WhySakhamSection = () => {
             scale={1.03}
             borderGlow={true}
             glowColor={`${item.accent}80`}
-            className="animate-on-scroll"
+            className="animate-on-scroll rounded-2xl"
             style={{ transitionDelay: `${idx * 120}ms` }}
           >
-            <div className="group h-full bg-[#1A1C21] border border-[#2A2D35] hover:border-transparent rounded-xl p-8 flex flex-col transition-all duration-500 relative overflow-hidden">
+            <div className="group h-full spatial-card border border-white/[0.08] hover:border-transparent rounded-2xl p-8 flex flex-col transition-all duration-500 relative overflow-hidden">
               {/* Ambient corner glow */}
               <div
                 className="absolute -bottom-16 -right-16 w-32 h-32 rounded-full blur-3xl transition-all duration-700 opacity-0 group-hover:opacity-100"

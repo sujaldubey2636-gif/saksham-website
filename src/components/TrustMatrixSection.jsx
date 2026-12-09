@@ -27,21 +27,24 @@ const TrustMatrixSection = () => {
   ];
 
   return (
-    <section className="w-full py-24 lg:py-32 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto bg-[#121316] border-b border-[#2A2D35]">
-      <div className="flex flex-col gap-4 text-left max-w-2xl mb-12 animate-on-scroll">
-        <span className="text-xs font-mono text-[#E58E26] uppercase tracking-widest font-semibold">// COMPARISON</span>
-        <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F0F1F3]">
+    <section className="w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto bg-[#121316] border-b border-white/[0.06]">
+      <div className="flex flex-col gap-3 text-left max-w-2xl mb-12 animate-on-scroll">
+        <span className="pill-eyebrow self-start">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
+          Comparison
+        </span>
+        <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC]">
           The SAKSHAM difference
         </h2>
-        <p className="text-lg text-[#8A919E] max-w-2xl mt-4">
+        <p className="text-lg text-[#9BA3B0] max-w-2xl mt-2">
           See how we stack up against traditional options. We believe in direct communication, speed, and complete transparency.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 perspective-1200">
         {/* Team SAKSHAM — Highlighted */}
-        <Card3D maxTilt={6} glare={true} scale={1.02} borderGlow={true} glowColor="rgba(229,142,38,0.6)" className="animate-on-scroll" style={{ transitionDelay: '0ms' }}>
-          <div className="group bg-[#1A1C21] border border-[#E58E26]/30 hover:border-[#E58E26]/60 rounded-xl p-8 flex flex-col gap-6 transition-all duration-500 h-full relative overflow-hidden">
+        <Card3D maxTilt={6} glare={true} scale={1.02} borderGlow={true} glowColor="rgba(229,142,38,0.6)" className="animate-on-scroll rounded-2xl" style={{ transitionDelay: '0ms' }}>
+          <div className="group spatial-card border border-[#E58E26]/40 hover:border-[#E58E26]/70 rounded-2xl p-8 flex flex-col gap-6 transition-all duration-500 h-full relative overflow-hidden">
             {/* Subtle ambient glow */}
             <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#E58E26]/5 rounded-full blur-3xl group-hover:bg-[#E58E26]/10 transition-all duration-700" />
 

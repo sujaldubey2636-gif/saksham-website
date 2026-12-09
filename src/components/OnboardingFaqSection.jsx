@@ -26,17 +26,18 @@ export default function OnboardingFaqSection() {
   return (
     <section
       id="faq-section"
-      className="scroll-mt-24 w-full py-24 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-[#2A2D35]"
+      className="scroll-mt-24 w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-white/[0.06]"
     >
       <div className="max-w-5xl mx-auto">
         <header className="mb-12 text-left animate-on-scroll">
-          <span className="text-xs font-mono text-[#E58E26] uppercase tracking-widest mb-3 block">
-            // ZERO-SURPRISE FAQ
+          <span className="pill-eyebrow mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6]" />
+            Zero-Surprise FAQ
           </span>
-          <h2 className="text-3xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F0F1F3]">
+          <h2 className="text-3xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC]">
             Common onboarding questions, answered clearly.
           </h2>
-          <p className="text-base text-[#8A919E] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
+          <p className="text-base text-[#9BA3B0] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
             Everything you should know about payments, code ownership, and post-launch support before we start.
           </p>
         </header>

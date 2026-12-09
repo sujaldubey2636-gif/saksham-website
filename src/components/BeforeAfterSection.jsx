@@ -40,18 +40,19 @@ export default function BeforeAfterSection() {
   const legacyDone = elapsedMs >= 3800;
 
   return (
-    <section className="w-full px-6 sm:px-10 lg:px-16 py-20 lg:py-28 bg-[#121316] border-b border-[#2A2D35]">
+    <section className="w-full px-6 sm:px-10 lg:px-16 py-20 lg:py-28 bg-[#121316] border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto flex flex-col gap-10">
         {/* Header + Interactive Speed Test Trigger */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="flex flex-col gap-2 text-left max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#E58E26]">
-              <span>// PROOF OF PERFORMANCE</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
+            <span className="pill-eyebrow self-start mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              Proof of Performance
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
               Legacy agency bloat vs. SAKSHAM clean code.
             </h2>
-            <p className="text-base text-[#8A919E] font-['IBM_Plex_Sans',sans-serif]">
+            <p className="text-base text-[#9BA3B0] font-['IBM_Plex_Sans',sans-serif]">
               See why speed isn't a vanity metric — test the real-time load difference visitors experience on mobile.
             </p>
           </div>
@@ -59,7 +60,7 @@ export default function BeforeAfterSection() {
           <button
             type="button"
             onClick={runSimulation}
-            className="btn-primary text-xs px-5 py-3 shrink-0 self-start lg:self-auto flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(229,142,38,0.2)]"
+            className="btn-primary rounded-xl text-xs px-5 py-3.5 shrink-0 self-start lg:self-auto flex items-center gap-2 cursor-pointer shadow-[0_8px_24px_rgba(229,142,38,0.25)]"
           >
             <span className="material-symbols-outlined text-[18px]">
               {isSimulating ? 'hourglass_top' : 'play_arrow'}

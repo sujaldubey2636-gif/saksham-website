@@ -13,7 +13,7 @@ const TRUST_FEATURES = {
     icon: 'folder_managed',
     title: '100% Source Code in Your GitHub From Day 1',
     detail:
-      'Your private GitHub repository is created under your ownership before sprint coding starts — never locked behind agency retainers.',
+      'Your private GitHub repository is created under your ownership before coding begins — never locked behind agency retainers.',
   },
   speed: {
     key: 'speed',
@@ -21,9 +21,9 @@ const TRUST_FEATURES = {
     badge: 'PERFORMANCE TARGET',
     accent: '#10b981',
     icon: 'bolt',
-    title: 'Sub-Second Loads & Clean Code Architecture',
+    title: 'Sub-Second Loads & Clean Architecture',
     detail:
-      'Zero bloated WordPress themes or fragile plugins. Clean React + edge builds load near ~0.4s so visitors trust your site and convert.',
+      'Zero bloated themes or fragile plugins. Clean React + edge builds load near ~0.4s so visitors trust your site and convert.',
   },
   demos: {
     key: 'demos',
@@ -33,7 +33,7 @@ const TRUST_FEATURES = {
     icon: 'devices',
     title: 'Live Working Staging Previews Every 72 Hours',
     detail:
-      'Never wait weeks in the dark. Open clickable staging links on your own phone every 3 days and sign off milestones before payout.',
+      'Never wait weeks in the dark. Inspect real clickable URLs on your phone every 3 days and sign off milestones before final payout.',
   },
 };
 
@@ -51,10 +51,10 @@ export default function HeroSection() {
   const featureData = activeFeature ? TRUST_FEATURES[activeFeature] : null;
 
   return (
-    <section className="relative w-full min-h-[calc(100vh-4rem)] flex items-end lg:items-center bg-[#121316] text-[#F0F1F3] px-6 sm:px-10 lg:px-16 pb-12 pt-[260px] sm:pt-[310px] lg:py-16 border-b border-[#2A2D35] overflow-hidden">
-      {/* Interactive 3D Glowing Sun & Horizon Canvas */}
+    <section className="relative w-full min-h-[100vh] flex items-end lg:items-center bg-[#0d0f14] text-[#F0F1F3] px-6 sm:px-10 lg:px-16 pb-12 pt-[270px] sm:pt-[320px] lg:pt-28 lg:pb-16 border-b border-white/[0.06] overflow-hidden">
+      {/* Natural 3D Sun & Lit Topographic Horizon Canvas */}
       <div className="absolute inset-0 z-0 animate-fade-in">
-        <Suspense fallback={<div className="w-full h-full bg-[#121316]" />}>
+        <Suspense fallback={<div className="w-full h-full bg-[#0d0f14]" />}>
           <HeroScene3D
             activeFeature={activeFeature}
             calmMode={calmMode}
@@ -63,47 +63,45 @@ export default function HeroSection() {
         </Suspense>
       </div>
 
-      {/* Subtle readability scrim on left only + seamless bottom edge blend */}
+      {/* Left-only gentle readability scrim + seamless bottom edge blend into #121316 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[48%] bg-gradient-to-r from-[#121316]/80 via-[#121316]/35 to-transparent z-[1]"
+        className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[46%] bg-gradient-to-r from-[#0d0f14]/80 via-[#0d0f14]/30 to-transparent z-[1]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#121316] to-transparent z-[1]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#121316] to-transparent z-[1]"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end lg:items-stretch pointer-events-none">
-        {/* Left Column: Sharp Headline, Pitch, CTAs & Guarantees (6 cols) */}
-        <div className="lg:col-span-6 flex flex-col items-start justify-center text-left pointer-events-none lg:py-8">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1A1C21]/90 border border-[#2A2D35] backdrop-blur-md mb-6 shadow-lg">
+        {/* Left Column: Clean Spatial Headline, Pitch & CTAs (6 cols) */}
+        <div className="lg:col-span-6 flex flex-col items-start justify-center text-left pointer-events-none lg:py-6">
+          <div className="pill-eyebrow mb-6">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
-            <span className="text-[11px] font-mono text-[#F0F1F3] tracking-wider uppercase">
-              Direct Senior Engineering &bull; Accepting Projects
-            </span>
+            <span className="text-[#E5E9F0]">Direct Senior Engineering &bull; Open for Builds</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-bold tracking-tight text-[#F0F1F3] leading-[1.08] font-['Bricolage_Grotesque',sans-serif] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+          <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-bold tracking-tight text-[#F8FAFC] leading-[1.07] font-['Bricolage_Grotesque',sans-serif] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
             We build the systems that grow your business —{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffcf70] via-[#E58E26] to-[#4cd7f6]">
-              built for trust &amp; speed.
+              crafted for trust.
             </span>
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-[#C2C8D2] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-            No account managers, no bloated retainers, and no outsourcing. Work directly with Saksham, inspect live working code every 3 days, and own 100% of your GitHub repository from day one.
+            Zero account managers, zero bloated retainers, zero outsourcing. Work directly with Saksham, review live staging builds every 3 days, and own 100% of your GitHub repository from day one.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4 pointer-events-auto">
+          <div className="mt-7 flex flex-wrap items-center gap-3.5 pointer-events-auto">
             <button
               type="button"
               onClick={() => scrollToSection('contact-section')}
               onMouseEnter={() => window.triggerHyperdrive && window.triggerHyperdrive(true)}
               onMouseLeave={() => window.triggerHyperdrive && window.triggerHyperdrive(false)}
-              className="btn-primary px-6 py-3.5 text-sm shadow-[0_0_28px_rgba(229,142,38,0.35)] cursor-pointer select-none"
+              className="btn-primary px-6 py-3.5 rounded-xl text-sm shadow-[0_10px_30px_rgba(229,142,38,0.28)] cursor-pointer select-none"
             >
               Start Your Project &rarr;
             </button>
@@ -113,14 +111,14 @@ export default function HeroSection() {
               onClick={() => scrollToSection('onboarding-section')}
               onMouseEnter={() => window.triggerHyperdrive && window.triggerHyperdrive(true)}
               onMouseLeave={() => window.triggerHyperdrive && window.triggerHyperdrive(false)}
-              className="btn-secondary px-5 py-3.5 text-sm backdrop-blur-md bg-[#1A1C21]/85 hover:border-[#ffcf70]/60 cursor-pointer select-none flex items-center gap-2"
+              className="btn-secondary px-5 py-3.5 rounded-xl text-sm backdrop-blur-md bg-[#161922]/80 border-white/10 hover:border-[#ffcf70]/50 cursor-pointer select-none flex items-center gap-2"
             >
               <span className="material-symbols-outlined text-[18px] text-[#4cd7f6]">verified</span>
               <span>How Onboarding Works</span>
             </button>
           </div>
 
-          <div className="mt-9 pt-5 border-t border-[#2A2D35]/80 w-full flex flex-wrap items-center gap-6 sm:gap-8 font-mono">
+          <div className="mt-9 pt-5 border-t border-white/10 w-full flex flex-wrap items-center gap-6 sm:gap-8 font-mono">
             <div className="flex items-center gap-2.5">
               <div className="text-xl sm:text-2xl font-bold text-[#ffcf70]">100%</div>
               <div className="text-[11px] text-[#9BA3B0] uppercase tracking-wider leading-tight">
@@ -128,7 +126,7 @@ export default function HeroSection() {
               </div>
             </div>
 
-            <div className="hidden sm:block h-6 w-px bg-[#2A2D35]" />
+            <div className="hidden sm:block h-6 w-px bg-white/10" />
 
             <div className="flex items-center gap-2.5">
               <div className="text-xl sm:text-2xl font-bold text-emerald-400">99+</div>
@@ -137,7 +135,7 @@ export default function HeroSection() {
               </div>
             </div>
 
-            <div className="hidden sm:block h-6 w-px bg-[#2A2D35]" />
+            <div className="hidden sm:block h-6 w-px bg-white/10" />
 
             <div className="flex items-center gap-2.5">
               <div className="text-xl sm:text-2xl font-bold text-[#4cd7f6]">3-Day</div>
@@ -148,27 +146,27 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column: Clear Sky Stage for 3D Sun + Interactive Proof Dock at Bottom (6 cols) */}
-        <div className="lg:col-span-6 flex flex-col justify-end items-stretch lg:items-end lg:min-h-[540px] pointer-events-none">
+        {/* Right Column: Clear Stage for Natural 3D Sun + Compact Translucent Proof Dock (6 cols) */}
+        <div className="lg:col-span-6 flex flex-col justify-end items-stretch lg:items-end lg:min-h-[520px] pointer-events-none">
           <div className="w-full max-w-md pointer-events-auto perspective-1200">
             <Card3D
-              maxTilt={7}
+              maxTilt={6}
               glare={true}
-              scale={1.02}
+              scale={1.015}
               borderGlow={true}
-              glowColor="rgba(255,207,112,0.55)"
+              glowColor="rgba(255,207,112,0.5)"
               className="rounded-2xl"
             >
-              <div className="glass-3d-panel rounded-2xl border border-[#2A2D35]/90 p-3.5 sm:p-4 shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
-                {/* Interactive Switcher Bar (Synced with 3D Sun Orbiting Nodes) */}
-                <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-[#2A2D35]/80 font-mono text-[10px]">
+              <div className="glass-3d-panel rounded-2xl border border-white/10 p-4 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+                {/* Interactive Pill Tabs Synced With Sculpted Orbital Orbs */}
+                <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-white/[0.08] font-mono text-[10px]">
                   <button
                     type="button"
                     onClick={() => setActiveFeature(null)}
-                    className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                       activeFeature === null
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                        : 'bg-[#121316]/80 text-[#8A919E] border border-[#2A2D35] hover:text-[#F0F1F3]'
+                        : 'bg-white/[0.03] text-[#9BA3B0] border border-white/[0.06] hover:text-[#F0F1F3]'
                     }`}
                   >
                     Live Client
@@ -178,10 +176,10 @@ export default function HeroSection() {
                       key={feat.key}
                       type="button"
                       onClick={() => setActiveFeature(feat.key)}
-                      className={`px-2 py-1 rounded transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                         activeFeature === feat.key
                           ? 'bg-[#E58E26]/20 text-[#ffcf70] border border-[#E58E26]/50'
-                          : 'bg-[#121316]/80 text-[#8A919E] border border-[#2A2D35] hover:text-[#F0F1F3]'
+                          : 'bg-white/[0.03] text-[#9BA3B0] border border-white/[0.06] hover:text-[#F0F1F3]'
                       }`}
                     >
                       {feat.label}
@@ -189,14 +187,13 @@ export default function HeroSection() {
                   ))}
                 </div>
 
-                {/* Dock Body: Shows either Verified Live Client OR Selected 3D Sun Guarantee */}
                 {!featureData ? (
                   <div className="flex items-center gap-3.5 animate-fade-in">
                     <a
                       href="https://life-first-healthcare.netlify.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-24 h-16 rounded-lg overflow-hidden border border-[#2A2D35] shrink-0 group relative"
+                      className="w-24 h-16 rounded-xl overflow-hidden border border-white/10 shrink-0 group relative"
                     >
                       <img
                         src={lifeFirstPreview}
@@ -215,7 +212,7 @@ export default function HeroSection() {
                       <div className="text-sm font-bold text-white truncate font-['Bricolage_Grotesque',sans-serif] mt-0.5">
                         Life First Healthcare
                       </div>
-                      <div className="text-[11px] text-[#8A919E] truncate font-mono">
+                      <div className="text-[11px] text-[#9BA3B0] truncate font-mono">
                         2000+ Families &bull; Milestone Approved
                       </div>
                     </div>
@@ -224,7 +221,7 @@ export default function HeroSection() {
                       href="https://life-first-healthcare.netlify.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-2 rounded-lg bg-[#E58E26] hover:bg-[#d07e1e] text-[#121316] text-xs font-mono font-semibold flex items-center gap-1 transition-colors shrink-0"
+                      className="px-3 py-2 rounded-xl bg-[#E58E26] hover:bg-[#d07e1e] text-[#121316] text-xs font-mono font-semibold flex items-center gap-1 transition-colors shrink-0"
                     >
                       <span>Live</span>
                       <span className="material-symbols-outlined text-[14px]">open_in_new</span>
@@ -233,7 +230,7 @@ export default function HeroSection() {
                 ) : (
                   <div className="flex items-start gap-3 animate-fade-in">
                     <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
                       style={{
                         backgroundColor: `${featureData.accent}18`,
                         color: featureData.accent,
@@ -256,15 +253,14 @@ export default function HeroSection() {
                   </div>
                 )}
 
-                {/* 3-Milestone Trust Strip */}
-                <div className="mt-3 pt-3 border-t border-[#2A2D35]/80 grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
+                <div className="mt-3 pt-3 border-t border-white/[0.08] grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
                   <button
                     type="button"
                     onClick={() => setActiveFeature('github')}
-                    className={`rounded px-2 py-1.5 border transition-colors cursor-pointer ${
+                    className={`rounded-lg px-2 py-1.5 border transition-colors cursor-pointer ${
                       activeFeature === 'github'
                         ? 'bg-[#E58E26]/15 border-[#E58E26]/60'
-                        : 'bg-[#121316]/80 border-[#2A2D35]/70 hover:border-[#8A919E]'
+                        : 'bg-white/[0.02] border-white/[0.06] hover:border-white/20'
                     }`}
                   >
                     <span className="text-[#ffcf70] block font-semibold">DAY 01</span>
@@ -273,10 +269,10 @@ export default function HeroSection() {
                   <button
                     type="button"
                     onClick={() => setActiveFeature('demos')}
-                    className={`rounded px-2 py-1.5 border transition-colors cursor-pointer ${
+                    className={`rounded-lg px-2 py-1.5 border transition-colors cursor-pointer ${
                       activeFeature === 'demos'
                         ? 'bg-[#4cd7f6]/15 border-[#4cd7f6]/60'
-                        : 'bg-[#121316]/80 border-[#2A2D35]/70 hover:border-[#8A919E]'
+                        : 'bg-white/[0.02] border-white/[0.06] hover:border-white/20'
                     }`}
                   >
                     <span className="text-[#4cd7f6] block font-semibold">DAY 03</span>
@@ -285,10 +281,10 @@ export default function HeroSection() {
                   <button
                     type="button"
                     onClick={() => setActiveFeature('speed')}
-                    className={`rounded px-2 py-1.5 border transition-colors cursor-pointer ${
+                    className={`rounded-lg px-2 py-1.5 border transition-colors cursor-pointer ${
                       activeFeature === 'speed'
                         ? 'bg-emerald-500/15 border-emerald-500/60'
-                        : 'bg-[#121316]/80 border-[#2A2D35]/70 hover:border-[#8A919E]'
+                        : 'bg-white/[0.02] border-white/[0.06] hover:border-white/20'
                     }`}
                   >
                     <span className="text-emerald-400 block font-semibold">LAUNCH</span>
@@ -303,17 +299,17 @@ export default function HeroSection() {
                 <button
                   type="button"
                   onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
-                  className="px-2 py-1 rounded bg-[#1A1C21] border border-[#2A2D35] hover:border-[#ffcf70]/60 text-[#ffcf70] transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 hover:border-[#ffcf70]/50 text-[#ffcf70] transition-colors cursor-pointer"
                 >
                   Pulse Flare &#9889;
                 </button>
                 <button
                   type="button"
                   onClick={() => setCalmMode((prev) => !prev)}
-                  className={`px-2 py-1 rounded border transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                     calmMode
-                      ? 'bg-[#4cd7f6]/15 border-[#4cd7f6]/50 text-[#4cd7f6]'
-                      : 'bg-[#1A1C21] border-[#2A2D35] hover:border-[#8A919E] text-[#8A919E]'
+                      ? 'bg-[#4cd7f6]/15 border-[#4cd7f6]/45 text-[#4cd7f6]'
+                      : 'bg-white/[0.04] border-white/10 hover:border-white/25 text-[#9BA3B0]'
                   }`}
                 >
                   {calmMode ? 'Calm Orbit: On' : 'Calm Orbit'}

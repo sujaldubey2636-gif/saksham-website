@@ -160,19 +160,22 @@ export default function LiveFeedbackSection() {
   const progressWidth = step === 1 ? '33%' : step === 2 ? '66%' : '100%';
 
   return (
-    <section id="feedback-section" className="scroll-mt-24 w-full py-24 lg:py-32 bg-[#121316] border-b border-[#2A2D35] overflow-hidden">
+    <section id="feedback-section" className="scroll-mt-24 w-full py-20 lg:py-28 bg-[#121316] border-b border-white/[0.06] overflow-hidden">
       
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-16 animate-on-scroll">
-        <div className="flex flex-col gap-4 text-left max-w-2xl">
-          <span className="text-xs font-mono text-[#E58E26] uppercase tracking-widest font-semibold">// CLIENT EXPERIENCES</span>
-          <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F0F1F3]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-14 animate-on-scroll">
+        <div className="flex flex-col gap-3 text-left max-w-2xl">
+          <span className="pill-eyebrow self-start">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6]" />
+            Client Experiences
+          </span>
+          <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC]">
             Don't just take our word for it.
           </h2>
-          <p className="text-lg text-[#8A919E] max-w-xl mt-2">
+          <p className="text-lg text-[#9BA3B0] max-w-xl mt-1">
             Real feedback from partners who trusted us to build their core systems. Drag to explore.
           </p>
         </div>
-        <button onClick={openModal} className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded text-sm font-medium bg-[#E58E26] text-[#121316] hover:bg-[#d07e1e] transition-colors font-mono shadow-[0_0_15px_rgba(229,142,38,0.2)]">
+        <button onClick={openModal} className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium bg-[#E58E26] text-[#121316] hover:bg-[#d07e1e] transition-colors font-mono shadow-[0_8px_24px_rgba(229,142,38,0.22)] cursor-pointer">
           <span className="material-symbols-outlined text-lg">edit_square</span>
           Rate our service
         </button>

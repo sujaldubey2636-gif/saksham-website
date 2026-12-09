@@ -98,23 +98,24 @@ export default function ProjectsSection() {
   return (
     <section
       id="work-section"
-      className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-[#2A2D35]"
+      className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto">
         <header className="mb-14 md:mb-16 animate-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#E58E26] mb-3">
-              <span>// RECENT SHIPS &amp; CAPABILITIES</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
+            <span className="pill-eyebrow mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              Recent Ships &amp; Capabilities
+            </span>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
               Real systems in production.
             </h2>
-            <p className="text-base text-[#8A919E] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
+            <p className="text-base text-[#9BA3B0] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
               Switch between visual previews and live system architecture, inspect any case study, or open verified client launches directly.
             </p>
           </div>
 
-          <Link to="/portfolio" className="btn-secondary text-xs shrink-0 self-start lg:self-auto flex items-center gap-2">
+          <Link to="/portfolio" className="btn-secondary rounded-xl text-xs border-white/10 shrink-0 self-start lg:self-auto flex items-center gap-2">
             <span>Full Client Archive</span>
             <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
           </Link>
@@ -131,31 +132,32 @@ export default function ProjectsSection() {
                 {/* 3D Browser Showcase Frame with Visual / Architecture Switcher */}
                 <div className="w-full lg:w-3/5 shrink-0 perspective-1200">
                   <Card3D
-                    maxTilt={8}
+                    maxTilt={7}
                     glare={true}
-                    scale={1.02}
+                    scale={1.015}
                     borderGlow={true}
                     glowColor={project.isLiveVerified ? 'rgba(16,185,129,0.55)' : 'rgba(229,142,38,0.55)'}
-                    className="rounded-xl"
+                    className="rounded-2xl"
                   >
-                    <div className="w-full rounded-xl bg-[#1A1C21] border border-[#2A2D35] overflow-hidden shadow-2xl group-hover:border-[#4cd7f6]/50 transition-colors preserve-3d">
-                      {/* MacOS Browser Chrome + Mode Toggle */}
-                      <div className="w-full h-9 bg-[#22252C] flex items-center justify-between px-3.5 border-b border-[#2A2D35] gap-2">
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                    <div className="w-full rounded-2xl glass-3d-panel border border-white/10 overflow-hidden shadow-2xl group-hover:border-[#4cd7f6]/45 transition-colors preserve-3d">
+                      {/* Sleek Modern Stage Top Bar */}
+                      <div className="w-full h-10 bg-[#171A22]/90 flex items-center justify-between px-4 border-b border-white/[0.08] gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 ${
+                              project.isLiveVerified ? 'bg-emerald-400 shadow-[0_0_8px_#10b981]' : 'bg-[#E58E26]'
+                            }`}
+                          />
+                          <span className="text-[11px] font-mono text-[#9BA3B0] truncate">
+                            {project.domainLabel}
+                          </span>
                         </div>
 
-                        <div className="hidden sm:block px-3 py-0.5 rounded bg-[#121316]/90 border border-[#2A2D35] text-[10px] font-mono text-[#8A919E] truncate max-w-[220px]">
-                          {project.domainLabel}
-                        </div>
-
-                        <div className="flex items-center gap-1 bg-[#121316] p-0.5 rounded border border-[#2A2D35] font-mono text-[10px]">
+                        <div className="flex items-center gap-1 bg-[#0d0f14] p-0.5 rounded-lg border border-white/10 font-mono text-[10px]">
                           <button
                             type="button"
                             onClick={() => toggleCardMode(project.title, 'preview')}
-                            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                               mode === 'preview'
                                 ? 'bg-[#E58E26] text-[#121316] font-semibold'
                                 : 'text-[#8A919E] hover:text-[#F0F1F3]'
@@ -166,7 +168,7 @@ export default function ProjectsSection() {
                           <button
                             type="button"
                             onClick={() => toggleCardMode(project.title, 'specs')}
-                            className={`px-2 py-0.5 rounded transition-colors cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                               mode === 'specs'
                                 ? 'bg-[#4cd7f6] text-[#121316] font-semibold'
                                 : 'text-[#8A919E] hover:text-[#F0F1F3]'

@@ -22,7 +22,7 @@ export default function PortfolioPage() {
   }, []);
 
   return (
-    <div className="w-full min-h-screen bg-[#121316] text-[#F0F1F3] py-20 lg:py-32 px-6 sm:px-10 lg:px-16">
+    <div className="w-full min-h-screen bg-[#121316] text-[#F0F1F3] pt-28 pb-20 lg:pt-36 lg:pb-32 px-6 sm:px-10 lg:px-16">
       <div className="max-w-7xl mx-auto">
         <header className="mb-16 md:mb-24 text-center sm:text-left flex flex-col sm:flex-row justify-between items-end gap-6">
           <div className="max-w-2xl text-left">

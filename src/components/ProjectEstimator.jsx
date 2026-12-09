@@ -71,12 +71,13 @@ const ProjectEstimator = ({ onSelectScope, preselectedType }) => {
   );
 
   return (
-    <section id="estimator-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-[#2A2D35]">
+    <section id="estimator-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-center gap-2 text-xs font-mono text-[#E58E26] mb-3">
-          <span>// INSTANT CLARITY</span>
-        </div>
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
+        <span className="pill-eyebrow mb-4">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
+          Instant Scope Clarity
+        </span>
+        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
           Estimate your scope and live system stack.
         </h2>
         <p className="text-base text-[#8A919E] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
@@ -164,28 +165,28 @@ const ProjectEstimator = ({ onSelectScope, preselectedType }) => {
               scale={1.01}
               borderGlow={true}
               glowColor="rgba(229,142,38,0.55)"
-              className="rounded-xl"
+              className="rounded-2xl"
             >
-              <div className="glass-3d-panel rounded-xl p-6 sm:p-7 border border-[#2A2D35] shadow-2xl font-mono preserve-3d">
-                <div className="flex items-center justify-between border-b border-[#2A2D35] pb-4">
+              <div className="glass-3d-panel rounded-2xl p-6 sm:p-7 border border-white/10 shadow-2xl font-mono preserve-3d">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                   <div>
                     <span className="text-xs text-[#8A919E]">ESTIMATED SPRINT</span>
                     <div className="text-3xl font-bold text-[#F0F1F3] mt-1">
                       {timeline === 'Standard (14 days)' ? '~14 Days' : '~7 Days'}
                     </div>
                   </div>
-                  <div className="px-2.5 py-1 rounded bg-[#276375]/20 text-[#4cd7f6] border border-[#276375]/40 text-xs">
+                  <div className="px-2.5 py-1 rounded-lg bg-[#276375]/20 text-[#4cd7f6] border border-[#276375]/40 text-xs">
                     Milestone Locked
                   </div>
                 </div>
 
                 {/* Live 3D Layered System Stack Visualizer */}
-                <div className="py-5 border-b border-[#2A2D35]">
+                <div className="py-5 border-b border-white/[0.08]">
                   <div className="text-[11px] font-mono text-[#8A919E] mb-3 flex items-center justify-between">
                     <span>3D ARCHITECTURE BLUEPRINT</span>
                     <span className="text-[#4cd7f6]">3 LAYERS ACTIVE</span>
                   </div>
-                  <div className="space-y-2.5 preserve-3d">
+                  <div className="space-y-2.5 isometric-stack">
                     {activeStack.map((item, idx) => (
                       <div
                         key={`${projectType}-${item.layer}`}

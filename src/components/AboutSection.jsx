@@ -31,14 +31,15 @@ const AboutSection = () => {
   };
 
   return (
-    <section id="about-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-[#2A2D35]">
+    <section id="about-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 animate-on-scroll">
-          <div className="flex flex-col gap-4">
-            <span className="text-xs font-mono text-[#E58E26] font-semibold tracking-wider uppercase">
-              // WHO WE ARE
+          <div className="flex flex-col gap-3">
+            <span className="pill-eyebrow self-start">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
+              Who We Are
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F0F1F3] leading-[1.1]">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC] leading-[1.1]">
               We build what your
               <span className="text-[#E58E26]"> business </span>
               actually needs.

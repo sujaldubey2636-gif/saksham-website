@@ -60,25 +60,26 @@ export default function ContactSection({ selectedScope }) {
   );
 
   return (
-    <section id="contact-section" className="scroll-mt-24 py-24 lg:py-32 px-6 sm:px-10 lg:px-16 bg-[#121316]">
+    <section id="contact-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 animate-on-scroll delay-100">
         
         {/* Left Side (5 cols) */}
         <div className="lg:col-span-5 flex flex-col text-left">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#E58E26] mb-3">
-            <span>// DIRECT COMMUNICATION</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
+          <span className="pill-eyebrow self-start mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            Direct Communication
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
             Let's talk about your build.
           </h2>
-          <p className="text-base text-[#8A919E] mt-4 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+          <p className="text-base text-[#9BA3B0] mt-4 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
             You communicate directly with Saksham — the senior engineer who will actually write the code. No middleman friction, no canned sales scripts.
           </p>
 
-          <div className="mt-8 flex flex-col gap-4 font-mono text-xs">
+          <div className="mt-8 flex flex-col gap-3.5 font-mono text-xs">
             <a
               href="mailto:sujaldubey2636@gmail.com"
-              className="flex items-center gap-3 p-3 rounded bg-[#1A1C21] border border-[#2A2D35] hover:border-[#E58E26] text-[#F0F1F3] transition-colors"
+              className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] hover:border-[#E58E26] text-[#F0F1F3] transition-colors"
             >
               <span className="material-symbols-outlined text-[#E58E26] text-[18px]">mail</span>
               <span>sujaldubey2636@gmail.com</span>
@@ -88,7 +89,7 @@ export default function ContactSection({ selectedScope }) {
               href={`https://wa.me/919867781756?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 p-3 rounded bg-[#1A1C21] border border-[#2A2D35] hover:border-emerald-400 text-[#F0F1F3] transition-colors"
+              className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] hover:border-emerald-400 text-[#F0F1F3] transition-colors"
             >
               <span className="material-symbols-outlined text-emerald-400 text-[18px]">chat</span>
               <div className="flex flex-col">
@@ -97,7 +98,7 @@ export default function ContactSection({ selectedScope }) {
               </div>
             </a>
 
-            <div className="flex items-center gap-3 p-3 rounded bg-[#1A1C21] border border-[#2A2D35] text-[#8A919E]">
+            <div className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] text-[#9BA3B0]">
               <span className="material-symbols-outlined text-[18px] text-[#4cd7f6]">verified</span>
               <span>100% Confidential &bull; Zero spam guarantee</span>
             </div>
@@ -108,7 +109,7 @@ export default function ContactSection({ selectedScope }) {
         <div className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="bg-[#1A1C21] rounded-lg p-6 sm:p-8 border border-[#2A2D35] flex flex-col shadow-xl font-['IBM_Plex_Sans',sans-serif]"
+            className="glass-3d-panel rounded-2xl p-6 sm:p-8 border border-white/10 flex flex-col shadow-2xl font-['IBM_Plex_Sans',sans-serif]"
           >
             {status === 'success' ? (
               <div className="text-center py-12 flex flex-col items-center gap-3 font-mono">

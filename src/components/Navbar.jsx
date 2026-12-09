@@ -22,7 +22,7 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 16);
+      setScrolled(y > 20);
 
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
@@ -85,8 +85,8 @@ export default function Navbar() {
   const navClass = (id) => {
     const isActive = !isPortfolio && activeSection === id;
     return isActive
-      ? 'text-[#ffcf70] font-semibold transition-colors whitespace-nowrap cursor-pointer select-none'
-      : 'text-[#8A919E] hover:text-[#F0F1F3] transition-colors whitespace-nowrap cursor-pointer select-none';
+      ? 'px-3 py-1.5 rounded-lg bg-white/10 text-[#ffcf70] font-semibold transition-all whitespace-nowrap cursor-pointer select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]'
+      : 'px-3 py-1.5 rounded-lg text-[#9BA3B0] hover:text-[#F0F1F3] hover:bg-white/5 transition-all whitespace-nowrap cursor-pointer select-none';
   };
 
   const navLinks = [
@@ -113,96 +113,100 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled || menuOpen ? 'bg-[#121316]/95 backdrop-blur-md border-b border-[#2A2D35] py-2' : 'bg-transparent py-4'
-        }`}
-      >
-        <div className="h-16 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto flex items-center justify-between gap-6">
-          {/* Left: Logo */}
-          <div className="flex justify-start items-center">
-            <Link to="/" className="flex items-center gap-2 group" onClick={() => setMenuOpen(false)}>
-              <Logo
-                size="custom"
-                className="h-6 md:h-7 w-auto max-w-full transition-[filter] duration-300 drop-shadow-none group-hover:drop-shadow-[0_0_8px_rgba(0,255,255,0.15)]"
-              />
-            </Link>
-          </div>
-
-          {/* Center: Navigation Links with Active Scrollspy (Desktop Only) */}
-          <div className="hidden lg:flex justify-center items-center">
-            <nav className="flex items-center gap-6 text-sm font-mono">
-              <Link
-                to="/"
-                onClick={(e) => {
-                  if (location.pathname === '/') {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }
-                }}
-                className={navClass('home')}
-              >
-                Home
-              </Link>
-
-              <a onClick={() => handleNav('onboarding-section')} className={navClass('onboarding-section')}>
-                Onboarding
-              </a>
-              <a onClick={() => handleNav('services-section')} className={navClass('services-section')}>
-                Services
-              </a>
-              <a onClick={() => handleNav('work-section')} className={navClass('work-section')}>
-                Work
-              </a>
-              <Link
-                to="/portfolio"
-                className={
-                  isPortfolio
-                    ? 'text-[#4cd7f6] font-semibold transition-colors whitespace-nowrap'
-                    : 'text-[#8A919E] hover:text-[#F0F1F3] transition-colors whitespace-nowrap'
-                }
-              >
-                Client Ships
-              </Link>
-              <a onClick={() => handleNav('feedback-section')} className={navClass('feedback-section')}>
-                Feedback
-              </a>
-            </nav>
-          </div>
-
-          {/* Right: Desktop CTA + Mobile Hamburger */}
-          <div className="flex justify-end items-center gap-4">
-            <a
-              onClick={() => handleNav('contact-section')}
-              className="btn-primary text-sm whitespace-nowrap cursor-pointer select-none hidden xl:inline-flex strict-hide-mobile"
-            >
-              Get in touch
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="lg:hidden flex flex-col items-center justify-center w-10 h-10 rounded-lg border border-[#2A2D35] bg-[#1A1C21]/80 hover:bg-[#24272e] transition-colors"
-              aria-label="Toggle menu"
-            >
-              <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-[4px]' : ''}`} />
-              <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full my-[3px] transition-all duration-300 ${menuOpen ? 'opacity-0 scale-0' : ''}`} />
-              <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-[4px]' : ''}`} />
-            </button>
-          </div>
-        </div>
-
-        {/* Smooth GPU Scroll Progress Hairline */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-10 pt-3 transition-all duration-300 pointer-events-none">
         <div
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#ffcf70] via-[#E58E26] to-[#4cd7f6] pointer-events-none"
-          style={{ transform: `scaleX(${scrollProgress})`, opacity: scrolled ? 0.9 : 0 }}
-        />
+          className={`pointer-events-auto relative mx-auto transition-all duration-300 overflow-hidden ${
+            scrolled || menuOpen
+              ? 'max-w-6xl rounded-2xl bg-[#13161E]/85 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] px-5 sm:px-7'
+              : 'max-w-7xl rounded-2xl bg-transparent border border-transparent px-2 sm:px-4'
+          }`}
+        >
+          <div className="h-14 sm:h-16 flex items-center justify-between gap-4">
+            {/* Left: Logo */}
+            <div className="flex justify-start items-center shrink-0">
+              <Link to="/" className="flex items-center gap-2 group" onClick={() => setMenuOpen(false)}>
+                <Logo
+                  size="custom"
+                  className="h-6 md:h-7 w-auto max-w-full transition-[filter] duration-300 drop-shadow-none group-hover:drop-shadow-[0_0_8px_rgba(255,207,112,0.2)]"
+                />
+              </Link>
+            </div>
+
+            {/* Center: Floating Glass Navigation Links (Desktop Only) */}
+            <div className="hidden lg:flex justify-center items-center">
+              <nav className="flex items-center gap-1 text-[13px] font-mono">
+                <Link
+                  to="/"
+                  onClick={(e) => {
+                    if (location.pathname === '/') {
+                      e.preventDefault();
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className={navClass('home')}
+                >
+                  Home
+                </Link>
+
+                <a onClick={() => handleNav('onboarding-section')} className={navClass('onboarding-section')}>
+                  Onboarding
+                </a>
+                <a onClick={() => handleNav('services-section')} className={navClass('services-section')}>
+                  Services
+                </a>
+                <a onClick={() => handleNav('work-section')} className={navClass('work-section')}>
+                  Work
+                </a>
+                <Link
+                  to="/portfolio"
+                  className={
+                    isPortfolio
+                      ? 'px-3 py-1.5 rounded-lg bg-[#4cd7f6]/15 text-[#4cd7f6] font-semibold transition-all whitespace-nowrap'
+                      : 'px-3 py-1.5 rounded-lg text-[#9BA3B0] hover:text-[#F0F1F3] hover:bg-white/5 transition-all whitespace-nowrap'
+                  }
+                >
+                  Client Ships
+                </Link>
+                <a onClick={() => handleNav('feedback-section')} className={navClass('feedback-section')}>
+                  Feedback
+                </a>
+              </nav>
+            </div>
+
+            {/* Right: Desktop CTA + Mobile Hamburger */}
+            <div className="flex justify-end items-center gap-3 shrink-0">
+              <a
+                onClick={() => handleNav('contact-section')}
+                className="btn-primary text-xs sm:text-sm py-2.5 px-5 rounded-xl whitespace-nowrap cursor-pointer select-none hidden xl:inline-flex strict-hide-mobile shadow-[0_6px_20px_rgba(229,142,38,0.25)]"
+              >
+                Get in touch
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="lg:hidden flex flex-col items-center justify-center w-10 h-10 rounded-xl border border-white/10 bg-[#1A1C21]/85 hover:bg-[#24272e] transition-colors"
+                aria-label="Toggle menu"
+              >
+                <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-[4px]' : ''}`} />
+                <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full my-[3px] transition-all duration-300 ${menuOpen ? 'opacity-0 scale-0' : ''}`} />
+                <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-[4px]' : ''}`} />
+              </button>
+            </div>
+          </div>
+
+          {/* Smooth Scroll Progress Hairline inside floating bar */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#ffcf70] via-[#E58E26] to-[#4cd7f6] pointer-events-none"
+            style={{ transform: `scaleX(${scrollProgress})`, opacity: scrolled ? 0.9 : 0 }}
+          />
+        </div>
       </header>
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => setMenuOpen(false)}
@@ -210,19 +214,19 @@ export default function Navbar() {
 
       {/* Mobile Menu Panel */}
       <div
-        className={`fixed top-[calc(4rem+1px)] right-0 z-40 w-72 h-[calc(100vh-4rem)] bg-[#121316] border-l border-[#2A2D35] transition-transform duration-300 ease-out lg:hidden ${
-          menuOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed top-[4.75rem] right-4 z-40 w-72 rounded-2xl bg-[#12151C]/95 backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-300 ease-out lg:hidden ${
+          menuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'
         }`}
       >
-        <nav className="flex flex-col p-6 gap-2">
+        <nav className="flex flex-col p-5 gap-1.5">
           {navLinks.map((link) =>
             link.isLink ? (
               <Link
                 key={link.label}
                 to={link.to}
                 onClick={() => setMenuOpen(false)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-mono text-sm ${
-                  isPortfolio ? 'text-[#4cd7f6] bg-[#1A1C21]' : 'text-[#8A919E] hover:text-[#F0F1F3] hover:bg-[#1A1C21]'
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-mono text-sm ${
+                  isPortfolio ? 'text-[#4cd7f6] bg-white/10' : 'text-[#9BA3B0] hover:text-[#F0F1F3] hover:bg-white/5'
                 }`}
               >
                 {link.label}
@@ -231,10 +235,10 @@ export default function Navbar() {
               <a
                 key={link.label}
                 onClick={link.action}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all font-mono text-sm cursor-pointer select-none ${
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-mono text-sm cursor-pointer select-none ${
                   !isPortfolio && activeSection === link.id
-                    ? 'text-[#ffcf70] bg-[#1A1C21]'
-                    : 'text-[#8A919E] hover:text-[#F0F1F3] hover:bg-[#1A1C21]'
+                    ? 'text-[#ffcf70] bg-white/10'
+                    : 'text-[#9BA3B0] hover:text-[#F0F1F3] hover:bg-white/5'
                 }`}
               >
                 {link.label}
@@ -242,10 +246,10 @@ export default function Navbar() {
             )
           )}
 
-          <div className="mt-6 pt-6 border-t border-[#2A2D35]">
+          <div className="mt-4 pt-4 border-t border-white/10">
             <a
               onClick={() => handleNav('contact-section')}
-              className="btn-primary w-full text-sm text-center cursor-pointer select-none"
+              className="btn-primary w-full text-sm text-center rounded-xl cursor-pointer select-none"
             >
               Get in touch
             </a>
