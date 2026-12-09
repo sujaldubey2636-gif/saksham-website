@@ -1,21 +1,20 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import lifeFirstPreview from '../assets/life-first-healthcare.jpg';
 
 function createBrushedMetalTexture() {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#808080';
-  ctx.fillRect(0, 0, 256, 256);
+  ctx.fillRect(0, 0, 128, 128);
 
-  for (let y = 0; y < 256; y++) {
+  for (let y = 0; y < 128; y++) {
     const shade = 112 + Math.floor(Math.random() * 34);
     ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
-    ctx.fillRect(0, y, 256, 1);
+    ctx.fillRect(0, y, 128, 1);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
@@ -243,70 +242,74 @@ export default function HeroScene3D({
     const container = containerRef.current;
     if (!container) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isSmallScreen = window.innerWidth < 768;
+    let cancelled = false;
+    let cleanupWebGL = null;
 
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-        powerPreference: 'high-performance',
-      });
-    } catch {
-      return;
-    }
+    // Defer WebGL setup briefly so Hero typography, CSS & interactive buttons respond instantaneously on first paint
+    const initTimer = setTimeout(() => {
+      if (cancelled || !container) return;
 
-    const width = container.clientWidth || 1024;
-    const height = container.clientHeight || 680;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isSmallScreen = window.innerWidth < 768;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
-    camera.position.set(0, 1.35, 9.8);
-    camera.lookAt(0, 0.1, 0);
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: true,
+          powerPreference: 'high-performance',
+        });
+      } catch {
+        return;
+      }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2.0);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(width, height);
-    renderer.setClearColor(0x000000, 0);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
-    container.appendChild(renderer.domElement);
+      const width = container.clientWidth || 1024;
+      const height = container.clientHeight || 680;
 
-    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+      camera.position.set(0, 1.35, 9.8);
+      camera.lookAt(0, 0.1, 0);
 
-    // =========================================================
-    // 1. REALISTIC PHOTO-STUDIO ENVIRONMENT & THREE-POINT LIGHTING
-    // =========================================================
-    let envRT = null;
-    try {
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      pmrem.compileEquirectangularShader();
-      const roomEnv = new RoomEnvironment();
-      envRT = pmrem.fromScene(roomEnv, 0.04);
-      scene.environment = envRT.texture;
-      scene.environmentIntensity = 1.15;
-      roomEnv.dispose();
-      pmrem.dispose();
-    } catch {
-      envRT = null;
-    }
+      const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.25 : 1.5);
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(width, height);
+      renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.16;
+      renderer.domElement.style.opacity = '0';
+      renderer.domElement.style.transition = 'opacity 420ms ease-out';
+      container.appendChild(renderer.domElement);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4e2, 2.2);
-    keyLight.position.set(5, 8, 6);
-    scene.add(keyLight);
+      const maxAnisotropy = renderer.capabilities.getMaxAnisotropy
+        ? Math.min(4, renderer.capabilities.getMaxAnisotropy())
+        : 2;
 
-    const cyanRim = new THREE.DirectionalLight(0x94a3b8, 1.55);
-    cyanRim.position.set(-7, 4, 4);
-    scene.add(cyanRim);
+      // =========================================================
+      // 1. INSTANT ZERO-SHADER STUDIO LIGHTING (Replaces heavy PMREM convolution)
+      // =========================================================
+      const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1a1f2c, 1.45);
+      scene.add(hemiLight);
 
-    const amberBounce = new THREE.PointLight(0xe58e26, 13, 15, 1.5);
-    amberBounce.position.set(2.5, 1.2, 2.5);
-    scene.add(amberBounce);
+      const keyLight = new THREE.DirectionalLight(0xfff4e2, 2.35);
+      keyLight.position.set(5, 8, 6);
+      scene.add(keyLight);
 
-    const screenGlow = new THREE.PointLight(0xd4a15a, 8, 10, 1.8);
-    screenGlow.position.set(1.2, 0.8, 1.6);
-    scene.add(screenGlow);
+      const cyanRim = new THREE.DirectionalLight(0xa3b3c9, 1.85);
+      cyanRim.position.set(-7, 4, 4);
+      scene.add(cyanRim);
+
+      const topRim = new THREE.DirectionalLight(0xffffff, 0.9);
+      topRim.position.set(0, 7, -5);
+      scene.add(topRim);
+
+      const amberBounce = new THREE.PointLight(0xe58e26, 12, 15, 1.5);
+      amberBounce.position.set(2.5, 1.2, 2.5);
+      scene.add(amberBounce);
+
+      const screenGlow = new THREE.PointLight(0xd4a15a, 7, 10, 1.8);
+      screenGlow.position.set(1.2, 0.8, 1.6);
+      scene.add(screenGlow);
 
     const disposablesGeo = [];
     const disposablesMat = [];
@@ -344,25 +347,23 @@ export default function HeroScene3D({
     scene.add(suiteGroup);
 
     // Grounded Dark Obsidian Reflective Studio Plinth
-    const plinthGeo = new THREE.CylinderGeometry(3.45, 3.65, 0.08, 72);
-    const plinthMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0f1219,
+    const plinthGeo = new THREE.CylinderGeometry(3.45, 3.65, 0.08, 40);
+    const plinthMat = new THREE.MeshStandardMaterial({
+      color: 0x10141c,
       metalness: 0.72,
-      roughness: 0.2,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.15,
+      roughness: 0.22,
     });
     const plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
     plinthMesh.position.set(0, -1.06, -0.15);
     suiteGroup.add(plinthMesh);
 
-    const plinthRingGeo = new THREE.TorusGeometry(3.48, 0.011, 10, 96);
+    const plinthRingGeo = new THREE.TorusGeometry(3.48, 0.011, 8, 64);
     const plinthRingMat = new THREE.MeshStandardMaterial({
       color: 0xd4a15a,
       emissive: 0x8a5b16,
       emissiveIntensity: 0.45,
-      metalness: 0.94,
-      roughness: 0.16,
+      metalness: 0.9,
+      roughness: 0.18,
     });
     const plinthRing = new THREE.Mesh(plinthRingGeo, plinthRingMat);
     plinthRing.rotation.x = Math.PI / 2;
@@ -379,7 +380,7 @@ export default function HeroScene3D({
     suiteGroup.add(laptopGroup);
 
     // Base Chassis Deck
-    const baseDeckGeo = new RoundedBoxGeometry(3.25, 0.08, 2.18, 5, 0.032);
+    const baseDeckGeo = new RoundedBoxGeometry(3.25, 0.08, 2.18, 2, 0.032);
     const baseDeckMesh = new THREE.Mesh(baseDeckGeo, titaniumMat);
     laptopGroup.add(baseDeckMesh);
 
@@ -396,12 +397,11 @@ export default function HeroScene3D({
     laptopGroup.add(kbMesh);
 
     // Sleek Glass Trackpad
-    const tpGeo = new RoundedBoxGeometry(1.12, 0.008, 0.66, 2, 0.004);
-    const tpMat = new THREE.MeshPhysicalMaterial({
-      color: 0x181c24,
-      metalness: 0.55,
-      roughness: 0.14,
-      clearcoat: 1.0,
+    const tpGeo = new RoundedBoxGeometry(1.12, 0.008, 0.66, 1, 0.004);
+    const tpMat = new THREE.MeshStandardMaterial({
+      color: 0x1a1f29,
+      metalness: 0.6,
+      roughness: 0.16,
     });
     const tpMesh = new THREE.Mesh(tpGeo, tpMat);
     tpMesh.position.set(0, 0.04, 0.62);
@@ -413,29 +413,29 @@ export default function HeroScene3D({
     lidGroup.rotation.x = -0.22; // Crisp open viewing posture
     laptopGroup.add(lidGroup);
 
-    const lidBackGeo = new RoundedBoxGeometry(3.25, 2.04, 0.055, 5, 0.025);
+    const lidBackGeo = new RoundedBoxGeometry(3.25, 2.04, 0.055, 2, 0.025);
     const lidBackMesh = new THREE.Mesh(lidBackGeo, titaniumMat);
     lidBackMesh.position.set(0, 1.04, 0);
     lidGroup.add(lidBackMesh);
 
-    const bezelGeo = new RoundedBoxGeometry(3.12, 1.92, 0.015, 3, 0.014);
+    const bezelGeo = new RoundedBoxGeometry(3.12, 1.92, 0.015, 2, 0.014);
     const bezelMesh = new THREE.Mesh(bezelGeo, darkMetalMat);
     bezelMesh.position.set(0, 1.04, 0.028);
     lidGroup.add(bezelMesh);
 
-    // Live High-DPI Desktop Client Canvas Texture
+    // Lightweight Crisp Client Canvas Textures
     const laptopScreenCanvas = document.createElement('canvas');
-    laptopScreenCanvas.width = 1024;
-    laptopScreenCanvas.height = 640;
+    laptopScreenCanvas.width = 768;
+    laptopScreenCanvas.height = 480;
     const laptopCtx = laptopScreenCanvas.getContext('2d');
 
     const phoneScreenCanvas = document.createElement('canvas');
-    phoneScreenCanvas.width = 512;
-    phoneScreenCanvas.height = 1024;
+    phoneScreenCanvas.width = 384;
+    phoneScreenCanvas.height = 768;
     const phoneCtx = phoneScreenCanvas.getContext('2d');
 
-    drawScreenOverlay(laptopCtx, 1024, 640, null, false);
-    drawScreenOverlay(phoneCtx, 512, 1024, null, true);
+    drawScreenOverlay(laptopCtx, 768, 480, null, false);
+    drawScreenOverlay(phoneCtx, 384, 768, null, true);
 
     const laptopScreenTex = new THREE.CanvasTexture(laptopScreenCanvas);
     laptopScreenTex.colorSpace = THREE.SRGBColorSpace;
@@ -449,8 +449,9 @@ export default function HeroScene3D({
     // Composite real live client site image once loaded
     const clientImg = new Image();
     clientImg.onload = () => {
-      drawScreenOverlay(laptopCtx, 1024, 640, clientImg, false);
-      drawScreenOverlay(phoneCtx, 512, 1024, clientImg, true);
+      if (cancelled) return;
+      drawScreenOverlay(laptopCtx, 768, 480, clientImg, false);
+      drawScreenOverlay(phoneCtx, 384, 768, clientImg, true);
       laptopScreenTex.needsUpdate = true;
       phoneScreenTex.needsUpdate = true;
     };
@@ -462,7 +463,7 @@ export default function HeroScene3D({
       emissiveMap: laptopScreenTex,
       emissive: 0xffffff,
       emissiveIntensity: 0.72,
-      roughness: 0.09,
+      roughness: 0.12,
       metalness: 0.05,
     });
     const screenMesh = new THREE.Mesh(screenGeo, screenMat);
@@ -481,11 +482,11 @@ export default function HeroScene3D({
     phoneGroup.rotation.set(-0.08, 0.28, 0.04);
     suiteGroup.add(phoneGroup);
 
-    const phoneBodyGeo = new RoundedBoxGeometry(0.92, 1.84, 0.072, 5, 0.088);
+    const phoneBodyGeo = new RoundedBoxGeometry(0.92, 1.84, 0.072, 2, 0.088);
     const phoneBodyMesh = new THREE.Mesh(phoneBodyGeo, chamferTrimMat);
     phoneGroup.add(phoneBodyMesh);
 
-    const phoneBezelGeo = new RoundedBoxGeometry(0.86, 1.78, 0.02, 4, 0.072);
+    const phoneBezelGeo = new RoundedBoxGeometry(0.86, 1.78, 0.02, 2, 0.072);
     const phoneBezelMesh = new THREE.Mesh(phoneBezelGeo, darkMetalMat);
     phoneBezelMesh.position.z = 0.03;
     phoneGroup.add(phoneBezelMesh);
@@ -496,7 +497,7 @@ export default function HeroScene3D({
       emissiveMap: phoneScreenTex,
       emissive: 0xffffff,
       emissiveIntensity: 0.78,
-      roughness: 0.08,
+      roughness: 0.1,
       metalness: 0.06,
     });
     const phoneScrMesh = new THREE.Mesh(phoneScrGeo, phoneScrMat);
@@ -542,15 +543,14 @@ export default function HeroScene3D({
       },
     ];
 
-    const plaqueFrameGeo = new RoundedBoxGeometry(1.56, 0.78, 0.048, 4, 0.032);
+    const plaqueFrameGeo = new RoundedBoxGeometry(1.56, 0.78, 0.048, 2, 0.032);
     const plaqueFaceGeo = new THREE.PlaneGeometry(1.5, 0.74);
-    const glassCarrierMat = new THREE.MeshPhysicalMaterial({
+    const glassCarrierMat = new THREE.MeshStandardMaterial({
       color: 0x1c2331,
-      metalness: 0.35,
-      roughness: 0.14,
-      clearcoat: 1.0,
+      metalness: 0.45,
+      roughness: 0.18,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.88,
     });
     disposablesGeo.push(plaqueFrameGeo, plaqueFaceGeo);
     disposablesMat.push(glassCarrierMat);
@@ -929,44 +929,55 @@ export default function HeroScene3D({
       renderer.setSize(w, h);
     };
 
-    handleResize();
-    animate();
-    const resizeObserver = new ResizeObserver(handleResize);
-    resizeObserver.observe(container);
+      handleResize();
+      animate();
+      requestAnimationFrame(() => {
+        if (!cancelled && renderer?.domElement) {
+          renderer.domElement.style.opacity = '1';
+        }
+      });
 
-    const onVisibilityChange = () => {
-      if (!document.hidden) getDelta();
-    };
-    document.addEventListener('visibilitychange', onVisibilityChange);
+      const resizeObserver = new ResizeObserver(handleResize);
+      resizeObserver.observe(container);
+
+      const onVisibilityChange = () => {
+        if (!document.hidden) getDelta();
+      };
+      document.addEventListener('visibilitychange', onVisibilityChange);
+
+      cleanupWebGL = () => {
+        cancelAnimationFrame(animationFrameId);
+        window.triggerHyperdrive = undefined;
+        window.triggerSolarPulse = undefined;
+        window.removeEventListener('scroll', onScroll);
+        container.removeEventListener('mousedown', onPointerDown);
+        container.removeEventListener('mousemove', onPointerMove);
+        container.removeEventListener('mouseleave', onPointerLeave);
+        window.removeEventListener('mouseup', onPointerUp);
+        container.removeEventListener('click', onClick);
+        container.removeEventListener('touchstart', onPointerDown);
+        container.removeEventListener('touchmove', onPointerMove);
+        window.removeEventListener('touchend', onPointerUp);
+        resizeObserver.disconnect();
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        observer.disconnect();
+
+        scene.clear();
+        disposablesGeo.forEach((g) => g.dispose());
+        disposablesMat.forEach((m) => m.dispose());
+        disposablesTex.forEach((tx) => tx.dispose());
+
+        renderer.dispose();
+        if (container.contains(renderer.domElement)) {
+          container.removeChild(renderer.domElement);
+        }
+      };
+    }, 60);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.triggerHyperdrive = undefined;
-      window.triggerSolarPulse = undefined;
-      window.removeEventListener('scroll', onScroll);
-      container.removeEventListener('mousedown', onPointerDown);
-      container.removeEventListener('mousemove', onPointerMove);
-      container.removeEventListener('mouseleave', onPointerLeave);
-      window.removeEventListener('mouseup', onPointerUp);
-      container.removeEventListener('click', onClick);
-      container.removeEventListener('touchstart', onPointerDown);
-      container.removeEventListener('touchmove', onPointerMove);
-      window.removeEventListener('touchend', onPointerUp);
-      resizeObserver.disconnect();
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-      observer.disconnect();
-
-      if (envRT) envRT.dispose();
-      scene.clear();
-
-      disposablesGeo.forEach((g) => g.dispose());
-      disposablesMat.forEach((m) => m.dispose());
-      disposablesTex.forEach((tx) => tx.dispose());
-
-      renderer.dispose();
-      if (container.contains(renderer.domElement)) {
-        container.removeChild(renderer.domElement);
-      }
+      cancelled = true;
+      clearTimeout(initTimer);
+      if (cleanupWebGL) cleanupWebGL();
     };
   }, []);
 

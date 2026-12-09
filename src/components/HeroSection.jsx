@@ -93,7 +93,7 @@ export default function HeroSection() {
       <div className="relative z-10 pointer-events-none max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end lg:items-center">
         {/* Left Overlapping Editorial Glass Block */}
         <div className="lg:col-span-6 flex flex-col items-start justify-center text-left">
-          <div className="pill-eyebrow mb-5 pointer-events-auto backdrop-blur-md">
+          <div className="pill-eyebrow mb-5 pointer-events-auto">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
@@ -128,7 +128,7 @@ export default function HeroSection() {
               onClick={() => scrollToSection('onboarding-section')}
               onMouseEnter={() => window.triggerHyperdrive && window.triggerHyperdrive(true)}
               onMouseLeave={() => window.triggerHyperdrive && window.triggerHyperdrive(false)}
-              className="btn-secondary px-5 py-3.5 rounded-xl text-sm bg-[#141720]/85 backdrop-blur-md border-white/15 hover:border-[#ffcf70]/55 cursor-pointer select-none flex items-center gap-2"
+              className="btn-secondary px-5 py-3.5 rounded-xl text-sm bg-[#141720]/95 border-white/15 hover:border-[#ffcf70]/55 cursor-pointer select-none flex items-center gap-2"
             >
               <span className="material-symbols-outlined text-[18px] text-[#4cd7f6]">verified</span>
               <span>How Onboarding Works</span>
@@ -167,7 +167,7 @@ export default function HeroSection() {
         <div className="lg:col-span-6 flex flex-col items-center lg:items-end justify-end">
           {/* Open Viewport Window directly over 3D Titanium Laptop, Mobile & Floating Trust Cards */}
           <div className="hidden lg:flex w-full h-[270px] xl:h-[300px] items-start justify-end pointer-events-none">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#13161E]/80 border border-white/10 text-[10px] font-mono text-[#cbd5e1] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#13161E]/92 border border-white/10 text-[10px] font-mono text-[#cbd5e1]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
               <span>Interactive Suite &bull; Drag to inspect</span>
             </div>
@@ -175,7 +175,7 @@ export default function HeroSection() {
 
           {/* Interactive 3D Switcher Pill Overlapping Lower Canvas */}
           <div className="pointer-events-auto w-full max-w-md mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#12151D]/90 backdrop-blur-md border border-white/15 font-mono text-[10px] shadow-xl">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#12151D]/95 border border-white/15 font-mono text-[10px] shadow-xl">
               {SCULPTURE_MODES.map((m) => {
                 const isActive = sculptureMode === m.id;
                 return (
@@ -199,7 +199,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
-              className="px-2.5 py-1.5 rounded-xl bg-[#12151D]/90 backdrop-blur-md border border-white/15 hover:border-[#E58E26]/60 text-[#cbd5e1] hover:text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer shadow-lg"
+              className="px-2.5 py-1.5 rounded-xl bg-[#12151D]/95 border border-white/15 hover:border-[#E58E26]/60 text-[#cbd5e1] hover:text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer shadow-lg"
             >
               Highlight Stack
             </button>

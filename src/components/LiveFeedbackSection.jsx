@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { supabase } from '../supabaseClient';
 import Card3D from './Card3D';
 
 const LOCAL_STORAGE_KEY = 'saksham_feedback_reviews';
@@ -53,12 +52,22 @@ export default function LiveFeedbackSection() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeftState, setScrollLeftState] = useState(0);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
+  const sectionRef = useRef(null);
+  const hasFetchedRef = useRef(false);
 
+  // Lazy-fetch Supabase reviews & pause carousel RAF loop until section approaches viewport
   useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
     const fetchReviews = async () => {
+      if (hasFetchedRef.current) return;
+      hasFetchedRef.current = true;
       setIsLoading(true);
       const localReviews = readLocalReviews();
       try {
+        const { supabase } = await import('../supabaseClient');
         const { data, error } = await supabase
           .from('reviews')
           .select('*')
@@ -74,26 +83,37 @@ export default function LiveFeedbackSection() {
         setIsLoading(false);
       }
     };
-    fetchReviews();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const intersecting = entries[0].isIntersecting;
+        setIsSectionVisible(intersecting);
+        if (intersecting && !hasFetchedRef.current) {
+          fetchReviews();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    observer.observe(sectionEl);
+
+    return () => observer.disconnect();
   }, []);
 
-  // Auto-scroll loop
+  // Auto-scroll loop runs ONLY while carousel is visible & has items (prevents off-screen layout thrashing)
   useEffect(() => {
+    if (!isSectionVisible || isHovered || isDragging || reviews.length === 0) return;
     let animationId;
     const container = scrollRef.current;
     if (!container) return;
     const scroll = () => {
-      if (!isHovered && !isDragging) {
-        // Stop scrolling if we reach the end
-        if (container.scrollLeft < container.scrollWidth - container.clientWidth) {
-          container.scrollLeft += 0.5;
-        }
+      if (container.scrollLeft < container.scrollWidth - container.clientWidth) {
+        container.scrollLeft += 0.5;
       }
       animationId = requestAnimationFrame(scroll);
     };
     animationId = requestAnimationFrame(scroll);
     return () => cancelAnimationFrame(animationId);
-  }, [isHovered, isDragging]);
+  }, [isSectionVisible, isHovered, isDragging, reviews.length]);
 
   const handleMouseDown = (e) => { setIsDragging(true); setStartX(e.pageX - scrollRef.current.offsetLeft); setScrollLeftState(scrollRef.current.scrollLeft); };
   const handleMouseLeave = () => { setIsDragging(false); setIsHovered(false); };
@@ -136,6 +156,7 @@ export default function LiveFeedbackSection() {
     setStep(4);
 
     try {
+      const { supabase } = await import('../supabaseClient');
       await supabase.from('reviews').insert([newReview]);
     } catch {
       // Already saved locally for resilience
@@ -160,7 +181,7 @@ export default function LiveFeedbackSection() {
   const progressWidth = step === 1 ? '33%' : step === 2 ? '66%' : '100%';
 
   return (
-    <section id="feedback-section" className="scroll-mt-24 w-full py-20 lg:py-28 bg-[#121316] border-b border-white/[0.06] overflow-hidden">
+    <section ref={sectionRef} id="feedback-section" className="scroll-mt-24 w-full py-20 lg:py-28 bg-[#121316] border-b border-white/[0.06] overflow-hidden">
       
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-14 animate-on-scroll">
         <div className="flex flex-col gap-3 text-left max-w-2xl">

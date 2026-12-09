@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 
@@ -13,19 +13,25 @@ const TRACKED_SECTIONS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const progressBarRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = null;
+
+    const updateNavbar = () => {
+      rafId = null;
       const y = window.scrollY;
       setScrolled(y > 20);
 
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
 
       if (location.pathname === '/') {
         if (y < 280) {
@@ -44,9 +50,18 @@ export default function Navbar() {
       }
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateNavbar);
+      }
+    };
+
+    updateNavbar();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [location.pathname]);
 
   useEffect(() => {
@@ -117,7 +132,7 @@ export default function Navbar() {
         <div
           className={`pointer-events-auto relative mx-auto transition-all duration-300 overflow-hidden ${
             scrolled || menuOpen
-              ? 'max-w-6xl rounded-2xl bg-[#13161E]/85 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] px-5 sm:px-7'
+              ? 'max-w-6xl rounded-2xl bg-[#13161E]/94 backdrop-blur-md border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] px-5 sm:px-7'
               : 'max-w-7xl rounded-2xl bg-transparent border border-transparent px-2 sm:px-4'
           }`}
         >
@@ -197,9 +212,10 @@ export default function Navbar() {
 
           {/* Smooth Scroll Progress Hairline inside floating bar */}
           <div
+            ref={progressBarRef}
             aria-hidden="true"
             className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#ffcf70] via-[#E58E26] to-[#4cd7f6] pointer-events-none"
-            style={{ transform: `scaleX(${scrollProgress})`, opacity: scrolled ? 0.9 : 0 }}
+            style={{ transform: 'scaleX(0)', opacity: scrolled ? 0.9 : 0 }}
           />
         </div>
       </header>
