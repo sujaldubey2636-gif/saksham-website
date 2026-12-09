@@ -176,7 +176,7 @@ export default function OnboardingJourneySection() {
                 />
 
                 <div className="relative z-10">
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
                     <span
                       className="text-xs font-mono font-bold px-3 py-1 rounded-full"
                       style={{
@@ -188,20 +188,65 @@ export default function OnboardingJourneySection() {
                       STEP {current.step} &bull; {current.timing}
                     </span>
 
-                    <div className="flex items-center gap-1.5">
-                      {ONBOARDING_STEPS.map((s, idx) => (
-                        <button
-                          key={s.step}
-                          type="button"
-                          onClick={() => setActiveIndex(idx)}
-                          aria-label={`Jump to step ${s.step}`}
-                          className="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
-                          style={{
-                            width: idx === activeIndex ? '24px' : '8px',
-                            backgroundColor: idx === activeIndex ? current.accent : 'rgba(255,255,255,0.16)',
-                          }}
-                        />
-                      ))}
+                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#8A919E]">
+                      <span>HOLO PIPELINE</span>
+                      <span
+                        className="inline-block w-2 h-2 rounded-full animate-pulse"
+                        style={{ backgroundColor: current.accent }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Interactive 3D Milestone Orbital Progress Track */}
+                  <div className="mt-5 mb-2 p-3.5 rounded-xl bg-[#0c0e14]/90 border border-white/[0.08] preserve-3d">
+                    <div className="relative flex items-center justify-between px-2">
+                      {/* Base Track */}
+                      <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-white/10 rounded-full" />
+                      {/* Energized Laser Beam */}
+                      <div
+                        className="absolute left-6 top-1/2 -translate-y-1/2 h-0.5 rounded-full transition-all duration-500"
+                        style={{
+                          width: `calc(${(activeIndex / (ONBOARDING_STEPS.length - 1)) * 100}% - 12px)`,
+                          background: `linear-gradient(90deg, #E58E26, ${current.accent})`,
+                          boxShadow: `0 0 12px ${current.accent}`,
+                        }}
+                      />
+
+                      {ONBOARDING_STEPS.map((s, idx) => {
+                        const isActiveNode = idx === activeIndex;
+                        const isCompleted = idx < activeIndex;
+                        return (
+                          <button
+                            key={s.step}
+                            type="button"
+                            onClick={() => setActiveIndex(idx)}
+                            className="relative z-10 flex flex-col items-center gap-1.5 cursor-pointer group"
+                          >
+                            <div
+                              className="w-9 h-9 rounded-xl flex items-center justify-center text-[11px] font-mono font-bold transition-all duration-300 border"
+                              style={{
+                                transform: isActiveNode ? 'scale(1.14) translateZ(16px)' : 'scale(1)',
+                                backgroundColor: isActiveNode
+                                  ? s.accent
+                                  : isCompleted
+                                    ? `${s.accent}28`
+                                    : '#151821',
+                                color: isActiveNode ? '#121316' : isCompleted ? s.accent : '#8A919E',
+                                borderColor: isActiveNode || isCompleted ? s.accent : 'rgba(255,255,255,0.12)',
+                                boxShadow: isActiveNode ? `0 0 20px ${s.accent}66` : 'none',
+                              }}
+                            >
+                              {isCompleted ? '✓' : s.step}
+                            </div>
+                            <span
+                              className="text-[9px] font-mono hidden sm:block transition-colors"
+                              style={{ color: isActiveNode ? '#F8FAFC' : '#8A919E' }}
+                            >
+                              {s.timing.split('·')[0].trim()}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 

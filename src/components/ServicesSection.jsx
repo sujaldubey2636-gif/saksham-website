@@ -1,7 +1,22 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Card3D from './Card3D';
 
 export default function ServicesSection({ onSelectService }) {
+  const [pipelineActive, setPipelineActive] = useState(false);
+  const pulseTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current);
+    };
+  }, []);
+
+  const triggerPipelineDemo = () => {
+    setPipelineActive(true);
+    if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current);
+    pulseTimerRef.current = setTimeout(() => setPipelineActive(false), 1800);
+  };
+
   const handleSelect = (estimatorKey) => {
     if (onSelectService) {
       onSelectService(estimatorKey);
@@ -66,18 +81,30 @@ export default function ServicesSection({ onSelectService }) {
                   </div>
                 </div>
 
-                {/* Isometric 3D Layered UI Component inside Bento */}
-                <div className="md:col-span-5 flex items-center justify-center py-2">
-                  <div className="w-full max-w-[230px] isometric-stack space-y-2.5">
-                    <div className="p-3 rounded-xl glass-3d-panel border border-white/15 flex items-center justify-between shadow-xl">
-                      <span className="text-[10px] font-mono text-[#ffcf70]">UI LAYER</span>
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                {/* Interactive Isometric 3D Layered UI Chamber */}
+                <div className="md:col-span-5 flex items-center justify-center py-3 preserve-3d">
+                  <div className="w-full max-w-[240px] isometric-stack space-y-2.5 relative">
+                    <div
+                      className="p-3 rounded-xl glass-3d-panel border border-white/20 flex items-center justify-between shadow-2xl transition-transform duration-500 group-hover:-translate-y-1"
+                      style={{ transform: 'translateZ(26px)' }}
+                    >
+                      <span className="text-[10px] font-mono text-[#ffcf70]">UI + 3D STAGE</span>
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
                     </div>
-                    <div className="p-3 rounded-xl spatial-card border border-[#4cd7f6]/35 flex items-center justify-between translate-x-2 shadow-xl">
-                      <span className="text-[10px] font-mono text-[#4cd7f6]">3D CANVAS</span>
-                      <span className="text-[10px] font-mono text-[#9BA3B0]">60 FPS</span>
+                    <div
+                      className="p-3 rounded-xl spatial-card border border-[#4cd7f6]/45 flex items-center justify-between translate-x-2 shadow-2xl transition-transform duration-500"
+                      style={{ transform: 'translateZ(14px)' }}
+                    >
+                      <span className="text-[10px] font-mono text-[#4cd7f6]">WEBGL ENGINE</span>
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#9BA3B0]">
+                        <span className="w-2.5 h-2.5 rounded-sm border border-[#4cd7f6] animate-spin-slow-3d inline-block" />
+                        <span>60 FPS</span>
+                      </span>
                     </div>
-                    <div className="p-3 rounded-xl spatial-card border border-emerald-400/35 flex items-center justify-between translate-x-4 shadow-xl">
+                    <div
+                      className="p-3 rounded-xl spatial-card border border-emerald-400/40 flex items-center justify-between translate-x-4 shadow-2xl transition-transform duration-500 group-hover:translate-y-1"
+                      style={{ transform: 'translateZ(4px)' }}
+                    >
                       <span className="text-[10px] font-mono text-emerald-400">EDGE CDN</span>
                       <span className="text-[10px] font-mono text-white">0.4s</span>
                     </div>
@@ -123,19 +150,65 @@ export default function ServicesSection({ onSelectService }) {
                   Connect inquiry forms, CRMs, invoices, and instant WhatsApp notifications so zero customer leads slip away.
                 </p>
 
-                {/* Live 3D-Elevated Pipeline Visual */}
-                <div className="mt-6 p-4 rounded-xl bg-[#0e1015] border border-white/[0.07] flex items-center justify-between gap-2 font-mono text-[10px] depth-layer-1">
-                  <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[#F0F1F3]">
-                    Form
-                  </span>
-                  <span className="flex-1 h-px bg-gradient-to-r from-[#2A2D35] via-emerald-400 to-[#2A2D35]" />
-                  <span className="px-2.5 py-1.5 rounded-lg bg-[#4cd7f6]/10 border border-[#4cd7f6]/35 text-[#4cd7f6]">
-                    Webhook
-                  </span>
-                  <span className="flex-1 h-px bg-gradient-to-r from-[#2A2D35] via-emerald-400 to-[#2A2D35]" />
-                  <span className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">
-                    WhatsApp
-                  </span>
+                {/* Live Interactive 3D Signal Packet Pipeline */}
+                <div className="mt-6 p-4 rounded-xl bg-[#0e1015] border border-white/[0.08] depth-layer-1">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                    <span
+                      className={`px-2.5 py-1.5 rounded-lg border transition-colors ${
+                        pipelineActive
+                          ? 'bg-[#ffcf70]/20 border-[#ffcf70] text-[#ffcf70]'
+                          : 'bg-white/[0.05] border-white/10 text-[#F0F1F3]'
+                      }`}
+                    >
+                      Form
+                    </span>
+                    <div className="flex-1 h-1 relative rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className={`w-8 h-full rounded-full animate-packet-travel ${
+                          pipelineActive
+                            ? 'bg-gradient-to-r from-[#ffcf70] via-white to-[#4cd7f6]'
+                            : 'bg-gradient-to-r from-transparent via-emerald-400 to-transparent'
+                        }`}
+                      />
+                    </div>
+                    <span
+                      className={`px-2.5 py-1.5 rounded-lg border transition-colors ${
+                        pipelineActive
+                          ? 'bg-[#4cd7f6]/25 border-[#4cd7f6] text-white shadow-[0_0_12px_rgba(76,215,246,0.45)]'
+                          : 'bg-[#4cd7f6]/10 border-[#4cd7f6]/35 text-[#4cd7f6]'
+                      }`}
+                    >
+                      Webhook
+                    </span>
+                    <div className="flex-1 h-1 relative rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="w-8 h-full rounded-full bg-gradient-to-r from-transparent via-[#4cd7f6] to-emerald-400 animate-packet-travel"
+                        style={{ animationDelay: '0.8s' }}
+                      />
+                    </div>
+                    <span
+                      className={`px-2.5 py-1.5 rounded-lg border transition-all ${
+                        pipelineActive
+                          ? 'bg-emerald-500/30 border-emerald-400 text-white shadow-[0_0_14px_rgba(16,185,129,0.5)] scale-105'
+                          : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                      }`}
+                    >
+                      WhatsApp
+                    </span>
+                  </div>
+
+                  <div className="mt-3 pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono">
+                    <span className={pipelineActive ? 'text-emerald-400' : 'text-[#8A919E]'}>
+                      {pipelineActive ? '✓ Lead routed & WhatsApp alerted in 120ms' : 'Zero-drop webhook sync active'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={triggerPipelineDemo}
+                      className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+                    >
+                      Test Pulse &#9889;
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -181,14 +254,18 @@ export default function ServicesSection({ onSelectService }) {
                     <span className="text-[10px] font-mono text-[#8A919E] uppercase block">Lighthouse Target</span>
                     <span className="text-2xl font-bold font-mono text-emerald-400">99 / 100</span>
                   </div>
-                  <div className="flex items-end gap-1.5 h-10">
-                    {[40, 58, 52, 76, 92, 100].map((h, i) => (
+                  <div className="flex items-end gap-2 h-11 preserve-3d">
+                    {[42, 58, 52, 76, 90, 100].map((h, i) => (
                       <div
                         key={i}
-                        className="w-2 rounded-t"
+                        className="w-2.5 rounded-t transition-transform duration-300 group-hover:scale-y-110 origin-bottom relative"
                         style={{
                           height: `${h}%`,
-                          backgroundColor: i >= 4 ? '#4cd7f6' : 'rgba(255,255,255,0.12)',
+                          background:
+                            i >= 4
+                              ? 'linear-gradient(180deg, #7be8ff 0%, #4cd7f6 45%, #1d758c 100%)'
+                              : 'linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 100%)',
+                          boxShadow: i >= 4 ? '0 0 12px rgba(76,215,246,0.45)' : 'none',
                         }}
                       />
                     ))}

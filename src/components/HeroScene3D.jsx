@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export default function HeroScene3D({
@@ -25,7 +24,7 @@ export default function HeroScene3D({
     onSelectFeatureRef.current = onSelectFeature;
   }, [onSelectFeature]);
 
-    useEffect(() => {
+  useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
@@ -48,7 +47,7 @@ export default function HeroScene3D({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0.3, 9.6);
+    camera.position.set(0, 0.2, 9.5);
     camera.lookAt(0, 0, 0);
 
     const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2.0);
@@ -56,11 +55,11 @@ export default function HeroScene3D({
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.22;
+    renderer.toneMappingExposure = 1.28;
     container.appendChild(renderer.domElement);
 
     // =========================================================
-    // 1. STUDIO PBR ENVIRONMENT REFLECTIONS (RoomEnvironment)
+    // 1. STUDIO PBR ENVIRONMENT & MULTI-SPECTRUM LIGHTING
     // =========================================================
     let envRT = null;
     try {
@@ -69,45 +68,48 @@ export default function HeroScene3D({
       const roomEnv = new RoomEnvironment();
       envRT = pmrem.fromScene(roomEnv, 0.04);
       scene.environment = envRT.texture;
-      scene.environmentIntensity = 0.95;
+      scene.environmentIntensity = 1.25;
       roomEnv.dispose();
       pmrem.dispose();
     } catch {
       envRT = null;
     }
 
-    // Studio Accent Lights
-    const warmKeyLight = new THREE.DirectionalLight(0xffe6bd, 2.0);
+    const warmKeyLight = new THREE.DirectionalLight(0xfff0d4, 2.2);
     warmKeyLight.position.set(5, 7, 6);
     scene.add(warmKeyLight);
 
-    const cyanRimLight = new THREE.DirectionalLight(0x4cd7f6, 1.6);
-    cyanRimLight.position.set(-6, -3, 4);
+    const cyanRimLight = new THREE.DirectionalLight(0x4cd7f6, 2.0);
+    cyanRimLight.position.set(-6, -3, 5);
     scene.add(cyanRimLight);
 
-    const coreLight = new THREE.PointLight(0xffaa3b, 20, 12, 1.5);
+    const violetBackLight = new THREE.DirectionalLight(0xd0bcff, 1.3);
+    violetBackLight.position.set(2, -6, -4);
+    scene.add(violetBackLight);
+
+    const coreLight = new THREE.PointLight(0xffaa3b, 22, 14, 1.4);
     coreLight.position.set(0, 0, 0);
     scene.add(coreLight);
 
     // =========================================================
-    // 2. KINETIC 3D NEXUS GROUP
+    // 2. IRIDESCENT CRYSTAL KNOT + PLASMA SINGULARITY CORE
     // =========================================================
     const nexusGroup = new THREE.Group();
-    nexusGroup.rotation.set(0.42, -0.62, 0.1);
+    nexusGroup.rotation.set(0.28, -0.4, 0.06);
     scene.add(nexusGroup);
 
-    // Inner Glowing Energy Core + Optical Glow Aura
-    const innerCoreGroup = new THREE.Group();
-    nexusGroup.add(innerCoreGroup);
+    const coreGroup = new THREE.Group();
+    nexusGroup.add(coreGroup);
 
+    // Optical Radial Aura Glow Sprite (No harsh black alpha seam)
     const glowCanvas = document.createElement('canvas');
     glowCanvas.width = 128;
     glowCanvas.height = 128;
     const gCtx = glowCanvas.getContext('2d');
-    const gGrad = gCtx.createRadialGradient(64, 64, 4, 64, 64, 64);
-    gGrad.addColorStop(0.0, 'rgba(255, 236, 179, 0.85)');
-    gGrad.addColorStop(0.35, 'rgba(229, 142, 38, 0.42)');
-    gGrad.addColorStop(0.7, 'rgba(229, 142, 38, 0.08)');
+    const gGrad = gCtx.createRadialGradient(64, 64, 3, 64, 64, 64);
+    gGrad.addColorStop(0.0, 'rgba(255, 240, 194, 0.92)');
+    gGrad.addColorStop(0.28, 'rgba(229, 142, 38, 0.45)');
+    gGrad.addColorStop(0.58, 'rgba(76, 215, 246, 0.16)');
     gGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
     gCtx.fillStyle = gGrad;
     gCtx.fillRect(0, 0, 128, 128);
@@ -120,207 +122,263 @@ export default function HeroScene3D({
       depthWrite: false,
     });
     const coreGlowSprite = new THREE.Sprite(coreGlowMat);
-    coreGlowSprite.scale.set(4.6, 4.6, 1);
-    innerCoreGroup.add(coreGlowSprite);
+    coreGlowSprite.scale.set(4.9, 4.9, 1);
+    coreGroup.add(coreGlowSprite);
 
-    const coreGeo = new THREE.OctahedronGeometry(0.76, 1);
-    const coreMat = new THREE.MeshStandardMaterial({
-      color: 0xffd078,
+    // Glowing Faceted Inner Plasma Core
+    const plasmaGeo = new THREE.IcosahedronGeometry(0.48, 1);
+    const plasmaMat = new THREE.MeshStandardMaterial({
+      color: 0xffd27d,
       emissive: 0xe58e26,
-      emissiveIntensity: 1.6,
-      metalness: 0.3,
-      roughness: 0.18,
+      emissiveIntensity: 1.9,
+      metalness: 0.25,
+      roughness: 0.12,
       flatShading: true,
     });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    innerCoreGroup.add(coreMesh);
+    const plasmaMesh = new THREE.Mesh(plasmaGeo, plasmaMat);
+    coreGroup.add(plasmaMesh);
 
-    const coreCageGeo = new THREE.IcosahedronGeometry(1.08, 0);
-    const coreCageMat = new THREE.MeshBasicMaterial({
-      color: 0xffcf70,
+    // Sculptural Iridescent Obsidian & Liquid Chrome Torus Knot
+    const knotSegments = isSmallScreen ? 128 : 190;
+    const knotGeo = new THREE.TorusKnotGeometry(0.96, 0.23, knotSegments, 30, 2, 3);
+    const knotMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1b2538,
+      emissive: 0x0b1628,
+      emissiveIntensity: 0.35,
+      metalness: 0.72,
+      roughness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      iridescence: 1.0,
+      iridescenceIOR: 1.78,
+      iridescenceThicknessRange: [180, 560],
+    });
+    const knotMesh = new THREE.Mesh(knotGeo, knotMat);
+    nexusGroup.add(knotMesh);
+
+    // Delicate Holographic Wireframe Shell hugging the Knot
+    const wireKnotGeo = new THREE.TorusKnotGeometry(0.96, 0.252, 84, 14, 2, 3);
+    const wireKnotMat = new THREE.MeshBasicMaterial({
+      color: 0x4cd7f6,
       wireframe: true,
       transparent: true,
-      opacity: 0.52,
+      opacity: 0.16,
     });
-    const coreCageMesh = new THREE.Mesh(coreCageGeo, coreCageMat);
-    innerCoreGroup.add(coreCageMesh);
-
-    // Sleek Precision Orbit Rings framing the Nexus
-    const outerRingGeo = new THREE.TorusGeometry(2.75, 0.016, 14, 120);
-    const outerRingMat = new THREE.MeshStandardMaterial({
-      color: 0x4cd7f6,
-      emissive: 0x4cd7f6,
-      emissiveIntensity: 0.5,
-      metalness: 0.85,
-      roughness: 0.15,
-      transparent: true,
-      opacity: 0.6,
-    });
-    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
-    outerRing.rotation.set(Math.PI / 2.25, 0.25, 0);
-    nexusGroup.add(outerRing);
-
-    const innerRingGeo = new THREE.TorusGeometry(2.38, 0.012, 12, 110);
-    const innerRingMat = new THREE.MeshStandardMaterial({
-      color: 0xffcf70,
-      emissive: 0xe58e26,
-      emissiveIntensity: 0.5,
-      metalness: 0.9,
-      roughness: 0.14,
-      transparent: true,
-      opacity: 0.55,
-    });
-    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
-    innerRing.rotation.set(-Math.PI / 3.1, 0.4, 0.2);
-    nexusGroup.add(innerRing);
+    const wireKnotMesh = new THREE.Mesh(wireKnotGeo, wireKnotMat);
+    nexusGroup.add(wireKnotMesh);
 
     // =========================================================
-    // 3. 26 INTERACTIVE CHAMFERED TITANIUM & GLASS MODULES (3x3x3 shell)
+    // 3. 3-AXIS PRECISION GYROSCOPE GIMBALS & FEATURE SATELLITES
     // =========================================================
-    const blockGeo = new RoundedBoxGeometry(0.84, 0.84, 0.84, 4, 0.12);
-    const blocks = [];
-    const blockMeshes = [];
-    const blockMats = [];
+    const gimbals = [];
+    const gimbalConfigs = [
+      { radius: 2.38, tube: 0.022, color: 0x4cd7f6, emissive: 0x1c7a94, tilt: [1.18, 0.28, 0], speed: [0.0028, 0.0042, 0.0018] },
+      { radius: 1.98, tube: 0.018, color: 0xffcf70, emissive: 0xe58e26, tilt: [-0.82, 0.55, 0.32], speed: [-0.0036, 0.0022, -0.0028] },
+      { radius: 1.62, tube: 0.015, color: 0xd0bcff, emissive: 0x6b3ec7, tilt: [0.42, -0.95, 0.65], speed: [0.0024, -0.0048, 0.003] },
+    ];
 
-    const featureCorners = {
-      '1,1,1': { key: 'github', emissive: 0xe58e26 },
-      '-1,1,-1': { key: 'demos', emissive: 0x4cd7f6 },
-      '1,-1,-1': { key: 'speed', emissive: 0x10b981 },
-      '-1,-1,1': { key: 'github', emissive: 0xe58e26 },
-    };
+    const disposablesGeo = [plasmaGeo, knotGeo, wireKnotGeo];
+    const disposablesMat = [plasmaMat, knotMat, wireKnotMat, coreGlowMat];
 
-    const spacing = 0.98;
-    for (let ix = -1; ix <= 1; ix++) {
-      for (let iy = -1; iy <= 1; iy++) {
-        for (let iz = -1; iz <= 1; iz++) {
-          if (ix === 0 && iy === 0 && iz === 0) continue;
+    gimbalConfigs.forEach((cfg) => {
+      const gGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 14, 128);
+      const gMat = new THREE.MeshStandardMaterial({
+        color: cfg.color,
+        emissive: cfg.emissive,
+        emissiveIntensity: 0.75,
+        metalness: 0.9,
+        roughness: 0.15,
+        transparent: true,
+        opacity: 0.78,
+      });
+      const gMesh = new THREE.Mesh(gGeo, gMat);
+      gMesh.rotation.set(cfg.tilt[0], cfg.tilt[1], cfg.tilt[2]);
+      nexusGroup.add(gMesh);
+      disposablesGeo.push(gGeo);
+      disposablesMat.push(gMat);
+      gimbals.push({ mesh: gMesh, baseScale: 1, speed: cfg.speed });
+    });
 
-          const coordKey = `${ix},${iy},${iz}`;
-          const featureInfo = featureCorners[coordKey] || null;
-          const isGlass = (Math.abs(ix) + Math.abs(iy) + Math.abs(iz)) % 2 === 0;
+    // Interactive Guarantee Beacon Satellites orbiting on the outer gimbal
+    const satDefs = [
+      { key: 'github', color: 0xffcf70, emissive: 0xe58e26, angle: 0.3, orbitIdx: 0 },
+      { key: 'speed', color: 0x34d399, emissive: 0x10b981, angle: 2.39, orbitIdx: 0 },
+      { key: 'demos', color: 0x4cd7f6, emissive: 0x22d3ee, angle: 4.49, orbitIdx: 0 },
+    ];
 
-          let mat;
-          if (featureInfo) {
-            mat = new THREE.MeshPhysicalMaterial({
-              color: 0x1f2634,
-              emissive: featureInfo.emissive,
-              emissiveIntensity: 0.45,
-              metalness: 0.72,
-              roughness: 0.16,
-              clearcoat: 1.0,
-              clearcoatRoughness: 0.08,
-            });
-          } else if (isGlass) {
-            mat = new THREE.MeshPhysicalMaterial({
-              color: 0x1d2331,
-              emissive: 0x0b0e14,
-              emissiveIntensity: 0.22,
-              metalness: 0.25,
-              roughness: 0.12,
-              clearcoat: 1.0,
-              clearcoatRoughness: 0.06,
-              transparent: true,
-              opacity: 0.86,
-            });
-          } else {
-            mat = new THREE.MeshPhysicalMaterial({
-              color: 0x151924,
-              emissive: 0x05070a,
-              emissiveIntensity: 0.15,
-              metalness: 0.88,
-              roughness: 0.2,
-              clearcoat: 0.7,
-              clearcoatRoughness: 0.14,
-            });
-          }
+    const satGeo = new THREE.OctahedronGeometry(0.16, 0);
+    const satHaloGeo = new THREE.TorusGeometry(0.24, 0.012, 8, 36);
+    disposablesGeo.push(satGeo, satHaloGeo);
 
-          const mesh = new THREE.Mesh(blockGeo, mat);
-          const restPos = new THREE.Vector3(ix * spacing, iy * spacing, iz * spacing);
-          const radialDir = restPos.clone().normalize();
-          mesh.position.copy(restPos);
-          mesh.userData = {
-            index: blocks.length,
-            featureKey: featureInfo ? featureInfo.key : null,
-          };
+    const satellites = [];
+    const satMeshes = [];
 
-          nexusGroup.add(mesh);
-          blockMeshes.push(mesh);
-          blockMats.push(mat);
+    satDefs.forEach((def) => {
+      const satGroup = new THREE.Group();
+      const sMat = new THREE.MeshPhysicalMaterial({
+        color: def.color,
+        emissive: def.emissive,
+        emissiveIntensity: 0.9,
+        metalness: 0.35,
+        roughness: 0.1,
+        clearcoat: 1.0,
+      });
+      const sMesh = new THREE.Mesh(satGeo, sMat);
+      sMesh.userData = { featureKey: def.key };
 
-          blocks.push({
-            mesh,
-            mat,
-            restPos,
-            radialDir,
-            baseEmissive: featureInfo ? 0.45 : isGlass ? 0.22 : 0.15,
-            featureKey: featureInfo ? featureInfo.key : null,
-            phase: ix * 1.1 + iy * 1.7 + iz * 2.3,
-            hoverPush: 0,
-            clickBounce: 0,
-          });
-        }
-      }
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: def.color,
+        transparent: true,
+        opacity: 0.7,
+      });
+      const haloMesh = new THREE.Mesh(satHaloGeo, haloMat);
+      haloMesh.rotation.x = Math.PI / 2;
+
+      satGroup.add(sMesh);
+      satGroup.add(haloMesh);
+      gimbals[def.orbitIdx].mesh.add(satGroup);
+
+      disposablesMat.push(sMat, haloMat);
+      satMeshes.push(sMesh);
+      satellites.push({
+        group: satGroup,
+        mesh: sMesh,
+        mat: sMat,
+        halo: haloMesh,
+        key: def.key,
+        angle: def.angle,
+        scale: 1,
+      });
+    });
+
+    // =========================================================
+    // 4. 72 INSTANCED CRYSTALLINE SHARDS (1 DRAW CALL)
+    // =========================================================
+    const shardCount = isSmallScreen ? 48 : 72;
+    const shardGeo = new THREE.OctahedronGeometry(0.068, 0);
+    const shardMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe2e8f0,
+      emissive: 0x1b3a50,
+      emissiveIntensity: 0.35,
+      metalness: 0.78,
+      roughness: 0.12,
+      clearcoat: 1.0,
+      iridescence: 0.85,
+    });
+    const shardInstanced = new THREE.InstancedMesh(shardGeo, shardMat, shardCount);
+    disposablesGeo.push(shardGeo);
+    disposablesMat.push(shardMat);
+    nexusGroup.add(shardInstanced);
+
+    const shardData = [];
+    const shardColor = new THREE.Color();
+    const paletteHex = [0xffcf70, 0x4cd7f6, 0xd0bcff, 0x34d399];
+
+    for (let i = 0; i < shardCount; i++) {
+      // Fibonacci sphere base + orbit radius
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / shardCount);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const basePos = new THREE.Vector3(
+        Math.sin(phi) * Math.cos(theta),
+        Math.cos(phi) * 0.65,
+        Math.sin(phi) * Math.sin(theta)
+      );
+      const radius = 2.45 + (i % 5) * 0.16;
+      basePos.multiplyScalar(radius);
+
+      shardColor.setHex(paletteHex[i % paletteHex.length]);
+      shardInstanced.setColorAt(i, shardColor);
+
+      shardData.push({
+        basePos,
+        currPos: basePos.clone(),
+        dir: basePos.clone().normalize(),
+        phase: i * 0.37,
+        radius,
+        theta,
+      });
+    }
+    if (shardInstanced.instanceColor) {
+      shardInstanced.instanceColor.needsUpdate = true;
     }
 
-    // Subtle floating spatial motes
-    const moteCount = isSmallScreen ? 35 : 70;
-    const moteGeo = new THREE.BufferGeometry();
-    const motePos = new Float32Array(moteCount * 3);
-    for (let i = 0; i < moteCount; i++) {
-      motePos[i * 3] = (Math.random() - 0.5) * 9;
-      motePos[i * 3 + 1] = (Math.random() - 0.5) * 7;
-      motePos[i * 3 + 2] = -2 - Math.random() * 4;
+    // Subtle Distant Spatial Star Dust
+    const dustCount = isSmallScreen ? 40 : 80;
+    const dustGeo = new THREE.BufferGeometry();
+    const dustPos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dustPos[i * 3] = (Math.random() - 0.5) * 11;
+      dustPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      dustPos[i * 3 + 2] = -2.5 - Math.random() * 4;
     }
-    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-    const moteMat = new THREE.PointsMaterial({
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+    const dustMat = new THREE.PointsMaterial({
       color: 0xffd584,
-      size: 0.045,
+      size: 0.04,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.42,
     });
-    const motePoints = new THREE.Points(moteGeo, moteMat);
-    scene.add(motePoints);
+    const dustPoints = new THREE.Points(dustGeo, dustMat);
+    scene.add(dustPoints);
+    disposablesGeo.push(dustGeo);
+    disposablesMat.push(dustMat);
 
     // =========================================================
-    // 4. INTERACTIVE HOVER MAGNET, CLICK PULSE & INERTIAL DRAG
+    // 5. CURSOR MAGNET, RAYCAST SATELLITES, SCROLL TORQUE & DRAG
     // =========================================================
     const raycaster = new THREE.Raycaster();
-    const pointerVec = new THREE.Vector2();
-    let hoveredIndex = -1;
-    let pointerInside = false;
-    let hoverDirty = false;
-    let lastClientX = 0;
-    let lastClientY = 0;
+    const pointerNdc = new THREE.Vector2(99, 99);
+    const worldCursor = new THREE.Vector3(99, 99, 0);
+    const invMatrix = new THREE.Matrix4();
+    const localCursor = new THREE.Vector3();
 
+    let pointerInside = false;
+    let hoveredFeatureKey = null;
     let isDragging = false;
     let downX = 0;
     let downY = 0;
     let startX = 0;
     let startY = 0;
-    let moveDist = 0;
-    const rotVel = { x: 0.0012, y: 0.0038 };
+    let dragDist = 0;
+    const rotVel = { x: 0.001, y: 0.0042 };
+    const tiltTarget = { x: 0, y: 0 };
 
     let isHyperdrive = false;
     let surgeImpulse = 0;
+    let scrollVelocity = 0;
+    let lastScrollY = window.scrollY;
 
     window.triggerHyperdrive = (state) => {
       isHyperdrive = state;
     };
     window.triggerSolarPulse = () => {
       surgeImpulse = 1.0;
-      blocks.forEach((b, idx) => {
-        b.clickBounce = 0.7 + (idx % 4) * 0.12;
-      });
     };
 
-    const raycastAt = (cx, cy) => {
+    const onScroll = () => {
+      const nextY = window.scrollY;
+      scrollVelocity = Math.max(-0.08, Math.min(0.08, (nextY - lastScrollY) * 0.00045));
+      lastScrollY = nextY;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const updateNdc = (cx, cy) => {
       const rect = container.getBoundingClientRect();
-      if (!rect.width || !rect.height) return null;
-      pointerVec.x = ((cx - rect.left) / rect.width) * 2 - 1;
-      pointerVec.y = -((cy - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointerVec, camera);
-      const hits = raycaster.intersectObjects(blockMeshes, false);
-      return hits.length > 0 ? hits[0].object : null;
+      if (!rect.width || !rect.height) return false;
+      pointerNdc.x = ((cx - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((cy - rect.top) / rect.height) * 2 + 1;
+      tiltTarget.y = pointerNdc.x * 0.22;
+      tiltTarget.x = -pointerNdc.y * 0.16;
+
+      // Approximate 3D cursor location in front plane (z ~ 1.2)
+      worldCursor.set(pointerNdc.x * 3.1, pointerNdc.y * 2.4, 1.4);
+      return true;
+    };
+
+    const checkSatelliteHit = () => {
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(satMeshes, false);
+      return hits.length > 0 ? hits[0].object.userData.featureKey : null;
     };
 
     const onPointerDown = (e) => {
@@ -331,33 +389,39 @@ export default function HeroScene3D({
       downY = cy;
       startX = cx;
       startY = cy;
-      moveDist = 0;
+      dragDist = 0;
     };
 
     const onPointerMove = (e) => {
       const cx = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
       const cy = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
-      lastClientX = cx;
-      lastClientY = cy;
       pointerInside = true;
+      updateNdc(cx, cy);
 
       if (isDragging) {
         const dx = cx - startX;
         const dy = cy - startY;
-        moveDist += Math.hypot(cx - downX, cy - downY);
+        dragDist += Math.hypot(cx - downX, cy - downY);
         rotVel.y = dx * 0.0085;
         rotVel.x = dy * 0.0085;
         startX = cx;
         startY = cy;
       } else {
-        hoverDirty = true;
+        const nextHit = checkSatelliteHit();
+        if (nextHit !== hoveredFeatureKey) {
+          hoveredFeatureKey = nextHit;
+          container.style.cursor = nextHit ? 'pointer' : 'grab';
+        }
       }
     };
 
     const onPointerLeave = () => {
       pointerInside = false;
-      hoveredIndex = -1;
+      hoveredFeatureKey = null;
       isDragging = false;
+      tiltTarget.x = 0;
+      tiltTarget.y = 0;
+      worldCursor.set(99, 99, 0);
       container.style.cursor = 'grab';
     };
 
@@ -366,26 +430,12 @@ export default function HeroScene3D({
     };
 
     const onClick = (e) => {
-      if (moveDist > 8) return;
-      const hitObj = raycastAt(e.clientX, e.clientY);
-      surgeImpulse = 0.85;
-      if (hitObj) {
-        const idx = hitObj.userData.index;
-        const hitBlock = blocks[idx];
-        if (hitBlock) {
-          hitBlock.clickBounce = 1.0;
-          blocks.forEach((b) => {
-            if (b.restPos.distanceTo(hitBlock.restPos) < 1.35) {
-              b.clickBounce = Math.max(b.clickBounce, 0.45);
-            }
-          });
-        }
-        const fKey = hitObj.userData.featureKey;
-        if (fKey && onSelectFeatureRef.current) {
-          onSelectFeatureRef.current(fKey);
-        }
-      } else {
-        window.triggerSolarPulse?.();
+      if (dragDist > 8) return;
+      updateNdc(e.clientX, e.clientY);
+      const hitKey = checkSatelliteHit();
+      surgeImpulse = 0.95;
+      if (hitKey && onSelectFeatureRef.current) {
+        onSelectFeatureRef.current(hitKey);
       }
     };
 
@@ -399,7 +449,7 @@ export default function HeroScene3D({
     window.addEventListener('touchend', onPointerUp);
 
     // =========================================================
-    // 5. 60FPS ANIMATION LOOP
+    // 6. 60FPS ANIMATION LOOP
     // =========================================================
     let animationFrameId;
     let t = 0;
@@ -421,7 +471,9 @@ export default function HeroScene3D({
     );
     observer.observe(container);
 
-    const tempTargetPos = new THREE.Vector3();
+    const dummy = new THREE.Object3D();
+    const targetShardPos = new THREE.Vector3();
+    const pushVec = new THREE.Vector3();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
@@ -429,91 +481,121 @@ export default function HeroScene3D({
       if (document.hidden || !isVisible) return;
 
       const delta = Math.min(rawDelta, 0.04);
-      const speedScale = prefersReducedMotion ? 0.25 : 1.0;
-      t += delta * speedScale;
-
-      if (hoverDirty && pointerInside && !isDragging) {
-        hoverDirty = false;
-        const hitObj = raycastAt(lastClientX, lastClientY);
-        const nextIdx = hitObj ? hitObj.userData.index : -1;
-        if (nextIdx !== hoveredIndex) {
-          hoveredIndex = nextIdx;
-          container.style.cursor = nextIdx >= 0 ? 'pointer' : 'grab';
-        }
-      }
+      const motionScale = prefersReducedMotion ? 0.25 : 1.0;
+      t += delta * motionScale;
 
       const currentMode = modeRef.current;
       const currentFeature = activeFeatureRef.current;
-      const hoveredBlock = hoveredIndex >= 0 ? blocks[hoveredIndex] : null;
+      const speedBoost = (isHyperdrive ? 2.2 : 1.0) + Math.abs(scrollVelocity) * 14;
 
-      const autoSpeed = isHyperdrive ? 2.4 : 1.0;
-      nexusGroup.rotation.y += rotVel.y * autoSpeed;
-      nexusGroup.rotation.x += rotVel.x * autoSpeed;
+      scrollVelocity *= 0.9;
+      surgeImpulse = Math.max(0, surgeImpulse - delta * 1.5);
+
+      // Smooth nexus spin + cursor parallax inclination
+      nexusGroup.rotation.y += (rotVel.y * speedBoost + scrollVelocity) * motionScale;
+      nexusGroup.rotation.x += rotVel.x * motionScale;
+      nexusGroup.position.y = Math.sin(t * 1.15) * 0.1 + tiltTarget.x * 0.45;
+      nexusGroup.position.x = THREE.MathUtils.lerp(nexusGroup.position.x, tiltTarget.y * 0.45, 0.08);
 
       if (!isDragging) {
-        rotVel.y = THREE.MathUtils.lerp(rotVel.y, 0.0036 * speedScale, 0.04);
-        rotVel.x = THREE.MathUtils.lerp(rotVel.x, Math.sin(t * 0.5) * 0.0008 * speedScale, 0.04);
+        rotVel.y = THREE.MathUtils.lerp(rotVel.y, 0.0042, 0.04);
+        rotVel.x = THREE.MathUtils.lerp(rotVel.x, Math.sin(t * 0.45) * 0.0009, 0.04);
       }
 
-      nexusGroup.position.y = Math.sin(t * 1.1) * 0.1;
+      // Iridescent Crystal Knot & Energy Core choreography
+      knotMesh.rotation.y += 0.0075 * speedBoost * motionScale;
+      knotMesh.rotation.z -= 0.004 * motionScale;
+      wireKnotMesh.rotation.copy(knotMesh.rotation);
+      const knotScale = 1 + Math.sin(t * 2.0) * 0.025 + surgeImpulse * 0.12 + (currentMode === 'explode' ? 0.14 : 0);
+      knotMesh.scale.setScalar(THREE.MathUtils.lerp(knotMesh.scale.x, knotScale, 0.12));
+      wireKnotMesh.scale.setScalar(knotMesh.scale.x);
 
-      surgeImpulse = Math.max(0, surgeImpulse - delta * 1.8);
-      coreMesh.rotation.y -= 0.014 * autoSpeed;
-      coreMesh.rotation.x += 0.009 * autoSpeed;
-      coreCageMesh.rotation.y += 0.008 * autoSpeed;
+      plasmaMesh.rotation.y -= 0.02 * speedBoost;
+      plasmaMesh.rotation.x += 0.015;
+      const coreScale = 1 + Math.sin(t * 3.1) * 0.08 + surgeImpulse * 0.35;
+      coreGroup.scale.setScalar(coreScale);
+      coreGlowSprite.scale.setScalar(4.8 + surgeImpulse * 2.6 + (currentMode === 'explode' ? 1.4 : 0));
+      plasmaMat.emissiveIntensity = 1.9 + surgeImpulse * 2.2;
+      coreLight.intensity = 22 + surgeImpulse * 22 + (currentMode === 'explode' ? 10 : 0);
 
-      const corePulse = 1 + Math.sin(t * 2.4) * 0.05 + surgeImpulse * 0.22;
-      innerCoreGroup.scale.setScalar(corePulse);
-      coreGlowSprite.scale.setScalar(4.6 + surgeImpulse * 2.2 + (currentMode === 'explode' ? 1.5 : 0));
-      coreMat.emissiveIntensity = 1.65 + surgeImpulse * 1.4 + (currentMode === 'explode' ? 0.5 : 0);
-      coreLight.intensity = 18 + surgeImpulse * 16 + (currentMode === 'explode' ? 10 : 0);
+      // 3-Axis Precision Gimbal Counter-Rotation & Mode Separation
+      for (let g = 0; g < gimbals.length; g++) {
+        const gm = gimbals[g];
+        gm.mesh.rotation.x += gm.speed[0] * speedBoost * motionScale;
+        gm.mesh.rotation.y += gm.speed[1] * speedBoost * motionScale;
+        gm.mesh.rotation.z += gm.speed[2] * speedBoost * motionScale;
 
-      outerRing.rotation.z += 0.0045 * autoSpeed;
-      innerRing.rotation.z -= 0.0055 * autoSpeed;
+        const targetGimbalScale =
+          currentMode === 'explode' ? 1.18 + g * 0.12 : currentMode === 'wave' ? 1.06 : 1.0;
+        const nextScale = THREE.MathUtils.lerp(gm.mesh.scale.x, targetGimbalScale + surgeImpulse * 0.08, 0.1);
+        gm.mesh.scale.setScalar(nextScale);
+      }
 
-      for (let i = 0; i < blocks.length; i++) {
-        const b = blocks[i];
-        const isSelfHovered = i === hoveredIndex;
-        const isNeighborHovered =
-          hoveredBlock && !isSelfHovered && b.restPos.distanceTo(hoveredBlock.restPos) < 1.35;
-        const isFeatureSelected = currentFeature && b.featureKey === currentFeature;
+      // Orbiting Feature Guarantee Satellites
+      for (let s = 0; s < satellites.length; s++) {
+        const sat = satellites[s];
+        sat.angle += delta * (currentMode === 'wave' ? 0.55 : 0.28) * motionScale;
+        sat.group.position.set(Math.cos(sat.angle) * 2.38, Math.sin(sat.angle) * 2.38, 0);
+        sat.mesh.rotation.y += 0.03;
+        sat.mesh.rotation.x += 0.02;
 
-        const targetHover = isSelfHovered ? 0.48 : isNeighborHovered ? 0.18 : 0;
-        b.hoverPush = THREE.MathUtils.lerp(b.hoverPush, targetHover, 0.16);
-        b.clickBounce = Math.max(0, b.clickBounce - delta * 2.2);
+        const isHighlighted = sat.key === hoveredFeatureKey || sat.key === currentFeature;
+        const targetSatScale = isHighlighted ? 1.42 : 1.0;
+        sat.scale = THREE.MathUtils.lerp(sat.scale, targetSatScale, 0.15);
+        sat.group.scale.setScalar(sat.scale);
+        sat.mat.emissiveIntensity = THREE.MathUtils.lerp(
+          sat.mat.emissiveIntensity,
+          isHighlighted ? 2.2 : 0.9,
+          0.15
+        );
+      }
 
-        let explodeFactor = 0;
-        let waveOffset = 0;
+      // Cursor in local Nexus space for magnetic shard reaction
+      if (pointerInside) {
+        invMatrix.copy(nexusGroup.matrixWorld).invert();
+        localCursor.copy(worldCursor).applyMatrix4(invMatrix);
+      }
+
+      // 72-Shard Living Kinetic Crystal Constellation
+      for (let i = 0; i < shardCount; i++) {
+        const s = shardData[i];
+
         if (currentMode === 'explode') {
-          explodeFactor = 0.85;
+          targetShardPos.copy(s.dir).multiplyScalar(s.radius * 1.38 + Math.sin(t * 2.2 + s.phase) * 0.25);
         } else if (currentMode === 'wave') {
-          waveOffset = Math.sin(t * 2.8 + b.phase) * 0.34;
+          const vortexAngle = s.theta + t * 0.85 + i * 0.08;
+          const helixR = 1.9 + Math.sin(i * 0.35 + t * 1.8) * 0.85;
+          const helixY = Math.sin(t * 2.2 + i * 0.22) * 1.45;
+          targetShardPos.set(Math.cos(vortexAngle) * helixR, helixY, Math.sin(vortexAngle) * helixR);
+        } else {
+          const orbitBreath = Math.sin(t * 1.6 + s.phase) * 0.14;
+          targetShardPos.copy(s.basePos).addScaledVector(s.dir, orbitBreath);
         }
 
-        const totalRadialOffset =
-          explodeFactor +
-          b.hoverPush +
-          b.clickBounce * 0.45 +
-          (isFeatureSelected ? 0.28 : 0) +
-          waveOffset;
+        // Radial Shockwave + Cursor Magnet Repulsion
+        if (surgeImpulse > 0.02) {
+          targetShardPos.addScaledVector(s.dir, surgeImpulse * 0.95);
+        }
+        if (pointerInside) {
+          pushVec.copy(targetShardPos).sub(localCursor);
+          const distSq = pushVec.lengthSq();
+          if (distSq < 3.6 && distSq > 0.001) {
+            const strength = (1 - distSq / 3.6) * 0.55;
+            targetShardPos.addScaledVector(pushVec.normalize(), strength);
+          }
+        }
 
-        tempTargetPos.copy(b.restPos).addScaledVector(b.radialDir, totalRadialOffset);
-        b.mesh.position.lerp(tempTargetPos, 0.14);
-
-        const tiltAngle = currentMode === 'explode' ? 0.24 * Math.sin(t * 1.2 + b.phase) : b.hoverPush * 0.22;
-        b.mesh.rotation.x = THREE.MathUtils.lerp(b.mesh.rotation.x, tiltAngle, 0.12);
-        b.mesh.rotation.y = THREE.MathUtils.lerp(b.mesh.rotation.y, -tiltAngle, 0.12);
-
-        const targetEmissive =
-          b.baseEmissive +
-          (isSelfHovered ? 0.95 : isNeighborHovered ? 0.3 : 0) +
-          (isFeatureSelected ? 1.1 : 0) +
-          b.clickBounce * 0.7;
-        b.mat.emissiveIntensity = THREE.MathUtils.lerp(b.mat.emissiveIntensity, targetEmissive, 0.14);
+        s.currPos.lerp(targetShardPos, 0.12);
+        dummy.position.copy(s.currPos);
+        dummy.rotation.set(t * 0.9 + s.phase, t * 1.1 + s.phase, 0);
+        const shardScale = (currentMode === 'explode' ? 1.25 : 1.0) + surgeImpulse * 0.45;
+        dummy.scale.setScalar(shardScale);
+        dummy.updateMatrix();
+        shardInstanced.setMatrixAt(i, dummy.matrix);
       }
+      shardInstanced.instanceMatrix.needsUpdate = true;
 
-      motePoints.rotation.y = Math.sin(t * 0.2) * 0.08;
-
+      dustPoints.rotation.y = Math.sin(t * 0.22) * 0.08;
       renderer.render(scene, camera);
     };
 
@@ -526,8 +608,8 @@ export default function HeroScene3D({
       lastW = w;
 
       camera.aspect = w / h;
-      const dist = w < 480 ? 10.6 : 9.4;
-      camera.position.set(0, 0.3, dist);
+      const dist = w < 480 ? 10.5 : 9.3;
+      camera.position.set(0, 0.2, dist);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -546,6 +628,7 @@ export default function HeroScene3D({
       cancelAnimationFrame(animationFrameId);
       window.triggerHyperdrive = undefined;
       window.triggerSolarPulse = undefined;
+      window.removeEventListener('scroll', onScroll);
       container.removeEventListener('mousedown', onPointerDown);
       container.removeEventListener('mousemove', onPointerMove);
       container.removeEventListener('mouseleave', onPointerLeave);
@@ -561,10 +644,8 @@ export default function HeroScene3D({
       if (envRT) envRT.dispose();
       scene.clear();
 
-      [blockGeo, coreGeo, coreCageGeo, outerRingGeo, innerRingGeo, moteGeo].forEach((g) => g.dispose());
-      [coreMat, coreCageMat, outerRingMat, innerRingMat, moteMat, coreGlowMat, ...blockMats].forEach((m) =>
-        m.dispose()
-      );
+      disposablesGeo.forEach((g) => g.dispose());
+      disposablesMat.forEach((m) => m.dispose());
       coreGlowTex.dispose();
 
       renderer.dispose();
@@ -578,7 +659,7 @@ export default function HeroScene3D({
     <div
       ref={containerRef}
       className="w-full h-full select-none cursor-grab active:cursor-grabbing"
-      aria-label="Interactive 3D Kinetic Sculpture"
+      aria-label="Interactive 3D Iridescent Crystal Gyroscope"
     />
   );
 }

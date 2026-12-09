@@ -38,9 +38,9 @@ const TRUST_FEATURES = {
 };
 
 const SCULPTURE_MODES = [
-  { id: 'assemble', label: 'Assemble', icon: 'view_in_ar' },
-  { id: 'explode', label: 'Explode Core', icon: 'open_in_full' },
-  { id: 'wave', label: 'Kinetic Wave', icon: 'waves' },
+  { id: 'assemble', label: 'Gyro Core', icon: '360' },
+  { id: 'explode', label: 'Holo Explode', icon: 'open_in_full' },
+  { id: 'wave', label: 'Vortex Wave', icon: 'cyclone' },
 ];
 
 export default function HeroSection() {
@@ -144,8 +144,18 @@ export default function HeroSection() {
 
         {/* Right Column: Dedicated Collision-Free 3D Kinetic Sculpture Stage + Proof Dock (6 cols) */}
         <div className="lg:col-span-6 flex flex-col items-center lg:items-end order-1 lg:order-2">
-          {/* Dedicated 3D Sculpture Canvas */}
-          <div className="w-full h-[300px] sm:h-[360px] lg:h-[420px] relative">
+          {/* Dedicated 3D Sculpture Canvas + Perspective Spatial Pedestal */}
+          <div className="w-full h-[310px] sm:h-[370px] lg:h-[430px] relative">
+            {/* Subtle 3D Studio Horizon Grid under the floating gyroscope */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-4 bottom-2 h-28 spatial-perspective-floor opacity-75"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 bottom-6 -translate-x-1/2 w-56 h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(76,215,246,0.22),rgba(229,142,38,0.12),transparent_72%)] blur-xl"
+            />
+
             <Suspense
               fallback={
                 <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#8A919E]">
@@ -159,10 +169,16 @@ export default function HeroSection() {
                 onSelectFeature={(key) => setActiveFeature((prev) => (prev === key ? null : key))}
               />
             </Suspense>
+
+            {/* Static Spatial Interaction Micro-Caption (never blocks mouse) */}
+            <div className="pointer-events-none absolute top-2 right-2 hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#13161E]/75 border border-white/[0.08] text-[10px] font-mono text-[#9BA3B0] backdrop-blur-md">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6] animate-pulse" />
+              <span>Drag 360&deg; &bull; Click glowing nodes</span>
+            </div>
           </div>
 
           {/* Sleek Interactive 3D Mode Switcher */}
-          <div className="w-full max-w-md -mt-2 mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+          <div className="w-full max-w-md -mt-1 mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
             <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#13161E]/90 border border-white/10 font-mono text-[10px] shadow-lg">
               {SCULPTURE_MODES.map((m) => {
                 const isActive = sculptureMode === m.id;
@@ -187,9 +203,9 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
-              className="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#ffcf70]/50 text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl bg-[#4cd7f6]/10 border border-[#4cd7f6]/35 hover:border-[#ffcf70]/60 text-[#4cd7f6] hover:text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer"
             >
-              Pulse &#9889;
+              Shockwave &#9889;
             </button>
           </div>
 

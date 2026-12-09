@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Card3D from './Card3D';
+import HoloStack3D from './HoloStack3D';
 
 const ARCHITECTURE_STACKS = {
   'High-Converting Website': [
@@ -180,37 +181,12 @@ const ProjectEstimator = ({ onSelectScope, preselectedType }) => {
                   </div>
                 </div>
 
-                {/* Live 3D Layered System Stack Visualizer */}
-                <div className="py-5 border-b border-white/[0.08]">
-                  <div className="text-[11px] font-mono text-[#8A919E] mb-3 flex items-center justify-between">
-                    <span>3D ARCHITECTURE BLUEPRINT</span>
-                    <span className="text-[#4cd7f6]">3 LAYERS ACTIVE</span>
-                  </div>
-                  <div className="space-y-2.5 isometric-stack">
-                    {activeStack.map((item, idx) => (
-                      <div
-                        key={`${projectType}-${item.layer}`}
-                        className="p-3 rounded-lg bg-[#121316]/90 border border-[#2A2D35] transition-all duration-300 animate-fade-in flex items-start gap-3"
-                        style={{
-                          borderLeftWidth: '3px',
-                          borderLeftColor: item.color,
-                          transform: `translateZ(${(3 - idx) * 8}px)`,
-                        }}
-                      >
-                        <span
-                          className="text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 mt-0.5"
-                          style={{ backgroundColor: `${item.color}20`, color: item.color }}
-                        >
-                          L{idx + 1}
-                        </span>
-                        <div className="min-w-0 font-['IBM_Plex_Sans',sans-serif]">
-                          <div className="text-xs font-semibold text-[#F0F1F3]">{item.layer}</div>
-                          <div className="text-[11px] text-[#8A919E] mt-0.5">{item.detail}</div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                {/* Interactive Draggable 3D Exploded System Blueprint */}
+                <HoloStack3D
+                  layers={activeStack}
+                  projectType={projectType}
+                  isFastTrack={timeline === 'Fast-track (7 days)'}
+                />
 
                 {/* Deliverables & Safeguards */}
                 <div className="py-4 border-b border-[#2A2D35] space-y-2 font-['IBM_Plex_Sans',sans-serif] text-xs">

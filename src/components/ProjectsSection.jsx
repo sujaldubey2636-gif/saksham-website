@@ -182,38 +182,80 @@ export default function ProjectsSection() {
                       {mode === 'preview' ? (
                         <div
                           onClick={() => setActiveProject(project)}
-                          className="relative aspect-video overflow-hidden bg-[#121316] cursor-pointer"
+                          className="relative aspect-video overflow-hidden bg-[#121316] cursor-pointer preserve-3d"
                         >
                           <img
                             src={project.imageSrc}
                             alt={project.imageAlt}
-                            className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
+                            className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
                             loading="lazy"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#121316]/70 via-transparent to-transparent opacity-55 group-hover:opacity-25 transition-opacity duration-500" />
-                          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-[#121316]/85 border border-[#2A2D35] text-[10px] font-mono text-[#F0F1F3] opacity-90">
-                            Click to inspect case study
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d12]/80 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-500" />
+
+                          {/* Subtle Holographic Depth Scan Line on Hover */}
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-[#4cd7f6]/12 to-transparent opacity-0 group-hover:opacity-100 animate-holo-scan"
+                          />
+
+                          {/* Floating 3D Companion Mobile Viewport (Parallax Depth Layer) */}
+                          <div
+                            className="hidden sm:block absolute bottom-3 right-3 w-24 md:w-28 aspect-[9/14] rounded-xl overflow-hidden border border-white/25 bg-[#0e1118] shadow-[0_18px_36px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:-translate-y-1.5"
+                            style={{ transform: 'translateZ(34px)' }}
+                          >
+                            <div className="h-3.5 bg-[#161922] border-b border-white/10 flex items-center justify-center">
+                              <span className="w-5 h-1 rounded-full bg-white/25" />
+                            </div>
+                            <img
+                              src={project.imageSrc}
+                              alt=""
+                              className="w-full h-full object-cover object-top"
+                              loading="lazy"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 py-0.5 bg-[#0b0d12]/85 text-center text-[8px] font-mono text-[#4cd7f6]">
+                              MOBILE 3D
+                            </div>
+                          </div>
+
+                          {/* Floating 3D Metric HUD Badge */}
+                          <div
+                            className="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#0d1017]/90 border border-white/15 text-[10px] font-mono text-[#F0F1F3] backdrop-blur-md shadow-xl flex items-center gap-1.5"
+                            style={{ transform: 'translateZ(26px)' }}
+                          >
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                project.isLiveVerified ? 'bg-emerald-400 animate-pulse' : 'bg-[#ffcf70]'
+                              }`}
+                            />
+                            <span>{project.metric.label}</span>
                           </div>
                         </div>
                       ) : (
-                        <div className="aspect-video p-5 sm:p-7 bg-[#14161B] flex flex-col justify-between animate-fade-in">
+                        <div className="aspect-video p-5 sm:p-7 bg-[#14161B] flex flex-col justify-between animate-fade-in preserve-3d">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-[11px] font-mono text-[#4cd7f6] uppercase tracking-wider">
-                              // SYSTEM BLUEPRINT
+                              // 3D SYSTEM BLUEPRINT
                             </span>
                             <span className="text-[10px] font-mono text-emerald-400">
                               {project.metric.label}
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto py-3">
-                            {project.architectureHighlights.map((item) => (
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto py-3 preserve-3d">
+                            {project.architectureHighlights.map((item, hIdx) => (
                               <div
                                 key={item.label}
-                                className="p-3.5 rounded-lg bg-[#1A1C21] border border-[#2A2D35] flex flex-col justify-between gap-1.5"
+                                className="relative p-3.5 rounded-xl bg-[#1A1C21]/95 border border-white/10 flex flex-col justify-between gap-1.5 shadow-xl overflow-hidden"
+                                style={{ transform: `translateZ(${(hIdx + 1) * 10}px)` }}
                               >
+                                <div className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] overflow-hidden opacity-75">
+                                  <div
+                                    className="w-10 h-full bg-gradient-to-r from-transparent via-[#4cd7f6] to-transparent animate-packet-travel"
+                                    style={{ animationDelay: `${hIdx * 0.6}s` }}
+                                  />
+                                </div>
                                 <span className="text-[10px] font-mono text-[#E58E26] uppercase tracking-wider">
-                                  {item.label}
+                                  0{hIdx + 1} // {item.label}
                                 </span>
                                 <span className="text-xs text-[#F0F1F3] font-['IBM_Plex_Sans',sans-serif] leading-snug">
                                   {item.value}

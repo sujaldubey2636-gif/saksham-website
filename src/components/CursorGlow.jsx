@@ -22,7 +22,7 @@ export default function CursorGlow() {
       currentX += (targetX - currentX) * 0.16;
       currentY += (targetY - currentY) * 0.16;
 
-      el.style.transform = `translate3d(${currentX - 240}px, ${currentY - 240}px, 0)`;
+      el.style.transform = `translate3d(${currentX - 280}px, ${currentY - 280}px, 0)`;
 
       if (Math.abs(targetX - currentX) > 0.5 || Math.abs(targetY - currentY) > 0.5) {
         rafId = requestAnimationFrame(tick);
@@ -65,10 +65,10 @@ export default function CursorGlow() {
     <div
       ref={glowRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 w-[480px] h-[480px] rounded-full opacity-0 transition-opacity duration-500 z-[5] hidden lg:block"
+      className="pointer-events-none fixed top-0 left-0 w-[560px] h-[560px] rounded-full opacity-0 transition-opacity duration-500 z-[5] hidden lg:block"
       style={{
         background:
-          'radial-gradient(circle, rgba(229,142,38,0.06) 0%, rgba(76,215,246,0.03) 40%, transparent 72%)',
+          'radial-gradient(circle, rgba(229,142,38,0.10) 0%, rgba(76,215,246,0.06) 36%, rgba(208,188,255,0.025) 56%, transparent 74%)',
       }}
     />
   );
