@@ -292,19 +292,19 @@ export default function HeroScene3D({
       envRT = null;
     }
 
-    const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.1);
+    const keyLight = new THREE.DirectionalLight(0xfff4e2, 2.2);
     keyLight.position.set(5, 8, 6);
     scene.add(keyLight);
 
-    const cyanRim = new THREE.DirectionalLight(0x4cd7f6, 1.65);
+    const cyanRim = new THREE.DirectionalLight(0x94a3b8, 1.55);
     cyanRim.position.set(-7, 4, 4);
     scene.add(cyanRim);
 
-    const amberBounce = new THREE.PointLight(0xe58e26, 14, 15, 1.5);
+    const amberBounce = new THREE.PointLight(0xe58e26, 13, 15, 1.5);
     amberBounce.position.set(2.5, 1.2, 2.5);
     scene.add(amberBounce);
 
-    const screenGlow = new THREE.PointLight(0x4cd7f6, 10, 10, 1.8);
+    const screenGlow = new THREE.PointLight(0xd4a15a, 8, 10, 1.8);
     screenGlow.position.set(1.2, 0.8, 1.6);
     scene.add(screenGlow);
 
@@ -356,13 +356,13 @@ export default function HeroScene3D({
     plinthMesh.position.set(0, -1.06, -0.15);
     suiteGroup.add(plinthMesh);
 
-    const plinthRingGeo = new THREE.TorusGeometry(3.48, 0.012, 10, 96);
+    const plinthRingGeo = new THREE.TorusGeometry(3.48, 0.011, 10, 96);
     const plinthRingMat = new THREE.MeshStandardMaterial({
-      color: 0x4cd7f6,
-      emissive: 0x22a6c7,
-      emissiveIntensity: 0.7,
-      metalness: 0.9,
-      roughness: 0.15,
+      color: 0xd4a15a,
+      emissive: 0x8a5b16,
+      emissiveIntensity: 0.45,
+      metalness: 0.94,
+      roughness: 0.16,
     });
     const plinthRing = new THREE.Mesh(plinthRingGeo, plinthRingMat);
     plinthRing.rotation.x = Math.PI / 2;
@@ -604,12 +604,12 @@ export default function HeroScene3D({
       new THREE.Vector3(0.25, -0.86, 0.12),
       new THREE.Vector3(1.42, -0.68, 0.85),
     ]);
-    const fiberGeo = new THREE.TubeGeometry(fiberCurve, 48, 0.011, 8, false);
+    const fiberGeo = new THREE.TubeGeometry(fiberCurve, 48, 0.01, 8, false);
     const fiberMat = new THREE.MeshStandardMaterial({
-      color: 0x4cd7f6,
-      emissive: 0x22d3ee,
-      emissiveIntensity: 0.9,
-      metalness: 0.6,
+      color: 0xb8965c,
+      emissive: 0x6b4d1d,
+      emissiveIntensity: 0.55,
+      metalness: 0.78,
       roughness: 0.2,
     });
     const fiberMesh = new THREE.Mesh(fiberGeo, fiberMat);
@@ -817,20 +817,20 @@ export default function HeroScene3D({
       }
 
       if (!isDragging) {
-        const idleBreath = Math.sin(t * 0.65) * 0.07 * speedScale;
+        const idleBreath = Math.sin(t * 0.48) * 0.055 * speedScale;
         const targetRotY = -0.36 + focusRotOffset + pointerParallax.y + idleBreath;
-        const targetRotX = 0.08 + pointerParallax.x + scrollTilt * 0.5;
-        manualRotY = THREE.MathUtils.lerp(manualRotY, targetRotY, 0.035);
-        manualRotX = THREE.MathUtils.lerp(manualRotX, targetRotX, 0.045);
+        const targetRotX = 0.08 + pointerParallax.x + scrollTilt * 0.4;
+        manualRotY = THREE.MathUtils.lerp(manualRotY, targetRotY, 0.032);
+        manualRotX = THREE.MathUtils.lerp(manualRotX, targetRotX, 0.042);
       }
 
-      suiteGroup.rotation.y = THREE.MathUtils.lerp(suiteGroup.rotation.y, manualRotY, 0.14);
-      suiteGroup.rotation.x = THREE.MathUtils.lerp(suiteGroup.rotation.x, manualRotX, 0.14);
-      suiteGroup.position.x = THREE.MathUtils.lerp(suiteGroup.position.x, layoutTargetX, 0.1);
+      suiteGroup.rotation.y = THREE.MathUtils.lerp(suiteGroup.rotation.y, manualRotY, 0.12);
+      suiteGroup.rotation.x = THREE.MathUtils.lerp(suiteGroup.rotation.x, manualRotX, 0.12);
+      suiteGroup.position.x = THREE.MathUtils.lerp(suiteGroup.position.x, layoutTargetX, 0.09);
       suiteGroup.position.y = THREE.MathUtils.lerp(
         suiteGroup.position.y,
-        layoutTargetY + Math.sin(t * 1.1) * 0.04,
-        0.1
+        layoutTargetY + Math.sin(t * 0.85) * 0.025,
+        0.09
       );
       suiteGroup.scale.setScalar(THREE.MathUtils.lerp(suiteGroup.scale.x, layoutTargetScale, 0.1));
 
@@ -838,13 +838,13 @@ export default function HeroScene3D({
       lidGroup.rotation.x = THREE.MathUtils.lerp(lidGroup.rotation.x, lidTargetX, 0.08);
       laptopGroup.position.y = THREE.MathUtils.lerp(
         laptopGroup.position.y,
-        -0.82 + (currentMode === 'explode' ? 0.18 : 0),
+        -0.82 + (currentMode === 'explode' ? 0.16 : 0),
         0.08
       );
 
       phoneGroup.position.y = THREE.MathUtils.lerp(
         phoneGroup.position.y,
-        phoneBasePos.y + phoneOffsetY + Math.sin(t * 1.45) * 0.05 + surgeImpulse * 0.14,
+        phoneBasePos.y + phoneOffsetY + Math.sin(t * 1.1) * 0.032 + surgeImpulse * 0.11,
         0.1
       );
       phoneGroup.position.z = THREE.MathUtils.lerp(
@@ -859,34 +859,34 @@ export default function HeroScene3D({
         const isActive = hoveredKey === p.key || currentFeature === p.key;
         const targetY =
           p.basePos.y +
-          Math.sin(t * 1.25 + p.phase) * 0.065 +
-          (currentMode === 'explode' ? (i === 2 ? -0.15 : 0.36) : 0);
+          Math.sin(t * 0.95 + p.phase) * 0.042 +
+          (currentMode === 'explode' ? (i === 2 ? -0.14 : 0.34) : 0);
         const dirX = p.basePos.x >= 0 ? 1 : -1;
-        const targetX = p.basePos.x + dirX * explodeDist * 0.65;
-        const targetZ = p.basePos.z + (isActive ? 0.42 : 0) + explodeDist * 0.45 + surgeImpulse * 0.2;
+        const targetX = p.basePos.x + dirX * explodeDist * 0.6;
+        const targetZ = p.basePos.z + (isActive ? 0.42 : 0) + explodeDist * 0.42 + surgeImpulse * 0.18;
 
-        p.group.position.x = THREE.MathUtils.lerp(p.group.position.x, targetX, 0.1);
-        p.group.position.y = THREE.MathUtils.lerp(p.group.position.y, targetY, 0.1);
-        p.group.position.z = THREE.MathUtils.lerp(p.group.position.z, targetZ, 0.1);
+        p.group.position.x = THREE.MathUtils.lerp(p.group.position.x, targetX, 0.09);
+        p.group.position.y = THREE.MathUtils.lerp(p.group.position.y, targetY, 0.09);
+        p.group.position.z = THREE.MathUtils.lerp(p.group.position.z, targetZ, 0.09);
 
-        const nextScale = THREE.MathUtils.lerp(p.scale, isActive ? 1.12 : 1.0, 0.14);
+        const nextScale = THREE.MathUtils.lerp(p.scale, isActive ? 1.1 : 1.0, 0.12);
         p.scale = nextScale;
         p.group.scale.setScalar(nextScale);
 
         p.faceMat.emissiveIntensity = THREE.MathUtils.lerp(
           p.faceMat.emissiveIntensity,
-          isActive ? 1.05 : 0.68 + surgeImpulse * 0.35,
+          isActive ? 1.0 : 0.68 + surgeImpulse * 0.3,
           0.12
         );
       }
 
       // Data Packet Bead gliding along optical cable
-      const beadProgress = ((t * (isHyperdrive ? 0.85 : 0.38)) % 1 + 1) % 1;
+      const beadProgress = ((t * (isHyperdrive ? 0.55 : 0.24)) % 1 + 1) % 1;
       fiberCurve.getPointAt(beadProgress, fiberPos);
       pulseBead.position.copy(fiberPos);
-      pulseBead.scale.setScalar(1 + surgeImpulse * 0.9);
+      pulseBead.scale.setScalar(1 + surgeImpulse * 0.75);
 
-      amberBounce.intensity = 14 + surgeImpulse * 14 + Math.sin(t * 2.0) * 1.5;
+      amberBounce.intensity = 13 + surgeImpulse * 12 + Math.sin(t * 1.5) * 1.2;
       particles.rotation.y = Math.sin(t * 0.2) * 0.06;
 
       renderer.render(scene, camera);

@@ -42,7 +42,7 @@ export default function Card3D({
 
       if (glareRef.current) {
         glareRef.current.style.opacity = glareOpacity;
-        glareRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.32) 0%, rgba(76,215,246,0.12) 32%, transparent 70%)`;
+        glareRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.22) 0%, rgba(229,142,38,0.08) 36%, transparent 72%)`;
       }
 
       if (borderRef.current) {

@@ -92,12 +92,12 @@ export default function ServicesSection({ onSelectService }) {
                       <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
                     </div>
                     <div
-                      className="p-3 rounded-xl spatial-card border border-[#4cd7f6]/45 flex items-center justify-between translate-x-2 shadow-2xl transition-transform duration-500"
+                      className="p-3 rounded-xl spatial-card border border-white/15 flex items-center justify-between translate-x-2 shadow-2xl transition-transform duration-500"
                       style={{ transform: 'translateZ(14px)' }}
                     >
-                      <span className="text-[10px] font-mono text-[#4cd7f6]">WEBGL ENGINE</span>
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#9BA3B0]">
-                        <span className="w-2.5 h-2.5 rounded-sm border border-[#4cd7f6] animate-spin-slow-3d inline-block" />
+                      <span className="text-[10px] font-mono text-[#cbd5e1]">INTERACTIVE 3D</span>
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#ffcf70]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26] inline-block" />
                         <span>60 FPS</span>
                       </span>
                     </div>
@@ -204,9 +204,9 @@ export default function ServicesSection({ onSelectService }) {
                     <button
                       type="button"
                       onClick={triggerPipelineDemo}
-                      className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
+                      className="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer"
                     >
-                      Test Pulse &#9889;
+                      Test Sync
                     </button>
                   </div>
                 </div>

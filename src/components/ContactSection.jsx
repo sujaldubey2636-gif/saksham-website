@@ -241,8 +241,13 @@ export default function ContactSection({ selectedScope }) {
                   </a>
                 </div>
 
-                <div className="text-[11px] font-mono text-[#6b7280] text-center pt-2">
-                  Guaranteed direct response within 2 hours &bull; No marketing lists
+                <div className="pt-3 mt-1 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-mono text-[#8A919E]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[14px] text-emerald-400">lock</span>
+                    <span>NDA-Ready Confidentiality</span>
+                  </span>
+                  <span className="hidden sm:inline text-white/15">|</span>
+                  <span>Guaranteed direct response within 2 hours &bull; No marketing lists</span>
                 </div>
               </div>
             )}

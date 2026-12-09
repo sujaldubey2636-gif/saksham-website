@@ -57,24 +57,28 @@ const WhySakhamSection = () => {
                 style={{ backgroundColor: `${item.accent}15` }}
               />
 
-              {/* Icon */}
-              <div
-                className="relative w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-all duration-500 group-hover:shadow-lg"
-                style={{
-                  backgroundColor: `${item.accent}12`,
-                }}
-              >
-                <span
-                  className="material-symbols-outlined text-[28px] transition-all duration-500 group-hover:scale-110"
-                  style={{ color: item.accent }}
-                >
-                  {item.icon}
-                </span>
-                {/* Icon glow ring */}
+              {/* Header: Icon + Executive Clause Index */}
+              <div className="flex items-start justify-between gap-3 mb-6">
                 <div
-                  className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  style={{ boxShadow: `0 0 20px ${item.accent}25, inset 0 0 20px ${item.accent}08` }}
-                />
+                  className="relative w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:shadow-lg"
+                  style={{
+                    backgroundColor: `${item.accent}12`,
+                  }}
+                >
+                  <span
+                    className="material-symbols-outlined text-[28px] transition-all duration-500 group-hover:scale-110"
+                    style={{ color: item.accent }}
+                  >
+                    {item.icon}
+                  </span>
+                  <div
+                    className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{ boxShadow: `0 0 20px ${item.accent}25, inset 0 0 20px ${item.accent}08` }}
+                  />
+                </div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#8A919E] border border-white/10 rounded-full px-2.5 py-1">
+                  Protection 0{idx + 1}
+                </span>
               </div>
 
               {/* Content */}

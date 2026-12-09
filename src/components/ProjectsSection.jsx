@@ -192,10 +192,10 @@ export default function ProjectsSection() {
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d12]/80 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-500" />
 
-                          {/* Subtle Holographic Depth Scan Line on Hover */}
+                          {/* Subtle Glass Reflection Sheen on Hover */}
                           <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-[#4cd7f6]/12 to-transparent opacity-0 group-hover:opacity-100 animate-holo-scan"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.06] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                           />
 
                           {/* Floating 3D Companion Mobile Viewport (Parallax Depth Layer) */}
@@ -212,8 +212,8 @@ export default function ProjectsSection() {
                               className="w-full h-full object-cover object-top"
                               loading="lazy"
                             />
-                            <div className="absolute inset-x-0 bottom-0 py-0.5 bg-[#0b0d12]/85 text-center text-[8px] font-mono text-[#4cd7f6]">
-                              MOBILE 3D
+                            <div className="absolute inset-x-0 bottom-0 py-0.5 bg-[#0b0d12]/90 text-center text-[8px] font-mono text-[#ffcf70]">
+                              LIVE MOBILE
                             </div>
                           </div>
 
@@ -233,8 +233,8 @@ export default function ProjectsSection() {
                       ) : (
                         <div className="aspect-video p-5 sm:p-7 bg-[#14161B] flex flex-col justify-between animate-fade-in preserve-3d">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-mono text-[#4cd7f6] uppercase tracking-wider">
-                              // 3D SYSTEM BLUEPRINT
+                            <span className="text-[11px] font-mono text-[#ffcf70] uppercase tracking-wider">
+                              EXECUTIVE SYSTEM ARCHITECTURE
                             </span>
                             <span className="text-[10px] font-mono text-emerald-400">
                               {project.metric.label}

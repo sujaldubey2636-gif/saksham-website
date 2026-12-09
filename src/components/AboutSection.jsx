@@ -64,23 +64,26 @@ const AboutSection = () => {
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 perspective-1200">
-            {PILLARS.map((p) => (
+            {PILLARS.map((p, idx) => (
               <Card3D
                 key={p.title}
-                maxTilt={7}
+                maxTilt={6}
                 glare={true}
-                scale={1.03}
+                scale={1.02}
                 borderGlow={true}
-                glowColor={`${p.accent}88`}
+                glowColor={`${p.accent}66`}
                 className="rounded-xl h-full"
               >
                 <div
-                  className="h-full bg-[#1A1C21] border border-[#2A2D35] rounded-xl p-6 flex flex-col gap-2.5"
+                  className="h-full spatial-card rounded-xl p-6 flex flex-col gap-2.5"
                   style={{ borderTopWidth: '2px', borderTopColor: p.accent }}
                 >
-                  <span className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F0F1F3]">
-                    {p.title}
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F0F1F3]">
+                      {p.title}
+                    </span>
+                    <span className="text-[10px] font-mono text-[#8A919E]">0{idx + 1}</span>
+                  </div>
                   <span className="text-sm text-[#8A919E] leading-relaxed">{p.desc}</span>
                 </div>
               </Card3D>

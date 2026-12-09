@@ -42,9 +42,9 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
       {/* Holo Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
           <span className="text-[11px] font-mono text-[#8A919E] uppercase tracking-wider">
-            3D Holo Blueprint
+            System Architecture
           </span>
         </div>
 
@@ -54,18 +54,18 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
             onClick={() => setIsExploded((v) => !v)}
             className={`px-2 py-1 rounded-md border transition-colors cursor-pointer ${
               isExploded
-                ? 'bg-[#4cd7f6]/15 border-[#4cd7f6]/45 text-[#4cd7f6]'
+                ? 'bg-[#E58E26]/15 border-[#E58E26]/45 text-[#ffcf70]'
                 : 'bg-white/[0.04] border-white/10 text-[#9BA3B0] hover:text-white'
             }`}
           >
-            {isExploded ? 'Exploded Z-View' : 'Compact Stack'}
+            {isExploded ? 'Expanded Layers' : 'Compact Stack'}
           </button>
           <button
             type="button"
             onClick={resetOrbit}
             className="px-2 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[#9BA3B0] hover:text-[#ffcf70] transition-colors cursor-pointer"
           >
-            Reset 3D
+            Reset Angle
           </button>
         </div>
       </div>
@@ -85,13 +85,13 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
         {/* Spatial Hologram Floor Grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-2 bottom-0 h-28 spatial-perspective-floor opacity-65"
+          className="pointer-events-none absolute inset-x-2 bottom-0 h-28 spatial-perspective-floor opacity-50"
         />
 
         {/* Ambient Spectrum Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(76,215,246,0.14),rgba(229,142,38,0.08),transparent_70%)] blur-xl"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(229,142,38,0.12),rgba(148,163,184,0.06),transparent_70%)] blur-xl"
         />
 
         {/* 3D Rotatable Scene Graph */}

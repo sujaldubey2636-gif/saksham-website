@@ -189,9 +189,9 @@ export default function OnboardingJourneySection() {
                     </span>
 
                     <div className="flex items-center gap-2 font-mono text-[10px] text-[#8A919E]">
-                      <span>HOLO PIPELINE</span>
+                      <span>MILESTONE TRACK</span>
                       <span
-                        className="inline-block w-2 h-2 rounded-full animate-pulse"
+                        className="inline-block w-2 h-2 rounded-full"
                         style={{ backgroundColor: current.accent }}
                       />
                     </div>

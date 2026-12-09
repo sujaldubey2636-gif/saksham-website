@@ -38,8 +38,8 @@ const TRUST_FEATURES = {
 };
 
 const SCULPTURE_MODES = [
-  { id: 'assemble', label: 'Full Suite', icon: 'laptop_mac' },
-  { id: 'explode', label: 'Explode Layers', icon: 'layers' },
+  { id: 'assemble', label: 'Studio View', icon: 'laptop_mac' },
+  { id: 'explode', label: 'Architecture', icon: 'layers' },
   { id: 'wave', label: 'Client Screen', icon: 'visibility' },
 ];
 
@@ -167,9 +167,9 @@ export default function HeroSection() {
         <div className="lg:col-span-6 flex flex-col items-center lg:items-end justify-end">
           {/* Open Viewport Window directly over 3D Titanium Laptop, Mobile & Floating Trust Cards */}
           <div className="hidden lg:flex w-full h-[270px] xl:h-[300px] items-start justify-end pointer-events-none">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#13161E]/75 border border-white/10 text-[10px] font-mono text-[#B5BCC8] backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#4cd7f6] animate-pulse" />
-              <span>Drag background to orbit &bull; Click floating 3D cards</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#13161E]/80 border border-white/10 text-[10px] font-mono text-[#cbd5e1] backdrop-blur-md">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
+              <span>Interactive Suite &bull; Drag to inspect</span>
             </div>
           </div>
 
@@ -199,9 +199,9 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
-              className="px-2.5 py-1.5 rounded-xl bg-[#12151D]/90 backdrop-blur-md border border-[#4cd7f6]/35 hover:border-[#ffcf70]/60 text-[#4cd7f6] hover:text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer shadow-lg"
+              className="px-2.5 py-1.5 rounded-xl bg-[#12151D]/90 backdrop-blur-md border border-white/15 hover:border-[#E58E26]/60 text-[#cbd5e1] hover:text-[#ffcf70] font-mono text-[10px] transition-colors cursor-pointer shadow-lg"
             >
-              Sync Pulse &#9889;
+              Highlight Stack
             </button>
           </div>
 
