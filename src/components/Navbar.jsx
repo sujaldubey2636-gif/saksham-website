@@ -132,7 +132,7 @@ export default function Navbar() {
         <div
           className={`pointer-events-auto relative mx-auto transition-all duration-300 overflow-hidden ${
             scrolled || menuOpen
-              ? 'max-w-6xl rounded-2xl bg-[#0D1917]/95 backdrop-blur-md border border-[#1B332D] shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(235,210,155,0.1)] px-5 sm:px-7'
+              ? 'max-w-6xl rounded-2xl bg-[#0D1917]/[0.96] border border-[#1B332D] shadow-[0_18px_44px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(235,210,155,0.1)] px-5 sm:px-7'
               : 'max-w-7xl rounded-2xl bg-transparent border border-transparent px-2 sm:px-4'
           }`}
         >

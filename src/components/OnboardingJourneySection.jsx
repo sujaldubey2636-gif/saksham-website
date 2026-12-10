@@ -168,11 +168,12 @@ export default function OnboardingJourneySection() {
               className="w-full rounded-2xl"
             >
               <div className="h-full glass-3d-panel rounded-2xl border border-white/10 p-6 sm:p-8 flex flex-col justify-between preserve-3d relative overflow-hidden">
-                {/* Ambient corner spotlight */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl opacity-20 transition-colors duration-500"
-                  style={{ backgroundColor: current.accent }}
+                  className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full opacity-15"
+                  style={{
+                    background: `radial-gradient(circle, ${current.accent} 0%, transparent 70%)`,
+                  }}
                 />
 
                 <div className="relative z-10">

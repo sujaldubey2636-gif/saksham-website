@@ -92,8 +92,7 @@ const TrustMatrixSection = () => {
       >
         {/* Team SAKSHAM — Highlighted */}
         <Card3D maxTilt={6} glare={true} scale={1.02} borderGlow={true} glowColor="rgba(212,168,83,0.6)" className="animate-on-scroll rounded-2xl" style={{ transitionDelay: '0ms' }}>
-          <div className="group spatial-card border border-[#D4A853]/55 ring-1 ring-[#D4A853]/20 hover:border-[#D4A853]/80 rounded-2xl p-8 flex flex-col gap-6 transition-all duration-500 h-full relative overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-40 h-40 bg-[#D4A853]/10 rounded-full blur-3xl transition-all duration-700" />
+          <div className="group spatial-card border border-[#D4A853]/55 ring-1 ring-[#D4A853]/20 hover:border-[#D4A853]/80 rounded-2xl p-8 flex flex-col gap-6 transition-colors duration-300 h-full relative overflow-hidden">
 
             <div className="relative flex items-start justify-between gap-3">
               <div>

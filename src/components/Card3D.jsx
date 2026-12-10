@@ -59,6 +59,7 @@ export default function Card3D({
         rafId.current = requestAnimationFrame(updateTransform);
       } else {
         card.style.transform = '';
+        card.style.willChange = 'auto';
       }
     };
 
@@ -84,6 +85,7 @@ export default function Card3D({
 
       if (!isHovered) {
         isHovered = true;
+        card.style.willChange = 'transform';
         cancelAnimationFrame(rafId.current);
         rafId.current = requestAnimationFrame(updateTransform);
       }
@@ -112,7 +114,7 @@ export default function Card3D({
   return (
     <div
       ref={cardRef}
-      className={`relative will-change-transform ${className}`}
+      className={`relative ${className}`}
       style={{
         perspective: 1100,
         transformStyle: 'preserve-3d',

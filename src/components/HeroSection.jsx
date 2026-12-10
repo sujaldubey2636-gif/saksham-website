@@ -101,14 +101,14 @@ export default function HeroSection() {
             <span className="text-[#F5F6F2]">Direct Senior Engineering &bull; Open for Builds</span>
           </div>
 
-          <h1 className="pointer-events-auto text-4xl sm:text-5xl xl:text-[3.45rem] font-bold tracking-tight text-[#F5F6F2] leading-[1.07] font-['Bricolage_Grotesque',sans-serif] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)]">
+          <h1 className="pointer-events-auto text-4xl sm:text-5xl xl:text-[3.45rem] font-bold tracking-tight text-[#F5F6F2] leading-[1.07] font-['Bricolage_Grotesque',sans-serif]">
             We build the systems that grow your business —{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EBD29B] via-[#D4A853] to-[#34D399]">
               crafted for trust.
             </span>
           </h1>
 
-          <p className="pointer-events-auto mt-4 sm:mt-5 text-sm sm:text-lg text-[#C7D2CD] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+          <p className="pointer-events-auto mt-4 sm:mt-5 text-sm sm:text-lg text-[#C7D2CD] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
             Zero account managers, zero bloated retainers, zero outsourcing. Work directly with Saksham, inspect live staging builds every 3 days, and own 100% of your GitHub repository from day one.
           </p>
 

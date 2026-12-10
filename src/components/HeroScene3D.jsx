@@ -271,45 +271,37 @@ export default function HeroScene3D({
       camera.position.set(0, 1.35, 9.8);
       camera.lookAt(0, 0.1, 0);
 
-      const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.25 : 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.0 : 1.25);
       renderer.setPixelRatio(dpr);
       renderer.setSize(width, height);
       renderer.setClearColor(0x000000, 0);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.16;
+      renderer.toneMappingExposure = 1.18;
       renderer.domElement.style.opacity = '0';
-      renderer.domElement.style.transition = 'opacity 420ms ease-out';
+      renderer.domElement.style.transition = 'opacity 360ms ease-out';
       container.appendChild(renderer.domElement);
 
       const maxAnisotropy = renderer.capabilities.getMaxAnisotropy
-        ? Math.min(4, renderer.capabilities.getMaxAnisotropy())
-        : 2;
+        ? Math.min(2, renderer.capabilities.getMaxAnisotropy())
+        : 1;
 
       // =========================================================
-      // 1. INSTANT ZERO-SHADER STUDIO LIGHTING (Replaces heavy PMREM convolution)
+      // 1. ULTRA-FAST STUDIO LIGHTING (Minimal fragment cost)
       // =========================================================
-      const hemiLight = new THREE.HemisphereLight(0xf5f6f2, 0x0b1f1b, 1.55);
+      const hemiLight = new THREE.HemisphereLight(0xf5f6f2, 0x0b1f1b, 1.65);
       scene.add(hemiLight);
 
       const keyLight = new THREE.DirectionalLight(0xfff5de, 2.35);
       keyLight.position.set(5, 8, 6);
       scene.add(keyLight);
 
-      const cyanRim = new THREE.DirectionalLight(0x8bb8a8, 1.8);
+      const cyanRim = new THREE.DirectionalLight(0x8bb8a8, 1.7);
       cyanRim.position.set(-7, 4, 4);
       scene.add(cyanRim);
 
-      const topRim = new THREE.DirectionalLight(0xffffff, 0.85);
-      topRim.position.set(0, 7, -5);
-      scene.add(topRim);
-
-      const amberBounce = new THREE.PointLight(0xd4a853, 12, 15, 1.5);
+      const amberBounce = new THREE.PointLight(0xd4a853, 11, 15, 1.5);
       amberBounce.position.set(2.5, 1.2, 2.5);
       scene.add(amberBounce);
-
-      const screenGlow = new THREE.PointLight(0x34d399, 6.5, 10, 1.8);
-      screenGlow.position.set(1.2, 0.8, 1.6);
-      scene.add(screenGlow);
 
     const disposablesGeo = [];
     const disposablesMat = [];
@@ -650,6 +642,10 @@ export default function HeroScene3D({
     const pointerNdc = new THREE.Vector2(99, 99);
 
     let hoveredKey = null;
+    let pointerInside = false;
+    let hoverDirty = false;
+    let lastClientX = 0;
+    let lastClientY = 0;
     let isDragging = false;
     let downX = 0;
     let downY = 0;
@@ -663,6 +659,8 @@ export default function HeroScene3D({
     let isHyperdrive = false;
     let surgeImpulse = 0;
     let scrollTilt = 0;
+    let isScrolling = false;
+    let scrollTimeout = null;
 
     window.triggerHyperdrive = (state) => {
       isHyperdrive = state;
@@ -673,6 +671,11 @@ export default function HeroScene3D({
 
     const onScroll = () => {
       scrollTilt = Math.max(-0.22, Math.min(0.22, window.scrollY * 0.00035));
+      isScrolling = true;
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        isScrolling = false;
+      }, 140);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -705,9 +708,12 @@ export default function HeroScene3D({
     const onPointerMove = (e) => {
       const cx = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
       const cy = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
-      updateNdc(cx, cy);
+      lastClientX = cx;
+      lastClientY = cy;
+      pointerInside = true;
 
       if (isDragging) {
+        updateNdc(cx, cy);
         const dx = cx - startX;
         const dy = cy - startY;
         dragDist += Math.hypot(cx - downX, cy - downY);
@@ -716,15 +722,12 @@ export default function HeroScene3D({
         startX = cx;
         startY = cy;
       } else {
-        const hitKey = raycastPlaques();
-        if (hitKey !== hoveredKey) {
-          hoveredKey = hitKey;
-          container.style.cursor = hitKey ? 'pointer' : 'grab';
-        }
+        hoverDirty = true;
       }
     };
 
     const onPointerLeave = () => {
+      pointerInside = false;
       isDragging = false;
       hoveredKey = null;
       pointerParallax.x = 0;
@@ -761,6 +764,7 @@ export default function HeroScene3D({
     let animationFrameId;
     let t = 0;
     let lastTime = performance.now();
+    let lastRenderTime = 0;
     let isVisible = true;
     let layoutTargetX = 1.45;
     let layoutTargetY = 0;
@@ -785,10 +789,31 @@ export default function HeroScene3D({
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
-      const rawDelta = getDelta();
-      if (document.hidden || !isVisible) return;
+      const now = performance.now();
+      // Pause WebGL redraws while hidden, offscreen, or actively scrolling so browser scrolling stays 100% smooth
+      if (document.hidden || !isVisible || (isScrolling && !isDragging)) {
+        lastTime = now;
+        return;
+      }
 
-      const delta = Math.min(rawDelta, 0.04);
+      // Run at full 60fps during drag/surge interaction, calm 30fps while idle to spare laptop/mobile GPU
+      const minInterval = isDragging || surgeImpulse > 0.05 || hoverDirty ? 14 : 32;
+      if (now - lastRenderTime < minInterval) return;
+      lastRenderTime = now;
+
+      const rawDelta = getDelta();
+
+      if (hoverDirty && pointerInside && !isDragging) {
+        hoverDirty = false;
+        updateNdc(lastClientX, lastClientY);
+        const hitKey = raycastPlaques();
+        if (hitKey !== hoveredKey) {
+          hoveredKey = hitKey;
+          container.style.cursor = hitKey ? 'pointer' : 'grab';
+        }
+      }
+
+      const delta = Math.min(rawDelta, 0.05);
       const speedScale = prefersReducedMotion ? 0.25 : 1.0;
       t += delta * speedScale;
 
@@ -947,6 +972,7 @@ export default function HeroScene3D({
 
       cleanupWebGL = () => {
         cancelAnimationFrame(animationFrameId);
+        if (scrollTimeout) clearTimeout(scrollTimeout);
         window.triggerHyperdrive = undefined;
         window.triggerSolarPulse = undefined;
         window.removeEventListener('scroll', onScroll);

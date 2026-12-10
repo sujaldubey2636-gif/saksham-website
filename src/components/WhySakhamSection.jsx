@@ -59,14 +59,10 @@ const WhySakhamSection = () => {
             >
               <div
                 onClick={() => setActiveCard(idx)}
-                className={`group h-full spatial-card border rounded-2xl p-8 flex flex-col transition-all duration-500 relative overflow-hidden cursor-pointer ${
+                className={`group h-full spatial-card border rounded-2xl p-8 flex flex-col transition-colors duration-300 relative overflow-hidden cursor-pointer ${
                   isInspected ? 'border-white/25' : 'border-white/[0.08] hover:border-white/20'
                 }`}
               >
-                <div
-                  className="absolute -bottom-16 -right-16 w-32 h-32 rounded-full blur-3xl transition-all duration-700 opacity-0 group-hover:opacity-100"
-                  style={{ backgroundColor: `${item.accent}15` }}
-                />
 
                 {/* Header: Icon + Executive Clause Index */}
                 <div className="flex items-start justify-between gap-3 mb-6">

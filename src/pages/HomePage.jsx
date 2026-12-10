@@ -43,9 +43,16 @@ export default function HomePage() {
     };
   }, []);
 
-  // Show quick mobile onboarding shortcut pill after scrolling past hero
+  // Show quick mobile onboarding shortcut pill after scrolling past hero (only updates state on threshold cross)
   useEffect(() => {
-    const onScroll = () => setShowMobileCta(window.scrollY > 450);
+    let lastShown = false;
+    const onScroll = () => {
+      const next = window.scrollY > 450;
+      if (next !== lastShown) {
+        lastShown = next;
+        setShowMobileCta(next);
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);

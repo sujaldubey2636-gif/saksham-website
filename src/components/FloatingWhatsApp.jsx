@@ -14,7 +14,7 @@ export default function FloatingWhatsApp() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center rounded-full bg-[#0D1917]/95 hover:bg-[#172B27] border border-[#1B332D] hover:border-emerald-400/60 shadow-2xl backdrop-blur-md transition-all duration-500 hover:shadow-[0_0_20px_rgba(52,211,153,0.2)] active:scale-95 overflow-hidden"
+        className="group flex items-center rounded-full bg-[#0D1917]/[0.96] hover:bg-[#172B27] border border-[#1B332D] hover:border-emerald-400/60 shadow-2xl transition-colors duration-300 hover:shadow-[0_0_20px_rgba(52,211,153,0.2)] active:scale-95 overflow-hidden"
         title="Direct chat with Saksham"
       >
         {/* Status Indicator & WhatsApp Icon */}

@@ -164,10 +164,10 @@ export default function ServicesSection({ onSelectService }) {
                     </span>
                     <div className="flex-1 h-1 relative rounded-full bg-white/10 overflow-hidden">
                       <div
-                        className={`w-8 h-full rounded-full animate-packet-travel ${
+                        className={`w-8 h-full rounded-full ${
                           pipelineActive
-                            ? 'bg-gradient-to-r from-[#EBD29B] via-white to-[#34D399]'
-                            : 'bg-gradient-to-r from-transparent via-emerald-400 to-transparent'
+                            ? 'animate-packet-travel bg-gradient-to-r from-[#EBD29B] via-white to-[#34D399]'
+                            : 'hidden'
                         }`}
                       />
                     </div>
@@ -182,8 +182,10 @@ export default function ServicesSection({ onSelectService }) {
                     </span>
                     <div className="flex-1 h-1 relative rounded-full bg-white/10 overflow-hidden">
                       <div
-                        className="w-8 h-full rounded-full bg-gradient-to-r from-transparent via-[#34D399] to-emerald-400 animate-packet-travel"
-                        style={{ animationDelay: '0.8s' }}
+                        className={`w-8 h-full rounded-full bg-gradient-to-r from-transparent via-[#34D399] to-emerald-400 ${
+                          pipelineActive ? 'animate-packet-travel' : 'hidden'
+                        }`}
+                        style={{ animationDelay: '0.35s' }}
                       />
                     </div>
                     <span

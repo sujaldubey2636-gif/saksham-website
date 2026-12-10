@@ -88,10 +88,10 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
           className="pointer-events-none absolute inset-x-2 bottom-0 h-28 spatial-perspective-floor opacity-50"
         />
 
-        {/* Ambient Spectrum Glow */}
+        {/* Ambient Spectrum Glow (Pure Radial Gradient, zero GPU blur cost) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(212,168,83,0.12),rgba(148,163,184,0.06),transparent_70%)] blur-xl"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(212,168,83,0.14),rgba(52,211,153,0.06),transparent_70%)]"
         />
 
         {/* 3D Rotatable Scene Graph */}
@@ -118,29 +118,29 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
                   onMouseEnter={() => setHoveredLayer(idx)}
                   onMouseLeave={() => setHoveredLayer(null)}
                   onClick={() => setHoveredLayer((prev) => (prev === idx ? null : idx))}
-                  className="relative rounded-xl p-3 border backdrop-blur-md transition-all duration-300 cursor-pointer"
+                  className="relative rounded-xl p-3 border transition-transform duration-200 cursor-pointer"
                   style={{
                     transform: `translate3d(${offsetX}px, 0px, ${activeZ}px)`,
                     transformStyle: 'preserve-3d',
                     background: isSelected
-                      ? 'linear-gradient(135deg, rgba(30,36,49,0.96), rgba(16,20,28,0.98))'
-                      : 'linear-gradient(135deg, rgba(22,26,35,0.88), rgba(13,16,22,0.95))',
-                    borderColor: isSelected ? item.color : 'rgba(255,255,255,0.11)',
+                      ? 'linear-gradient(135deg, rgba(20,40,35,0.98), rgba(10,22,19,0.99))'
+                      : 'linear-gradient(135deg, rgba(13,27,24,0.95), rgba(8,18,16,0.98))',
+                    borderColor: isSelected ? item.color : 'rgba(52,211,153,0.14)',
                     boxShadow: isSelected
-                      ? `0 18px 34px -10px ${item.color}40, 0 0 0 1px ${item.color}55 inset`
-                      : `0 12px 24px -8px rgba(0,0,0,0.65), inset 3px 0 0 ${item.color}`,
+                      ? `0 16px 30px -10px ${item.color}40, 0 0 0 1px ${item.color}55 inset`
+                      : `0 10px 20px -8px rgba(0,0,0,0.65), inset 3px 0 0 ${item.color}`,
                   }}
                 >
-                  {/* Animated Data Packet Conduit Along Top Edge */}
-                  <div className="pointer-events-none absolute top-0 left-3 right-3 h-[1.5px] overflow-hidden opacity-70">
-                    <div
-                      className="w-12 h-full animate-packet-travel"
-                      style={{
-                        background: `linear-gradient(90deg, transparent, ${item.color}, transparent)`,
-                        animationDelay: `${idx * 0.55}s`,
-                      }}
-                    />
-                  </div>
+                  {isSelected && (
+                    <div className="pointer-events-none absolute top-0 left-3 right-3 h-[1.5px] overflow-hidden opacity-80">
+                      <div
+                        className="w-12 h-full animate-packet-travel"
+                        style={{
+                          background: `linear-gradient(90deg, transparent, ${item.color}, transparent)`,
+                        }}
+                      />
+                    </div>
+                  )}
 
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex items-start gap-2.5 min-w-0">

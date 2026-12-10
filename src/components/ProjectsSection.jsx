@@ -219,7 +219,7 @@ export default function ProjectsSection() {
 
                           {/* Floating 3D Metric HUD Badge */}
                           <div
-                            className="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#0d1017]/90 border border-white/15 text-[10px] font-mono text-[#F5F6F2] backdrop-blur-md shadow-xl flex items-center gap-1.5"
+                            className="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#081210]/[0.94] border border-[#1B332D] text-[10px] font-mono text-[#F5F6F2] shadow-xl flex items-center gap-1.5"
                             style={{ transform: 'translateZ(26px)' }}
                           >
                             <span
@@ -248,12 +248,11 @@ export default function ProjectsSection() {
                                 className="relative p-3.5 rounded-xl bg-[#0D1917]/95 border border-white/10 flex flex-col justify-between gap-1.5 shadow-xl overflow-hidden"
                                 style={{ transform: `translateZ(${(hIdx + 1) * 10}px)` }}
                               >
-                                <div className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] overflow-hidden opacity-75">
-                                  <div
-                                    className="w-10 h-full bg-gradient-to-r from-transparent via-[#34D399] to-transparent animate-packet-travel"
-                                    style={{ animationDelay: `${hIdx * 0.6}s` }}
-                                  />
-                                </div>
+                                {hIdx === 0 && (
+                                  <div className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] overflow-hidden opacity-0 group-hover:opacity-75 transition-opacity">
+                                    <div className="w-10 h-full bg-gradient-to-r from-transparent via-[#34D399] to-transparent animate-packet-travel" />
+                                  </div>
+                                )}
                                 <span className="text-[10px] font-mono text-[#D4A853] uppercase tracking-wider">
                                   0{hIdx + 1} // {item.label}
                                 </span>
