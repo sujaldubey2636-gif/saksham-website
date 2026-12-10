@@ -14,7 +14,7 @@ export default function FloatingWhatsApp() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center rounded-full bg-[#0D1917]/[0.96] hover:bg-[#172B27] border border-[#1B332D] hover:border-emerald-400/60 shadow-2xl transition-colors duration-300 hover:shadow-[0_0_20px_rgba(52,211,153,0.2)] active:scale-95 overflow-hidden"
+        className="group flex items-center rounded-full bg-[#0B152B]/[0.96] hover:bg-[#142342] border border-[#1B2D54] hover:border-emerald-400/60 shadow-2xl transition-colors duration-300 hover:shadow-[0_0_20px_rgba(16,185,129,0.25)] active:scale-95 overflow-hidden"
         title="Direct chat with Saksham"
       >
         {/* Status Indicator & WhatsApp Icon */}
@@ -35,11 +35,11 @@ export default function FloatingWhatsApp() {
         {/* Text Details - Collapsed by default, expands on hover */}
         <div className="flex flex-col text-left max-w-0 opacity-0 group-hover:max-w-[200px] group-hover:opacity-100 group-hover:pr-5 transition-all duration-500 ease-out whitespace-nowrap overflow-hidden">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs font-mono font-medium text-[#F5F6F2] group-hover:text-emerald-400 transition-colors">
+            <span className="text-xs font-mono font-medium text-[#F8FAFC] group-hover:text-emerald-400 transition-colors">
               Chat with Saksham
             </span>
           </div>
-          <span className="text-[10px] font-mono text-[#9CA8A3]">
+          <span className="text-[10px] font-mono text-[#94A3B8]">
             Direct line · Replies fast
           </span>
         </div>

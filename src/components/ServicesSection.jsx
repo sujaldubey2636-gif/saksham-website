@@ -27,18 +27,18 @@ export default function ServicesSection({ onSelectService }) {
   return (
     <section
       id="services-section"
-      className="scroll-mt-24 relative py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#070E0D] border-b border-white/[0.06] overflow-hidden"
+      className="scroll-mt-24 relative py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#050A18] border-b border-white/[0.06] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <header className="mb-14 animate-on-scroll">
           <span className="pill-eyebrow mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
             Capabilities
           </span>
-          <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2] tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC] tracking-tight">
             Modern architecture across every layer.
           </h2>
-          <p className="text-base sm:text-lg text-[#9CA8A3] max-w-2xl mt-4">
+          <p className="text-base sm:text-lg text-[#94A3B8] max-w-2xl mt-4">
             Designed like a modern 3D studio — fast websites, automated operational pipelines, and measurable client growth under one roof.
           </p>
         </header>
@@ -51,21 +51,21 @@ export default function ServicesSection({ onSelectService }) {
             glare={true}
             scale={1.015}
             borderGlow={true}
-            glowColor="rgba(212,168,83,0.6)"
+            glowColor="rgba(245,158,11,0.6)"
             className="lg:col-span-7 rounded-2xl animate-on-scroll"
           >
             <article className="group h-full spatial-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between preserve-3d overflow-hidden relative">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div className="md:col-span-7">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#D4A853]/15 border border-[#D4A853]/35 text-[#EBD29B] text-xs font-mono mb-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#F59E0B]/15 border border-[#F59E0B]/35 text-[#FCD34D] text-xs font-mono mb-4">
                     <span className="material-symbols-outlined text-[16px]">code_blocks</span>
                     <span>Flagship Web Builds</span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">
+                  <h3 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC]">
                     Interactive 3D &amp; High-Speed Websites
                   </h3>
-                  <p className="text-sm sm:text-base text-[#9CA8A3] mt-3 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#94A3B8] mt-3 leading-relaxed">
                     Bespoke React, Next.js, and WebGL experiences engineered to make visitors trust your brand in seconds and convert seamlessly on mobile.
                   </p>
 
@@ -73,7 +73,7 @@ export default function ServicesSection({ onSelectService }) {
                     {['React', 'Next.js', 'Three.js', '99+ Speed'].map((t) => (
                       <span
                         key={t}
-                        className="text-[11px] font-mono text-[#B8C4BF] bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg"
+                        className="text-[11px] font-mono text-[#CBD5E1] bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-lg"
                       >
                         {t}
                       </span>
@@ -88,16 +88,16 @@ export default function ServicesSection({ onSelectService }) {
                       className="p-3 rounded-xl glass-3d-panel border border-white/20 flex items-center justify-between shadow-2xl transition-transform duration-500 group-hover:-translate-y-1"
                       style={{ transform: 'translateZ(26px)' }}
                     >
-                      <span className="text-[10px] font-mono text-[#EBD29B]">UI + 3D STAGE</span>
+                      <span className="text-[10px] font-mono text-[#FCD34D]">UI + 3D STAGE</span>
                       <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
                     </div>
                     <div
                       className="p-3 rounded-xl spatial-card border border-white/15 flex items-center justify-between translate-x-2 shadow-2xl transition-transform duration-500"
                       style={{ transform: 'translateZ(14px)' }}
                     >
-                      <span className="text-[10px] font-mono text-[#D1DBD6]">INTERACTIVE 3D</span>
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#EBD29B]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853] inline-block" />
+                      <span className="text-[10px] font-mono text-[#CBD5E1]">INTERACTIVE 3D</span>
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#FCD34D]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] inline-block" />
                         <span>60 FPS</span>
                       </span>
                     </div>
@@ -116,12 +116,12 @@ export default function ServicesSection({ onSelectService }) {
                 <button
                   type="button"
                   onClick={() => handleSelect('High-Converting Website')}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#EBD29B] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#FCD34D] hover:underline cursor-pointer"
                 >
                   <span>Estimate Website Scope</span>
                   <span>&rarr;</span>
                 </button>
-                <span className="text-[11px] font-mono text-[#9CA8A3]">7–14 Day Sprint</span>
+                <span className="text-[11px] font-mono text-[#94A3B8]">7–14 Day Sprint</span>
               </div>
             </article>
           </Card3D>
@@ -143,21 +143,21 @@ export default function ServicesSection({ onSelectService }) {
                   <span>Zero Busywork</span>
                 </div>
 
-                <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">
+                <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC]">
                   Workflow &amp; WhatsApp Automation
                 </h3>
-                <p className="text-sm text-[#9CA8A3] mt-2.5 leading-relaxed">
+                <p className="text-sm text-[#94A3B8] mt-2.5 leading-relaxed">
                   Connect inquiry forms, CRMs, invoices, and instant WhatsApp notifications so zero customer leads slip away.
                 </p>
 
                 {/* Live Interactive 3D Signal Packet Pipeline */}
-                <div className="mt-6 p-4 rounded-xl bg-[#081210] border border-white/[0.08] depth-layer-1">
+                <div className="mt-6 p-4 rounded-xl bg-[#070E20] border border-white/[0.08] depth-layer-1">
                   <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
                     <span
                       className={`px-2.5 py-1.5 rounded-lg border transition-colors ${
                         pipelineActive
-                          ? 'bg-[#EBD29B]/20 border-[#EBD29B] text-[#EBD29B]'
-                          : 'bg-white/[0.05] border-white/10 text-[#F5F6F2]'
+                          ? 'bg-[#FCD34D]/20 border-[#FCD34D] text-[#FCD34D]'
+                          : 'bg-white/[0.05] border-white/10 text-[#F8FAFC]'
                       }`}
                     >
                       Form
@@ -166,7 +166,7 @@ export default function ServicesSection({ onSelectService }) {
                       <div
                         className={`w-8 h-full rounded-full ${
                           pipelineActive
-                            ? 'animate-packet-travel bg-gradient-to-r from-[#EBD29B] via-white to-[#34D399]'
+                            ? 'animate-packet-travel bg-gradient-to-r from-[#FCD34D] via-white to-[#38BDF8]'
                             : 'hidden'
                         }`}
                       />
@@ -174,15 +174,15 @@ export default function ServicesSection({ onSelectService }) {
                     <span
                       className={`px-2.5 py-1.5 rounded-lg border transition-colors ${
                         pipelineActive
-                          ? 'bg-[#34D399]/25 border-[#34D399] text-white shadow-[0_0_12px_rgba(52,211,153,0.45)]'
-                          : 'bg-[#34D399]/10 border-[#34D399]/35 text-[#34D399]'
+                          ? 'bg-[#38BDF8]/25 border-[#38BDF8] text-white shadow-[0_0_12px_rgba(56,189,248,0.45)]'
+                          : 'bg-[#38BDF8]/10 border-[#38BDF8]/35 text-[#38BDF8]'
                       }`}
                     >
                       Webhook
                     </span>
                     <div className="flex-1 h-1 relative rounded-full bg-white/10 overflow-hidden">
                       <div
-                        className={`w-8 h-full rounded-full bg-gradient-to-r from-transparent via-[#34D399] to-emerald-400 ${
+                        className={`w-8 h-full rounded-full bg-gradient-to-r from-transparent via-[#38BDF8] to-emerald-400 ${
                           pipelineActive ? 'animate-packet-travel' : 'hidden'
                         }`}
                         style={{ animationDelay: '0.35s' }}
@@ -200,7 +200,7 @@ export default function ServicesSection({ onSelectService }) {
                   </div>
 
                   <div className="mt-3 pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono">
-                    <span className={pipelineActive ? 'text-emerald-400' : 'text-[#9CA8A3]'}>
+                    <span className={pipelineActive ? 'text-emerald-400' : 'text-[#94A3B8]'}>
                       {pipelineActive ? '✓ Lead routed & WhatsApp alerted in 120ms' : 'Zero-drop webhook sync active'}
                     </span>
                     <button
@@ -233,27 +233,27 @@ export default function ServicesSection({ onSelectService }) {
             glare={true}
             scale={1.02}
             borderGlow={true}
-            glowColor="rgba(52,211,153,0.55)"
+            glowColor="rgba(56,189,248,0.55)"
             className="lg:col-span-5 rounded-2xl animate-on-scroll"
             style={{ transitionDelay: '160ms' }}
           >
             <article className="group h-full spatial-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between preserve-3d">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#34D399]/15 border border-[#34D399]/35 text-[#34D399] text-xs font-mono mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/35 text-[#38BDF8] text-xs font-mono mb-4">
                   <span className="material-symbols-outlined text-[16px]">campaign</span>
                   <span>Growth Engine</span>
                 </div>
 
-                <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">
+                <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC]">
                   Digital Presence &amp; Technical SEO
                 </h3>
-                <p className="text-sm text-[#9CA8A3] mt-2.5 leading-relaxed">
+                <p className="text-sm text-[#94A3B8] mt-2.5 leading-relaxed">
                   Structured metadata, lightning Core Web Vitals, and high-trust UX engineered so prospects pick you over competitors.
                 </p>
 
-                <div className="mt-6 p-4 rounded-xl bg-[#081210] border border-white/[0.07] flex items-center justify-between gap-4 depth-layer-1">
+                <div className="mt-6 p-4 rounded-xl bg-[#070E20] border border-white/[0.07] flex items-center justify-between gap-4 depth-layer-1">
                   <div>
-                    <span className="text-[10px] font-mono text-[#9CA8A3] uppercase block">Lighthouse Target</span>
+                    <span className="text-[10px] font-mono text-[#94A3B8] uppercase block">Lighthouse Target</span>
                     <span className="text-2xl font-bold font-mono text-emerald-400">99 / 100</span>
                   </div>
                   <div className="flex items-end gap-2 h-11 preserve-3d">
@@ -265,9 +265,9 @@ export default function ServicesSection({ onSelectService }) {
                           height: `${h}%`,
                           background:
                             i >= 4
-                              ? 'linear-gradient(180deg, #6EE7B7 0%, #34D399 45%, #059669 100%)'
+                              ? 'linear-gradient(180deg, #7DD3FC 0%, #38BDF8 45%, #0284C7 100%)'
                               : 'linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 100%)',
-                          boxShadow: i >= 4 ? '0 0 12px rgba(52,211,153,0.45)' : 'none',
+                          boxShadow: i >= 4 ? '0 0 12px rgba(56,189,248,0.45)' : 'none',
                         }}
                       />
                     ))}
@@ -279,7 +279,7 @@ export default function ServicesSection({ onSelectService }) {
                 <button
                   type="button"
                   onClick={() => handleSelect('Full Digital Overhaul')}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#34D399] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#38BDF8] hover:underline cursor-pointer"
                 >
                   <span>Estimate Digital Overhaul</span>
                   <span>&rarr;</span>
@@ -294,17 +294,17 @@ export default function ServicesSection({ onSelectService }) {
             glare={true}
             scale={1.015}
             borderGlow={true}
-            glowColor="rgba(235,210,155,0.45)"
+            glowColor="rgba(252,211,77,0.45)"
             className="lg:col-span-7 rounded-2xl animate-on-scroll"
             style={{ transitionDelay: '220ms' }}
           >
             <article className="h-full spatial-card rounded-2xl p-7 sm:p-8 flex flex-col justify-between preserve-3d">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div className="text-[11px] font-mono text-[#EBD29B] uppercase tracking-wider mb-2">
+                  <div className="text-[11px] font-mono text-[#FCD34D] uppercase tracking-wider mb-2">
                     CLIENT SAFEGUARDS INCLUDED BY DEFAULT
                   </div>
-                  <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">
+                  <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC]">
                     Direct Senior Engineering, Zero Lock-In.
                   </h3>
                 </div>
@@ -319,16 +319,16 @@ export default function ServicesSection({ onSelectService }) {
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
                 <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-                  <span className="text-xs text-[#EBD29B] font-semibold block">GitHub Day 1</span>
-                  <span className="text-[11px] text-[#9CA8A3] mt-1 block">Full code repository in your name</span>
+                  <span className="text-xs text-[#FCD34D] font-semibold block">GitHub Day 1</span>
+                  <span className="text-[11px] text-[#94A3B8] mt-1 block">Full code repository in your name</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-                  <span className="text-xs text-[#34D399] font-semibold block">Milestone Billing</span>
-                  <span className="text-[11px] text-[#9CA8A3] mt-1 block">Approve staging before final release</span>
+                  <span className="text-xs text-[#38BDF8] font-semibold block">Milestone Billing</span>
+                  <span className="text-[11px] text-[#94A3B8] mt-1 block">Approve staging before final release</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07]">
                   <span className="text-xs text-emerald-400 font-semibold block">30-Day Care</span>
-                  <span className="text-[11px] text-[#9CA8A3] mt-1 block">Post-launch patches &amp; guidance included</span>
+                  <span className="text-[11px] text-[#94A3B8] mt-1 block">Post-launch patches &amp; guidance included</span>
                 </div>
               </div>
             </article>

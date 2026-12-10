@@ -11,13 +11,13 @@ const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 export default function App() {
   return (
     <Router>
-      <div className="flex flex-col min-h-screen bg-[#070E0D] text-[#F5F6F2] relative">
+      <div className="flex flex-col min-h-screen bg-[#050A18] text-[#F8FAFC] relative">
         <CursorGlow />
         <Navbar />
         <main className="flex-1">
           <Suspense
             fallback={
-              <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#9CA8A3]">
+              <div className="min-h-[60vh] flex items-center justify-center text-xs font-mono text-[#94A3B8]">
                 Loading...
               </div>
             }

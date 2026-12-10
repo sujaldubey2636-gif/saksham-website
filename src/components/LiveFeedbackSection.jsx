@@ -169,7 +169,7 @@ export default function LiveFeedbackSection() {
   const renderStars = (rating) => (
     <div className="flex gap-1">
       {[1, 2, 3, 4, 5].map((star) => (
-        <span key={star} className={`material-symbols-outlined text-lg ${star <= rating ? 'text-[#D4A853] drop-shadow-[0_0_4px_rgba(212,168,83,0.5)]' : 'text-[#1B332D]'}`}>star</span>
+        <span key={star} className={`material-symbols-outlined text-lg ${star <= rating ? 'text-[#F59E0B] drop-shadow-[0_0_4px_rgba(245,158,11,0.5)]' : 'text-[#1B2D54]'}`}>star</span>
       ))}
     </div>
   );
@@ -181,22 +181,22 @@ export default function LiveFeedbackSection() {
   const progressWidth = step === 1 ? '33%' : step === 2 ? '66%' : '100%';
 
   return (
-    <section ref={sectionRef} id="feedback-section" className="scroll-mt-24 w-full py-20 lg:py-28 bg-[#070E0D] border-b border-white/[0.06] overflow-hidden">
+    <section ref={sectionRef} id="feedback-section" className="scroll-mt-24 w-full py-20 lg:py-28 bg-[#050A18] border-b border-white/[0.06] overflow-hidden">
       
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-14 animate-on-scroll">
         <div className="flex flex-col gap-3 text-left max-w-2xl">
           <span className="pill-eyebrow self-start">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
             Client Experiences
           </span>
-          <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F5F6F2]">
+          <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC]">
             Don't just take our word for it.
           </h2>
-          <p className="text-lg text-[#9CA8A3] max-w-xl mt-1">
+          <p className="text-lg text-[#94A3B8] max-w-xl mt-1">
             Real feedback from partners who trusted us to build their core systems. Drag to explore.
           </p>
         </div>
-        <button onClick={openModal} className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium bg-[#D4A853] text-[#070E0D] hover:bg-[#C19440] transition-colors font-mono shadow-[0_8px_24px_rgba(212,168,83,0.22)] cursor-pointer">
+        <button onClick={openModal} className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium bg-[#F59E0B] text-[#050A18] hover:bg-[#D97706] transition-colors font-mono shadow-[0_8px_24px_rgba(245,158,11,0.22)] cursor-pointer">
           <span className="material-symbols-outlined text-lg">edit_square</span>
           Rate our service
         </button>
@@ -206,7 +206,7 @@ export default function LiveFeedbackSection() {
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
       <div className="relative w-full overflow-hidden min-h-[250px] flex items-center justify-center">
         {isLoading ? (
-          <div className="flex gap-2 items-center text-[#9CA8A3] font-mono">
+          <div className="flex gap-2 items-center text-[#94A3B8] font-mono">
             <span className="material-symbols-outlined animate-spin">refresh</span> Loading experiences...
           </div>
         ) : reviews.length === 0 ? (
@@ -219,27 +219,27 @@ export default function LiveFeedbackSection() {
               glowColor="rgba(16,185,129,0.5)"
               className="rounded-xl h-full"
             >
-              <div className="h-full bg-[#0D1917] border border-[#1B332D] rounded-xl p-8 flex flex-col justify-between gap-6">
+              <div className="h-full bg-[#0B152B] border border-[#1B2D54] rounded-xl p-8 flex flex-col justify-between gap-6">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 uppercase tracking-wider">
                       Live Verified Ship
                     </span>
-                    <span className="text-xs font-mono text-[#9CA8A3]">Navi Mumbai</span>
+                    <span className="text-xs font-mono text-[#94A3B8]">Navi Mumbai</span>
                   </div>
-                  <h3 className="text-xl font-bold text-[#F5F6F2] font-['Bricolage_Grotesque',sans-serif]">
+                  <h3 className="text-xl font-bold text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
                     Life First Healthcare
                   </h3>
-                  <p className="text-sm text-[#9CA8A3] mt-2 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+                  <p className="text-sm text-[#94A3B8] mt-2 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
                     Verify our production quality directly — inspect the live platform we shipped for a 4.9★ rated home healthcare provider serving 2,000+ families.
                   </p>
                 </div>
-                <div className="pt-4 border-t border-[#1B332D] flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-[#1B2D54] flex items-center justify-between gap-3">
                   <a
                     href="https://life-first-healthcare.netlify.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#34D399] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#38BDF8] hover:underline"
                   >
                     <span>Verify Live Client Site</span>
                     <span className="material-symbols-outlined text-[15px]">open_in_new</span>
@@ -254,25 +254,25 @@ export default function LiveFeedbackSection() {
               glare={true}
               scale={1.02}
               borderGlow={true}
-              glowColor="rgba(212,168,83,0.55)"
+              glowColor="rgba(245,158,11,0.55)"
               className="rounded-xl h-full"
             >
-              <div className="h-full bg-[#0D1917] border border-[#1B332D] rounded-xl p-8 flex flex-col justify-between gap-6">
+              <div className="h-full bg-[#0B152B] border border-[#1B2D54] rounded-xl p-8 flex flex-col justify-between gap-6">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#D4A853]/15 text-[#D4A853] border border-[#D4A853]/30 uppercase tracking-wider">
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30 uppercase tracking-wider">
                       Client Review Portal
                     </span>
-                    <span className="material-symbols-outlined text-[#D4A853]">hotel_class</span>
+                    <span className="material-symbols-outlined text-[#F59E0B]">hotel_class</span>
                   </div>
-                  <h3 className="text-xl font-bold text-[#F5F6F2] font-['Bricolage_Grotesque',sans-serif]">
+                  <h3 className="text-xl font-bold text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
                     Worked with Team SAKSHAM?
                   </h3>
-                  <p className="text-sm text-[#9CA8A3] mt-2 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+                  <p className="text-sm text-[#94A3B8] mt-2 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
                     We publish real partner ratings directly on our homepage with zero filtering. Leave your verified sprint feedback in 30 seconds.
                   </p>
                 </div>
-                <div className="pt-4 border-t border-[#1B332D]">
+                <div className="pt-4 border-t border-[#1B2D54]">
                   <button
                     type="button"
                     onClick={openModal}
@@ -286,21 +286,21 @@ export default function LiveFeedbackSection() {
           </div>
         ) : (
           <>
-            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#070E0D] to-transparent z-10 pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#050A18] to-transparent z-10 pointer-events-none" />
             <div ref={scrollRef} onMouseEnter={() => setIsHovered(true)} onMouseLeave={handleMouseLeave} onMouseDown={handleMouseDown} onMouseUp={handleMouseUp} onMouseMove={handleMouseMove} onTouchStart={() => setIsHovered(true)} onTouchEnd={() => setIsHovered(false)}
               className={`flex gap-6 px-3 overflow-x-auto scrollbar-hide select-none w-full ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}>
               {marqueeItems.map((review, idx) => (
-                <div key={`${review.id || idx}-${idx}`} className={`w-[350px] md:w-[420px] shrink-0 bg-[#0D1917] border border-[#1B332D] rounded-xl p-8 flex flex-col gap-6 relative transition-all duration-300 hover:border-[#34D399]/40 hover:bg-[#0F1F1C] ${review.isNew ? 'ring-1 ring-[#D4A853]' : ''}`}>
-                  <div className="flex justify-between items-center">{renderStars(review.rating)}<span className="text-xs font-mono text-[#6B7E77]">{review.date}</span></div>
-                  <p className="text-[#F5F6F2] text-base leading-relaxed italic flex-grow whitespace-normal pointer-events-none">"{review.text}"</p>
-                  <div className="flex items-center gap-4 pt-4 border-t border-[#1B332D]">
-                    <div className="w-10 h-10 shrink-0 rounded-full bg-[#1B332D] flex items-center justify-center text-[#F5F6F2] font-bold font-['Bricolage_Grotesque',sans-serif]">{review.name ? review.name.charAt(0) : 'A'}</div>
-                    <div className="flex flex-col min-w-0 pointer-events-none"><span className="text-sm font-semibold text-[#F5F6F2] truncate">{review.name || 'Anonymous'}</span><span className="text-xs text-[#9CA8A3] truncate">{review.role || 'Client'}</span></div>
+                <div key={`${review.id || idx}-${idx}`} className={`w-[350px] md:w-[420px] shrink-0 bg-[#0B152B] border border-[#1B2D54] rounded-xl p-8 flex flex-col gap-6 relative transition-all duration-300 hover:border-[#38BDF8]/40 hover:bg-[#102042] ${review.isNew ? 'ring-1 ring-[#F59E0B]' : ''}`}>
+                  <div className="flex justify-between items-center">{renderStars(review.rating)}<span className="text-xs font-mono text-[#64748B]">{review.date}</span></div>
+                  <p className="text-[#F8FAFC] text-base leading-relaxed italic flex-grow whitespace-normal pointer-events-none">"{review.text}"</p>
+                  <div className="flex items-center gap-4 pt-4 border-t border-[#1B2D54]">
+                    <div className="w-10 h-10 shrink-0 rounded-full bg-[#1B2D54] flex items-center justify-center text-[#F8FAFC] font-bold font-['Bricolage_Grotesque',sans-serif]">{review.name ? review.name.charAt(0) : 'A'}</div>
+                    <div className="flex flex-col min-w-0 pointer-events-none"><span className="text-sm font-semibold text-[#F8FAFC] truncate">{review.name || 'Anonymous'}</span><span className="text-xs text-[#94A3B8] truncate">{review.role || 'Client'}</span></div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#070E0D] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#050A18] to-transparent z-10 pointer-events-none" />
           </>
         )}
       </div>
@@ -313,17 +313,17 @@ export default function LiveFeedbackSection() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center px-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsModalOpen(false)} />
           
-          <div className="relative w-full max-w-md bg-[#0D1917] border border-[#1B332D] rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
+          <div className="relative w-full max-w-md bg-[#0B152B] border border-[#1B2D54] rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
             
             {/* Progress Bar */}
             {step < 4 && (
-              <div className="h-1 bg-[#1B332D]">
-                <div className="h-full bg-[#D4A853] transition-all duration-500 ease-out" style={{ width: progressWidth }} />
+              <div className="h-1 bg-[#1B2D54]">
+                <div className="h-full bg-[#F59E0B] transition-all duration-500 ease-out" style={{ width: progressWidth }} />
               </div>
             )}
 
             {/* Close Button */}
-            <button onClick={() => setIsModalOpen(false)} className="absolute top-4 right-4 text-[#9CA8A3] hover:text-[#F5F6F2] transition-colors z-10">
+            <button onClick={() => setIsModalOpen(false)} className="absolute top-4 right-4 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors z-10">
               <span className="material-symbols-outlined">close</span>
             </button>
 
@@ -333,15 +333,15 @@ export default function LiveFeedbackSection() {
               {step === 1 && (
                 <div className="flex flex-col items-center text-center gap-6">
                   <div>
-                    <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">How was your experience?</h3>
-                    <p className="text-sm text-[#9CA8A3] mt-2">Tap a star to rate us</p>
+                    <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC]">How was your experience?</h3>
+                    <p className="text-sm text-[#94A3B8] mt-2">Tap a star to rate us</p>
                   </div>
 
                   {/* Emoji Reaction */}
                   <div className="text-6xl h-20 flex items-center justify-center transition-all duration-300">
                     {activeRating > 0 ? RATING_REACTIONS[activeRating].emoji : '⭐'}
                   </div>
-                  <span className="text-sm font-mono text-[#D4A853] h-5">
+                  <span className="text-sm font-mono text-[#F59E0B] h-5">
                     {activeRating > 0 ? RATING_REACTIONS[activeRating].label : ''}
                   </span>
 
@@ -355,7 +355,7 @@ export default function LiveFeedbackSection() {
                         className="transition-all duration-200 hover:scale-125 active:scale-95"
                       >
                         <span className={`material-symbols-outlined text-5xl transition-colors duration-200 ${
-                          star <= activeRating ? 'text-[#D4A853] drop-shadow-[0_0_12px_rgba(212,168,83,0.5)]' : 'text-[#1B332D] hover:text-[#24423A]'
+                          star <= activeRating ? 'text-[#F59E0B] drop-shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'text-[#1B2D54] hover:text-[#263E70]'
                         }`}>star</span>
                       </button>
                     ))}
@@ -365,7 +365,7 @@ export default function LiveFeedbackSection() {
                     onClick={() => formData.rating > 0 && setStep(2)}
                     disabled={formData.rating === 0}
                     className={`w-full mt-4 py-3.5 rounded-lg font-mono font-medium transition-all ${
-                      formData.rating > 0 ? 'bg-[#D4A853] text-[#070E0D] hover:bg-[#C19440] cursor-pointer' : 'bg-[#1B332D] text-[#6B7E77] cursor-not-allowed'
+                      formData.rating > 0 ? 'bg-[#F59E0B] text-[#050A18] hover:bg-[#D97706] cursor-pointer' : 'bg-[#1B2D54] text-[#64748B] cursor-not-allowed'
                     }`}
                   >
                     Continue →
@@ -377,8 +377,8 @@ export default function LiveFeedbackSection() {
               {step === 2 && (
                 <div className="flex flex-col gap-6">
                   <div>
-                    <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">What stood out?</h3>
-                    <p className="text-sm text-[#9CA8A3] mt-2">Select what you liked most (optional)</p>
+                    <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC]">What stood out?</h3>
+                    <p className="text-sm text-[#94A3B8] mt-2">Select what you liked most (optional)</p>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
@@ -388,8 +388,8 @@ export default function LiveFeedbackSection() {
                         <button key={tag} type="button" onClick={() => toggleHighlight(tag)}
                           className={`px-4 py-2 rounded-full text-sm font-mono border transition-all duration-200 ${
                             isSelected
-                              ? 'bg-[#D4A853]/15 border-[#D4A853] text-[#D4A853]'
-                              : 'bg-transparent border-[#1B332D] text-[#9CA8A3] hover:border-[#9CA8A3] hover:text-[#F5F6F2]'
+                              ? 'bg-[#F59E0B]/15 border-[#F59E0B] text-[#F59E0B]'
+                              : 'bg-transparent border-[#1B2D54] text-[#94A3B8] hover:border-[#94A3B8] hover:text-[#F8FAFC]'
                           }`}
                         >
                           {isSelected && <span className="mr-1">✓</span>}{tag}
@@ -399,10 +399,10 @@ export default function LiveFeedbackSection() {
                   </div>
 
                   <div className="flex gap-3 mt-2">
-                    <button onClick={() => setStep(1)} className="flex-1 py-3 rounded-lg font-mono text-sm text-[#9CA8A3] border border-[#1B332D] hover:border-[#9CA8A3] transition-colors">
+                    <button onClick={() => setStep(1)} className="flex-1 py-3 rounded-lg font-mono text-sm text-[#94A3B8] border border-[#1B2D54] hover:border-[#94A3B8] transition-colors">
                       ← Back
                     </button>
-                    <button onClick={() => setStep(3)} className="flex-1 py-3 rounded-lg font-mono font-medium bg-[#D4A853] text-[#070E0D] hover:bg-[#C19440] transition-colors">
+                    <button onClick={() => setStep(3)} className="flex-1 py-3 rounded-lg font-mono font-medium bg-[#F59E0B] text-[#050A18] hover:bg-[#D97706] transition-colors">
                       Continue →
                     </button>
                   </div>
@@ -413,39 +413,39 @@ export default function LiveFeedbackSection() {
               {step === 3 && (
                 <div className="flex flex-col gap-5">
                   <div>
-                    <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">Almost done!</h3>
-                    <p className="text-sm text-[#9CA8A3] mt-2">Tell us a bit about yourself and your experience</p>
+                    <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC]">Almost done!</h3>
+                    <p className="text-sm text-[#94A3B8] mt-2">Tell us a bit about yourself and your experience</p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs font-mono text-[#9CA8A3]">Full Name *</label>
+                      <label className="text-xs font-mono text-[#94A3B8]">Full Name *</label>
                       <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="bg-[#070E0D] border border-[#1B332D] rounded-lg px-4 py-3 text-[#F5F6F2] focus:outline-none focus:border-[#D4A853] transition-colors" placeholder="Jane Doe" />
+                        className="bg-[#050A18] border border-[#1B2D54] rounded-lg px-4 py-3 text-[#F8FAFC] focus:outline-none focus:border-[#F59E0B] transition-colors" placeholder="Jane Doe" />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs font-mono text-[#9CA8A3]">Company / Role</label>
+                      <label className="text-xs font-mono text-[#94A3B8]">Company / Role</label>
                       <input type="text" value={formData.role} onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                        className="bg-[#070E0D] border border-[#1B332D] rounded-lg px-4 py-3 text-[#F5F6F2] focus:outline-none focus:border-[#D4A853] transition-colors" placeholder="CEO @ TechCorp" />
+                        className="bg-[#050A18] border border-[#1B2D54] rounded-lg px-4 py-3 text-[#F8FAFC] focus:outline-none focus:border-[#F59E0B] transition-colors" placeholder="CEO @ TechCorp" />
                     </div>
                   </div>
 
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-xs font-mono text-[#9CA8A3]">Your Review *</label>
+                    <label className="text-xs font-mono text-[#94A3B8]">Your Review *</label>
                     <textarea required value={formData.text} onChange={(e) => setFormData({ ...formData, text: e.target.value })} rows="4"
-                      className="bg-[#070E0D] border border-[#1B332D] rounded-lg px-4 py-3 text-[#F5F6F2] focus:outline-none focus:border-[#D4A853] transition-colors resize-none"
+                      className="bg-[#050A18] border border-[#1B2D54] rounded-lg px-4 py-3 text-[#F8FAFC] focus:outline-none focus:border-[#F59E0B] transition-colors resize-none"
                       placeholder="What was your experience working with Team SAKSHAM?" />
                   </div>
 
                   <div className="flex gap-3 mt-1">
-                    <button onClick={() => setStep(2)} className="flex-1 py-3 rounded-lg font-mono text-sm text-[#9CA8A3] border border-[#1B332D] hover:border-[#9CA8A3] transition-colors">
+                    <button onClick={() => setStep(2)} className="flex-1 py-3 rounded-lg font-mono text-sm text-[#94A3B8] border border-[#1B2D54] hover:border-[#94A3B8] transition-colors">
                       ← Back
                     </button>
                     <button
                       onClick={handleSubmit}
                       disabled={!formData.name || !formData.text}
                       className={`flex-1 py-3 rounded-lg font-mono font-medium transition-all ${
-                        formData.name && formData.text ? 'bg-[#F5F6F2] text-[#070E0D] hover:bg-white cursor-pointer' : 'bg-[#1B332D] text-[#6B7E77] cursor-not-allowed'
+                        formData.name && formData.text ? 'bg-[#F8FAFC] text-[#050A18] hover:bg-white cursor-pointer' : 'bg-[#1B2D54] text-[#64748B] cursor-not-allowed'
                       }`}
                     >
                       Submit Review
@@ -458,18 +458,18 @@ export default function LiveFeedbackSection() {
               {step === 4 && (
                 <div className="flex flex-col items-center text-center gap-5 py-6">
                   <div className="text-7xl animate-bounce">🎉</div>
-                  <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">
+                  <h3 className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC]">
                     Thank you, {formData.name.split(' ')[0]}!
                   </h3>
-                  <p className="text-sm text-[#9CA8A3] max-w-xs">
+                  <p className="text-sm text-[#94A3B8] max-w-xs">
                     Your review has been submitted and is now live on our website. We truly appreciate your feedback!
                   </p>
                   <div className="flex gap-1 mt-2">
                     {[1,2,3,4,5].map(s => (
-                      <span key={s} className={`material-symbols-outlined text-2xl ${s <= formData.rating ? 'text-[#D4A853]' : 'text-[#1B332D]'}`}>star</span>
+                      <span key={s} className={`material-symbols-outlined text-2xl ${s <= formData.rating ? 'text-[#F59E0B]' : 'text-[#1B2D54]'}`}>star</span>
                     ))}
                   </div>
-                  <p className="text-xs text-[#6B7E77] font-mono mt-4">This window will close automatically...</p>
+                  <p className="text-xs text-[#64748B] font-mono mt-4">This window will close automatically...</p>
                 </div>
               )}
 

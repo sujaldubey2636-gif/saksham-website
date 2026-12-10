@@ -34,18 +34,18 @@ export default function OnboardingFaqSection() {
   return (
     <section
       id="faq-section"
-      className="scroll-mt-24 w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#070E0D] border-b border-white/[0.06]"
+      className="scroll-mt-24 w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#050A18] border-b border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto">
         <header className="mb-12 text-left animate-on-scroll max-w-2xl">
           <span className="pill-eyebrow mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
             Zero-Surprise FAQ
           </span>
-          <h2 className="text-3xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F5F6F2]">
+          <h2 className="text-3xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC]">
             Common onboarding questions, answered clearly.
           </h2>
-          <p className="text-base text-[#9CA8A3] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
+          <p className="text-base text-[#94A3B8] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
             Everything you should know about payments, code ownership, and post-launch support before we start.
           </p>
         </header>
@@ -64,7 +64,7 @@ export default function OnboardingFaqSection() {
                   aria-pressed={isSelected}
                   className={`w-full text-left rounded-xl p-4 sm:p-5 border transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
                     isSelected
-                      ? 'spatial-card border-[#D4A853]/60 shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
+                      ? 'spatial-card border-[#F59E0B]/60 shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
                       : 'bg-white/[0.015] border-white/[0.06] hover:bg-white/[0.04] hover:border-white/15'
                   }`}
                 >
@@ -72,19 +72,19 @@ export default function OnboardingFaqSection() {
                     <span
                       className={`text-[11px] font-mono font-bold px-2 py-1 rounded-md shrink-0 mt-0.5 ${
                         isSelected
-                          ? 'bg-[#D4A853]/20 text-[#EBD29B]'
-                          : 'bg-white/[0.04] text-[#9CA8A3]'
+                          ? 'bg-[#F59E0B]/20 text-[#FCD34D]'
+                          : 'bg-white/[0.04] text-[#94A3B8]'
                       }`}
                     >
                       0{idx + 1}
                     </span>
                     <div className="min-w-0">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#9CA8A3] block">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#94A3B8] block">
                         {item.tag}
                       </span>
                       <span
                         className={`text-sm sm:text-base font-['Bricolage_Grotesque',sans-serif] font-semibold leading-snug mt-0.5 block ${
-                          isSelected ? 'text-[#F5F6F2]' : 'text-[#D1DBD6]'
+                          isSelected ? 'text-[#F8FAFC]' : 'text-[#CBD5E1]'
                         }`}
                       >
                         {item.q}
@@ -93,7 +93,7 @@ export default function OnboardingFaqSection() {
                   </div>
                   <span
                     className={`material-symbols-outlined text-[18px] shrink-0 transition-transform ${
-                      isSelected ? 'text-[#D4A853] translate-x-0.5' : 'text-[#6B7E77]'
+                      isSelected ? 'text-[#F59E0B] translate-x-0.5' : 'text-[#64748B]'
                     }`}
                   >
                     arrow_forward
@@ -110,25 +110,25 @@ export default function OnboardingFaqSection() {
               glare={true}
               scale={1.01}
               borderGlow={true}
-              glowColor="rgba(212,168,83,0.5)"
+              glowColor="rgba(245,158,11,0.5)"
               className="w-full rounded-2xl"
             >
               <div className="h-full glass-3d-panel rounded-2xl border border-white/10 p-7 sm:p-9 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.08] font-mono text-[11px]">
-                    <span className="px-2.5 py-1 rounded-full bg-[#D4A853]/15 border border-[#D4A853]/35 text-[#EBD29B] uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/35 text-[#FCD34D] uppercase tracking-wider">
                       Topic 0{activeIndex + 1} &bull; {current.tag}
                     </span>
-                    <span className="text-[#9CA8A3]">
+                    <span className="text-[#94A3B8]">
                       0{activeIndex + 1} / 0{FAQ_ITEMS.length}
                     </span>
                   </div>
 
                   <div key={current.q} className="animate-fade-in">
-                    <h3 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2] mt-6 leading-tight">
+                    <h3 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC] mt-6 leading-tight">
                       {current.q}
                     </h3>
-                    <p className="text-base sm:text-lg text-[#D1DBD6] mt-5 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+                    <p className="text-base sm:text-lg text-[#CBD5E1] mt-5 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
                       {current.a}
                     </p>
                   </div>
@@ -146,7 +146,7 @@ export default function OnboardingFaqSection() {
                         className="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
                         style={{
                           width: idx === activeIndex ? '24px' : '8px',
-                          backgroundColor: idx === activeIndex ? '#D4A853' : 'rgba(255,255,255,0.16)',
+                          backgroundColor: idx === activeIndex ? '#F59E0B' : 'rgba(255,255,255,0.16)',
                         }}
                       />
                     ))}
@@ -156,14 +156,14 @@ export default function OnboardingFaqSection() {
                     <button
                       type="button"
                       onClick={goPrev}
-                      className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 hover:border-white/25 text-[#D1DBD6] cursor-pointer transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 hover:border-white/25 text-[#CBD5E1] cursor-pointer transition-colors"
                     >
                       &larr; Prev
                     </button>
                     <button
                       type="button"
                       onClick={goNext}
-                      className="px-3.5 py-1.5 rounded-lg bg-[#D4A853] hover:bg-[#C19440] text-[#070E0D] font-semibold cursor-pointer transition-colors"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#050A18] font-semibold cursor-pointer transition-colors"
                     >
                       Next &rarr;
                     </button>

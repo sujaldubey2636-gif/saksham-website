@@ -9,7 +9,7 @@ const TRUST_FEATURES = {
     key: 'github',
     label: 'Day-1 GitHub',
     badge: 'OWNERSHIP GUARANTEE',
-    accent: '#EBD29B',
+    accent: '#FCD34D',
     icon: 'folder_managed',
     title: '100% Source Code in Your GitHub From Day 1',
     detail:
@@ -19,7 +19,7 @@ const TRUST_FEATURES = {
     key: 'speed',
     label: '99+ Speed',
     badge: 'PERFORMANCE TARGET',
-    accent: '#34D399',
+    accent: '#10B981',
     icon: 'bolt',
     title: 'Sub-Second Loads & Clean Architecture',
     detail:
@@ -29,7 +29,7 @@ const TRUST_FEATURES = {
     key: 'demos',
     label: '3-Day Demos',
     badge: 'TRANSPARENT PROGRESS',
-    accent: '#D4A853',
+    accent: '#38BDF8',
     icon: 'devices',
     title: 'Live Working Staging Previews Every 72 Hours',
     detail:
@@ -57,16 +57,16 @@ export default function HeroSection() {
   const featureData = activeFeature ? TRUST_FEATURES[activeFeature] : null;
 
   return (
-    <section className="relative w-full min-h-[calc(100vh)] flex items-end lg:items-center bg-[#070E0D] text-[#F5F6F2] px-6 sm:px-10 lg:px-16 pt-48 sm:pt-56 lg:pt-24 pb-10 lg:pb-12 border-b border-[#1B332D]/80 overflow-hidden">
+    <section className="relative w-full min-h-[calc(100vh)] flex items-end lg:items-center bg-[#050A18] text-[#F8FAFC] px-6 sm:px-10 lg:px-16 pt-48 sm:pt-56 lg:pt-24 pb-10 lg:pb-12 border-b border-[#1B2D54]/80 overflow-hidden">
       {/* FULL-BLEED REALISTIC 3D STUDIO HARDWARE CANVAS (UI Overlaps Cleanly Above) */}
       <div className="absolute inset-0 z-[1]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 spatial-grid-bg opacity-40"
+          className="pointer-events-none absolute inset-0 spatial-grid-bg opacity-45"
         />
         <Suspense
           fallback={
-            <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#9CA8A3]">
+            <div className="w-full h-full flex items-center justify-center text-xs font-mono text-[#94A3B8]">
               Initializing Studio 3D Showcase...
             </div>
           }
@@ -82,11 +82,11 @@ export default function HeroSection() {
       {/* Directional Atmospheric Contrast Scrim (Protects overlapping UI legibility without hiding 3D depth) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#070E0D]/95 via-[#070E0D]/58 to-transparent lg:bg-gradient-to-r lg:from-[#070E0D]/94 lg:via-[#070E0D]/52 lg:to-transparent"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#050A18]/96 via-[#050A18]/60 to-transparent lg:bg-gradient-to-r lg:from-[#050A18]/94 lg:via-[#050A18]/52 lg:to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 z-[2] bg-gradient-to-t from-[#070E0D] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 z-[2] bg-gradient-to-t from-[#050A18] to-transparent"
       />
 
       {/* Overlapping Foreground Hero Interface (pointer-events-none allows 3D orbit drag anywhere in open space) */}
@@ -98,17 +98,17 @@ export default function HeroSection() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
-            <span className="text-[#F5F6F2]">Direct Senior Engineering &bull; Open for Builds</span>
+            <span className="text-[#F8FAFC]">Direct Senior Engineering &bull; Open for Builds</span>
           </div>
 
-          <h1 className="pointer-events-auto text-4xl sm:text-5xl xl:text-[3.45rem] font-bold tracking-tight text-[#F5F6F2] leading-[1.07] font-['Bricolage_Grotesque',sans-serif]">
+          <h1 className="pointer-events-auto text-4xl sm:text-5xl xl:text-[3.45rem] font-bold tracking-tight text-[#F8FAFC] leading-[1.07] font-['Bricolage_Grotesque',sans-serif]">
             We build the systems that grow your business —{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EBD29B] via-[#D4A853] to-[#34D399]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FCD34D] via-[#F59E0B] to-[#38BDF8]">
               crafted for trust.
             </span>
           </h1>
 
-          <p className="pointer-events-auto mt-4 sm:mt-5 text-sm sm:text-lg text-[#C7D2CD] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+          <p className="pointer-events-auto mt-4 sm:mt-5 text-sm sm:text-lg text-[#CBD5E1] max-w-xl leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
             Zero account managers, zero bloated retainers, zero outsourcing. Work directly with Saksham, inspect live staging builds every 3 days, and own 100% of your GitHub repository from day one.
           </p>
 
@@ -118,7 +118,7 @@ export default function HeroSection() {
               onClick={() => scrollToSection('contact-section')}
               onMouseEnter={() => window.triggerHyperdrive && window.triggerHyperdrive(true)}
               onMouseLeave={() => window.triggerHyperdrive && window.triggerHyperdrive(false)}
-              className="btn-primary px-6 py-3.5 rounded-xl text-sm shadow-[0_12px_34px_rgba(212,168,83,0.3)] cursor-pointer select-none"
+              className="btn-primary px-6 py-3.5 rounded-xl text-sm shadow-[0_12px_34px_rgba(245,158,11,0.32)] cursor-pointer select-none"
             >
               Start Your Project &rarr;
             </button>
@@ -128,35 +128,35 @@ export default function HeroSection() {
               onClick={() => scrollToSection('onboarding-section')}
               onMouseEnter={() => window.triggerHyperdrive && window.triggerHyperdrive(true)}
               onMouseLeave={() => window.triggerHyperdrive && window.triggerHyperdrive(false)}
-              className="btn-secondary px-5 py-3.5 rounded-xl text-sm bg-[#0D1917]/95 border-[#1B332D] hover:border-[#D4A853]/65 cursor-pointer select-none flex items-center gap-2"
+              className="btn-secondary px-5 py-3.5 rounded-xl text-sm bg-[#0B152B]/95 border-[#1B2D54] hover:border-[#38BDF8] cursor-pointer select-none flex items-center gap-2"
             >
-              <span className="material-symbols-outlined text-[18px] text-[#34D399]">verified</span>
+              <span className="material-symbols-outlined text-[18px] text-[#38BDF8]">verified</span>
               <span>How Onboarding Works</span>
             </button>
           </div>
 
-          <div className="pointer-events-auto mt-7 sm:mt-8 pt-4 border-t border-[#1B332D] w-full max-w-lg flex flex-wrap items-center gap-5 sm:gap-7 font-mono">
+          <div className="pointer-events-auto mt-7 sm:mt-8 pt-4 border-t border-[#1B2D54] w-full max-w-lg flex flex-wrap items-center gap-5 sm:gap-7 font-mono">
             <div className="flex items-center gap-2.5">
-              <div className="text-xl sm:text-2xl font-bold text-[#EBD29B]">100%</div>
-              <div className="text-[11px] text-[#9CA8A3] uppercase tracking-wider leading-tight">
+              <div className="text-xl sm:text-2xl font-bold text-[#FCD34D]">100%</div>
+              <div className="text-[11px] text-[#94A3B8] uppercase tracking-wider leading-tight">
                 Code Ownership
               </div>
             </div>
 
-            <div className="hidden sm:block h-6 w-px bg-[#1B332D]" />
+            <div className="hidden sm:block h-6 w-px bg-[#1B2D54]" />
 
             <div className="flex items-center gap-2.5">
               <div className="text-xl sm:text-2xl font-bold text-emerald-400">99+</div>
-              <div className="text-[11px] text-[#9CA8A3] uppercase tracking-wider leading-tight">
+              <div className="text-[11px] text-[#94A3B8] uppercase tracking-wider leading-tight">
                 PageSpeed Score
               </div>
             </div>
 
-            <div className="hidden sm:block h-6 w-px bg-[#1B332D]" />
+            <div className="hidden sm:block h-6 w-px bg-[#1B2D54]" />
 
             <div className="flex items-center gap-2.5">
-              <div className="text-xl sm:text-2xl font-bold text-[#D4A853]">3-Day</div>
-              <div className="text-[11px] text-[#9CA8A3] uppercase tracking-wider leading-tight">
+              <div className="text-xl sm:text-2xl font-bold text-[#38BDF8]">3-Day</div>
+              <div className="text-[11px] text-[#94A3B8] uppercase tracking-wider leading-tight">
                 Live Demo Cycles
               </div>
             </div>
@@ -167,15 +167,15 @@ export default function HeroSection() {
         <div className="lg:col-span-6 flex flex-col items-center lg:items-end justify-end">
           {/* Open Viewport Window directly over 3D Titanium Laptop, Mobile & Floating Trust Cards */}
           <div className="hidden lg:flex w-full h-[270px] xl:h-[300px] items-start justify-end pointer-events-none">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D1917]/92 border border-[#1B332D] text-[10px] font-mono text-[#B8C4BF]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B152B]/92 border border-[#1B2D54] text-[10px] font-mono text-[#CBD5E1]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
               <span>Interactive Suite &bull; Drag to inspect</span>
             </div>
           </div>
 
           {/* Interactive 3D Switcher Pill Overlapping Lower Canvas */}
           <div className="pointer-events-auto w-full max-w-md mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#0D1917]/95 border border-[#1B332D] font-mono text-[10px] shadow-xl">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#0B152B]/95 border border-[#1B2D54] font-mono text-[10px] shadow-xl">
               {SCULPTURE_MODES.map((m) => {
                 const isActive = sculptureMode === m.id;
                 return (
@@ -185,8 +185,8 @@ export default function HeroSection() {
                     onClick={() => setSculptureMode(m.id)}
                     className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#D4A853] text-[#070E0D] font-semibold shadow-sm'
-                        : 'text-[#9CA8A3] hover:text-[#F5F6F2]'
+                        ? 'bg-[#F59E0B] text-[#050A18] font-semibold shadow-sm'
+                        : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                     }`}
                   >
                     <span className="material-symbols-outlined text-[13px]">{m.icon}</span>
@@ -199,7 +199,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => window.triggerSolarPulse && window.triggerSolarPulse()}
-              className="px-2.5 py-1.5 rounded-xl bg-[#0D1917]/95 border border-[#1B332D] hover:border-[#D4A853]/60 text-[#B8C4BF] hover:text-[#EBD29B] font-mono text-[10px] transition-colors cursor-pointer shadow-lg"
+              className="px-2.5 py-1.5 rounded-xl bg-[#0B152B]/95 border border-[#1B2D54] hover:border-[#38BDF8]/70 text-[#CBD5E1] hover:text-[#38BDF8] font-mono text-[10px] transition-colors cursor-pointer shadow-lg"
             >
               Highlight Stack
             </button>
@@ -212,18 +212,18 @@ export default function HeroSection() {
               glare={true}
               scale={1.015}
               borderGlow={true}
-              glowColor="rgba(212,168,83,0.55)"
+              glowColor="rgba(56,189,248,0.55)"
               className="rounded-2xl"
             >
-              <div className="glass-3d-panel rounded-2xl border border-[#1B332D] p-4 shadow-[0_24px_70px_rgba(0,0,0,0.8)]">
-                <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-[#1B332D] font-mono text-[10px]">
+              <div className="glass-3d-panel rounded-2xl border border-[#1B2D54] p-4 shadow-[0_24px_70px_rgba(2,6,20,0.85)]">
+                <div className="flex flex-wrap items-center gap-1.5 pb-3 mb-3 border-b border-[#1B2D54] font-mono text-[10px]">
                   <button
                     type="button"
                     onClick={() => setActiveFeature(null)}
                     className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                       activeFeature === null
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                        : 'bg-[#081210] text-[#9CA8A3] border border-[#1B332D] hover:text-[#F5F6F2]'
+                        : 'bg-[#070E20] text-[#94A3B8] border border-[#1B2D54] hover:text-[#F8FAFC]'
                     }`}
                   >
                     Live Client
@@ -235,8 +235,8 @@ export default function HeroSection() {
                       onClick={() => setActiveFeature(feat.key)}
                       className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                         activeFeature === feat.key
-                          ? 'bg-[#D4A853]/20 text-[#EBD29B] border border-[#D4A853]/50'
-                          : 'bg-[#081210] text-[#9CA8A3] border border-[#1B332D] hover:text-[#F5F6F2]'
+                          ? 'bg-[#F59E0B]/20 text-[#FCD34D] border border-[#F59E0B]/55'
+                          : 'bg-[#070E20] text-[#94A3B8] border border-[#1B2D54] hover:text-[#F8FAFC]'
                       }`}
                     >
                       {feat.label}
@@ -250,7 +250,7 @@ export default function HeroSection() {
                       href="https://life-first-healthcare.netlify.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-24 h-16 rounded-xl overflow-hidden border border-[#1B332D] shrink-0 group relative"
+                      className="w-24 h-16 rounded-xl overflow-hidden border border-[#1B2D54] shrink-0 group relative"
                     >
                       <img
                         src={lifeFirstPreview}
@@ -266,10 +266,10 @@ export default function HeroSection() {
                           Verified Live Ship
                         </span>
                       </div>
-                      <div className="text-sm font-bold text-[#F5F6F2] truncate font-['Bricolage_Grotesque',sans-serif] mt-0.5">
+                      <div className="text-sm font-bold text-[#F8FAFC] truncate font-['Bricolage_Grotesque',sans-serif] mt-0.5">
                         Life First Healthcare
                       </div>
-                      <div className="text-[11px] text-[#9CA8A3] truncate font-mono">
+                      <div className="text-[11px] text-[#94A3B8] truncate font-mono">
                         2000+ Families &bull; Milestone Approved
                       </div>
                     </div>
@@ -278,7 +278,7 @@ export default function HeroSection() {
                       href="https://life-first-healthcare.netlify.app/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-2 rounded-xl bg-[#D4A853] hover:bg-[#C19440] text-[#070E0D] text-xs font-mono font-semibold flex items-center gap-1 transition-colors shrink-0"
+                      className="px-3 py-2 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#050A18] text-xs font-mono font-semibold flex items-center gap-1 transition-colors shrink-0"
                     >
                       <span>Live</span>
                       <span className="material-symbols-outlined text-[14px]">open_in_new</span>
@@ -300,10 +300,10 @@ export default function HeroSection() {
                       <div className="text-[10px] font-mono uppercase tracking-wider" style={{ color: featureData.accent }}>
                         {featureData.badge}
                       </div>
-                      <div className="text-sm font-bold text-[#F5F6F2] font-['Bricolage_Grotesque',sans-serif] mt-0.5">
+                      <div className="text-sm font-bold text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif] mt-0.5">
                         {featureData.title}
                       </div>
-                      <p className="text-xs text-[#9CA8A3] mt-1 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+                      <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
                         {featureData.detail}
                       </p>
                     </div>
