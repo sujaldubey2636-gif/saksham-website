@@ -100,8 +100,8 @@ export default function Navbar() {
   const navClass = (id) => {
     const isActive = !isPortfolio && activeSection === id;
     return isActive
-      ? 'px-3 py-1.5 rounded-lg bg-[#142342] text-[#FCD34D] font-semibold transition-all whitespace-nowrap cursor-pointer select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-      : 'px-3 py-1.5 rounded-lg text-[#94A3B8] hover:text-[#FFFFFF] hover:bg-[#142342]/60 transition-all whitespace-nowrap cursor-pointer select-none';
+      ? 'px-3 py-1.5 rounded-lg bg-white/10 text-[#ffcf70] font-semibold transition-all whitespace-nowrap cursor-pointer select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]'
+      : 'px-3 py-1.5 rounded-lg text-[#9BA3B0] hover:text-[#F0F1F3] hover:bg-white/5 transition-all whitespace-nowrap cursor-pointer select-none';
   };
 
   const navLinks = [
@@ -132,7 +132,7 @@ export default function Navbar() {
         <div
           className={`pointer-events-auto relative mx-auto transition-all duration-300 overflow-hidden ${
             scrolled || menuOpen
-              ? 'max-w-6xl rounded-2xl bg-[#0B152B]/[0.96] border border-[#1B2D54] shadow-[0_18px_44px_rgba(2,6,20,0.72),inset_0_1px_0_rgba(255,255,255,0.1)] px-5 sm:px-7'
+              ? 'max-w-6xl rounded-2xl bg-[#13161E]/[0.96] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.1)] px-5 sm:px-7'
               : 'max-w-7xl rounded-2xl bg-transparent border border-transparent px-2 sm:px-4'
           }`}
         >
@@ -176,8 +176,8 @@ export default function Navbar() {
                   to="/portfolio"
                   className={
                     isPortfolio
-                      ? 'px-3 py-1.5 rounded-lg bg-[#38BDF8]/15 text-[#38BDF8] font-semibold transition-all whitespace-nowrap'
-                      : 'px-3 py-1.5 rounded-lg text-[#94A3B8] hover:text-[#FFFFFF] hover:bg-[#142342]/60 transition-all whitespace-nowrap'
+                      ? 'px-3 py-1.5 rounded-lg bg-[#4cd7f6]/15 text-[#4cd7f6] font-semibold transition-all whitespace-nowrap'
+                      : 'px-3 py-1.5 rounded-lg text-[#9BA3B0] hover:text-[#F0F1F3] hover:bg-white/5 transition-all whitespace-nowrap'
                   }
                 >
                   Client Ships
@@ -192,7 +192,7 @@ export default function Navbar() {
             <div className="flex justify-end items-center gap-3 shrink-0">
               <a
                 onClick={() => handleNav('contact-section')}
-                className="btn-primary text-xs sm:text-sm py-2.5 px-5 rounded-xl whitespace-nowrap cursor-pointer select-none hidden xl:inline-flex strict-hide-mobile shadow-[0_6px_20px_rgba(245,158,11,0.28)]"
+                className="btn-primary text-xs sm:text-sm py-2.5 px-5 rounded-xl whitespace-nowrap cursor-pointer select-none hidden xl:inline-flex strict-hide-mobile shadow-[0_6px_20px_rgba(229,142,38,0.25)]"
               >
                 Get in touch
               </a>
@@ -200,12 +200,12 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="lg:hidden flex flex-col items-center justify-center w-10 h-10 rounded-xl border border-[#1B2D54] bg-[#0B152B]/95 hover:bg-[#142342] transition-colors"
+                className="lg:hidden flex flex-col items-center justify-center w-10 h-10 rounded-xl border border-white/10 bg-[#1A1C21]/90 hover:bg-[#24272e] transition-colors"
                 aria-label="Toggle menu"
               >
-                <span className={`block w-5 h-[2px] bg-[#F8FAFC] rounded-full transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-[4px]' : ''}`} />
-                <span className={`block w-5 h-[2px] bg-[#F8FAFC] rounded-full my-[3px] transition-all duration-300 ${menuOpen ? 'opacity-0 scale-0' : ''}`} />
-                <span className={`block w-5 h-[2px] bg-[#F8FAFC] rounded-full transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-[4px]' : ''}`} />
+                <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-[4px]' : ''}`} />
+                <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full my-[3px] transition-all duration-300 ${menuOpen ? 'opacity-0 scale-0' : ''}`} />
+                <span className={`block w-5 h-[2px] bg-[#F0F1F3] rounded-full transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-[4px]' : ''}`} />
               </button>
             </div>
           </div>
@@ -214,7 +214,7 @@ export default function Navbar() {
           <div
             ref={progressBarRef}
             aria-hidden="true"
-            className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#FCD34D] via-[#F59E0B] to-[#38BDF8] pointer-events-none"
+            className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#ffcf70] via-[#E58E26] to-[#4cd7f6] pointer-events-none"
             style={{ transform: 'scaleX(0)', opacity: scrolled ? 0.9 : 0 }}
           />
         </div>
@@ -230,7 +230,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Panel */}
       <div
-        className={`fixed top-[4.75rem] right-4 z-40 w-72 rounded-2xl bg-[#0B152B]/98 border border-[#1B2D54] shadow-2xl transition-all duration-300 ease-out lg:hidden ${
+        className={`fixed top-[4.75rem] right-4 z-40 w-72 rounded-2xl bg-[#12151C]/98 border border-white/10 shadow-2xl transition-all duration-300 ease-out lg:hidden ${
           menuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'
         }`}
       >
@@ -242,7 +242,7 @@ export default function Navbar() {
                 to={link.to}
                 onClick={() => setMenuOpen(false)}
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-mono text-sm ${
-                  isPortfolio ? 'text-[#38BDF8] bg-[#142342]' : 'text-[#94A3B8] hover:text-[#FFFFFF] hover:bg-[#142342]/60'
+                  isPortfolio ? 'text-[#4cd7f6] bg-white/10' : 'text-[#9BA3B0] hover:text-[#F0F1F3] hover:bg-white/5'
                 }`}
               >
                 {link.label}
@@ -253,8 +253,8 @@ export default function Navbar() {
                 onClick={link.action}
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all font-mono text-sm cursor-pointer select-none ${
                   !isPortfolio && activeSection === link.id
-                    ? 'text-[#FCD34D] bg-[#142342]'
-                    : 'text-[#94A3B8] hover:text-[#FFFFFF] hover:bg-[#142342]/60'
+                    ? 'text-[#ffcf70] bg-white/10'
+                    : 'text-[#9BA3B0] hover:text-[#F0F1F3] hover:bg-white/5'
                 }`}
               >
                 {link.label}

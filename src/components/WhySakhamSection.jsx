@@ -10,13 +10,13 @@ const WhySakhamSection = () => {
       icon: 'verified_user',
       title: 'Milestone-based billing',
       description: 'You approve each phase before any payment is triggered. No surprise invoices.',
-      accent: '#F59E0B',
+      accent: '#E58E26',
     },
     {
       icon: 'lock_open_right',
       title: '100% code ownership',
       description: 'Full repository, design files, and deployment access transferred to you on day one.',
-      accent: '#38BDF8',
+      accent: '#4cd7f6',
     },
     {
       icon: 'health_and_safety',
@@ -29,7 +29,7 @@ const WhySakhamSection = () => {
   const milestoneLabels = ['Scope Lock', 'Staging Tested', 'Final Release'];
 
   return (
-    <section className="w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto bg-[#050A18] border-b border-white/[0.06]">
+    <section className="w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto bg-[#121316] border-b border-white/[0.06]">
       <div className="flex flex-col gap-3 text-left max-w-2xl mb-14 animate-on-scroll">
         <span className="pill-eyebrow self-start">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -38,7 +38,7 @@ const WhySakhamSection = () => {
         <h2 className="text-4xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC]">
           Built-in guarantees
         </h2>
-        <p className="text-lg text-[#94A3B8] max-w-2xl mt-2">
+        <p className="text-lg text-[#8A919E] max-w-2xl mt-2">
           We strip away the risk of working with external partners by embedding trust and accountability into our core offering.
         </p>
       </div>
@@ -86,7 +86,7 @@ const WhySakhamSection = () => {
                   <span
                     className="text-[10px] font-mono uppercase tracking-widest border rounded-full px-2.5 py-1 transition-colors"
                     style={{
-                      color: isInspected ? item.accent : '#94A3B8',
+                      color: isInspected ? item.accent : '#8A919E',
                       borderColor: isInspected ? `${item.accent}55` : 'rgba(255,255,255,0.1)',
                     }}
                   >
@@ -98,7 +98,7 @@ const WhySakhamSection = () => {
                 <h3 className="relative text-lg font-['Bricolage_Grotesque',sans-serif] font-semibold text-[#F8FAFC] group-hover:text-white transition-colors">
                   {item.title}
                 </h3>
-                <p className="relative text-sm text-[#94A3B8] mt-3 leading-relaxed group-hover:text-[#94A3B8] transition-colors">
+                <p className="relative text-sm text-[#8A919E] mt-3 leading-relaxed group-hover:text-[#8A919E] transition-colors">
                   {item.description}
                 </p>
 
@@ -106,9 +106,9 @@ const WhySakhamSection = () => {
                 <div className="mt-6 pt-5 border-t border-white/[0.07]">
                   {idx === 0 && (
                     <div className="space-y-2 font-mono text-[10px]">
-                      <div className="flex items-center justify-between text-[#94A3B8]">
+                      <div className="flex items-center justify-between text-[#8A919E]">
                         <span>APPROVAL GATE</span>
-                        <span className="text-[#FCD34D]">{milestoneLabels[milestoneStage]}</span>
+                        <span className="text-[#ffcf70]">{milestoneLabels[milestoneStage]}</span>
                       </div>
                       <div className="grid grid-cols-3 gap-1.5">
                         {milestoneLabels.map((lbl, mIdx) => (
@@ -122,8 +122,8 @@ const WhySakhamSection = () => {
                             }}
                             className={`py-1 rounded border text-center transition-colors cursor-pointer ${
                               milestoneStage === mIdx
-                                ? 'bg-[#F59E0B]/20 border-[#F59E0B]/60 text-[#FCD34D]'
-                                : 'bg-white/[0.03] border-white/[0.06] text-[#94A3B8] hover:text-white'
+                                ? 'bg-[#E58E26]/20 border-[#E58E26]/60 text-[#ffcf70]'
+                                : 'bg-white/[0.03] border-white/[0.06] text-[#8A919E] hover:text-white'
                             }`}
                           >
                             M{mIdx + 1}
@@ -134,8 +134,8 @@ const WhySakhamSection = () => {
                   )}
 
                   {idx === 1 && (
-                    <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#070E20] border border-white/[0.08] font-mono text-[10px]">
-                      <span className="text-[#94A3B8]">REPO HOLDER</span>
+                    <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#0e1015] border border-white/[0.08] font-mono text-[10px]">
+                      <span className="text-[#8A919E]">REPO HOLDER</span>
                       <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
                         Your Business (100%)
                       </span>
@@ -144,12 +144,12 @@ const WhySakhamSection = () => {
 
                   {idx === 2 && (
                     <div className="space-y-1.5 font-mono text-[10px]">
-                      <div className="flex items-center justify-between text-[#94A3B8]">
+                      <div className="flex items-center justify-between text-[#8A919E]">
                         <span>POST-LAUNCH WINDOW</span>
                         <span className="text-emerald-400">Day 1 &rarr; Day 30 Active</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                        <div className="h-full w-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-[#F59E0B]" />
+                        <div className="h-full w-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-[#E58E26]" />
                       </div>
                     </div>
                   )}

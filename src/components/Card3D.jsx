@@ -7,7 +7,7 @@ export default function Card3D({
   glare = true,
   scale = 1.02,
   borderGlow = true,
-  glowColor = 'rgba(56,189,248,0.55)',
+  glowColor = 'rgba(229,142,38,0.6)',
   style = {},
 }) {
   const cardRef = useRef(null);
@@ -42,7 +42,7 @@ export default function Card3D({
 
       if (glareRef.current) {
         glareRef.current.style.opacity = glareOpacity;
-        glareRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.22) 0%, rgba(56,189,248,0.09) 36%, transparent 72%)`;
+        glareRef.current.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.22) 0%, rgba(229,142,38,0.08) 36%, transparent 72%)`;
       }
 
       if (borderRef.current) {

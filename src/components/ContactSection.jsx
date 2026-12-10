@@ -60,7 +60,7 @@ export default function ContactSection({ selectedScope }) {
   );
 
   return (
-    <section id="contact-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#050A18]">
+    <section id="contact-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 animate-on-scroll delay-100">
         
         {/* Left Side (5 cols) */}
@@ -72,16 +72,16 @@ export default function ContactSection({ selectedScope }) {
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
             Let's talk about your build.
           </h2>
-          <p className="text-base text-[#94A3B8] mt-4 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+          <p className="text-base text-[#9BA3B0] mt-4 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
             You communicate directly with Saksham — the senior engineer who will actually write the code. No middleman friction, no canned sales scripts.
           </p>
 
           <div className="mt-8 flex flex-col gap-3.5 font-mono text-xs">
             <a
               href="mailto:sujaldubey2636@gmail.com"
-              className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] hover:border-[#F59E0B] text-[#F8FAFC] transition-colors"
+              className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] hover:border-[#E58E26] text-[#F0F1F3] transition-colors"
             >
-              <span className="material-symbols-outlined text-[#F59E0B] text-[18px]">mail</span>
+              <span className="material-symbols-outlined text-[#E58E26] text-[18px]">mail</span>
               <span>sujaldubey2636@gmail.com</span>
             </a>
 
@@ -89,17 +89,17 @@ export default function ContactSection({ selectedScope }) {
               href={`https://wa.me/919867781756?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] hover:border-emerald-400 text-[#F8FAFC] transition-colors"
+              className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] hover:border-emerald-400 text-[#F0F1F3] transition-colors"
             >
               <span className="material-symbols-outlined text-emerald-400 text-[18px]">chat</span>
               <div className="flex flex-col">
                 <span className="font-semibold">Direct WhatsApp</span>
-                <span className="text-[10px] text-[#94A3B8]">Usually replies within 15-30 minutes</span>
+                <span className="text-[10px] text-[#8A919E]">Usually replies within 15-30 minutes</span>
               </div>
             </a>
 
-            <div className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] text-[#94A3B8]">
-              <span className="material-symbols-outlined text-[18px] text-[#38BDF8]">verified</span>
+            <div className="flex items-center gap-3 p-3.5 rounded-xl spatial-card border border-white/[0.08] text-[#9BA3B0]">
+              <span className="material-symbols-outlined text-[18px] text-[#4cd7f6]">verified</span>
               <span>100% Confidential &bull; Zero spam guarantee</span>
             </div>
           </div>
@@ -114,11 +114,11 @@ export default function ContactSection({ selectedScope }) {
             {status === 'success' ? (
               <div className="text-center py-12 flex flex-col items-center gap-3 font-mono">
                 <span className="material-symbols-outlined text-5xl text-emerald-400">check_circle</span>
-                <h3 className="text-xl font-bold text-[#F8FAFC]">Message sent directly to Saksham</h3>
-                <p className="text-[#94A3B8] text-xs max-w-md">
+                <h3 className="text-xl font-bold text-[#F0F1F3]">Message sent directly to Saksham</h3>
+                <p className="text-[#8A919E] text-xs max-w-md">
                   Thank you! I review new project inquiries within 2 hours during active business hours.
                 </p>
-                <div className="mt-4 pt-4 border-t border-[#1B2D54] w-full flex justify-center">
+                <div className="mt-4 pt-4 border-t border-[#2A2D35] w-full flex justify-center">
                   <a
                     href={`https://wa.me/919867781756?text=${whatsappMessage}`}
                     target="_blank"
@@ -132,8 +132,8 @@ export default function ContactSection({ selectedScope }) {
             ) : status === 'error' ? (
               <div className="text-center py-12 flex flex-col items-center gap-3 font-mono">
                 <span className="material-symbols-outlined text-5xl text-rose-400">error</span>
-                <h3 className="text-xl font-bold text-[#F8FAFC]">Submission could not be completed</h3>
-                <p className="text-[#94A3B8] text-xs max-w-md">
+                <h3 className="text-xl font-bold text-[#F0F1F3]">Submission could not be completed</h3>
+                <p className="text-[#8A919E] text-xs max-w-md">
                   Please reach out directly on WhatsApp or Email for an instant reply:
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3 justify-center">
@@ -158,8 +158,8 @@ export default function ContactSection({ selectedScope }) {
               <div className="flex flex-col gap-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 animate-on-scroll delay-100">
                   <div>
-                    <label htmlFor="contact-name" className="text-xs font-mono text-[#F8FAFC] mb-1.5 block">
-                      Your Name <span className="text-[#F59E0B]">*</span>
+                    <label htmlFor="contact-name" className="text-xs font-mono text-[#F0F1F3] mb-1.5 block">
+                      Your Name <span className="text-[#E58E26]">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -168,13 +168,13 @@ export default function ContactSection({ selectedScope }) {
                       placeholder="e.g. Alex Morgan"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full rounded bg-[#0B152B] border border-[#1B2D54] p-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#F59E0B] font-mono transition"
+                      className="w-full rounded bg-[#141619] border border-[#2A2D35] p-2.5 text-sm text-[#F0F1F3] placeholder:text-[#6b7280] focus:outline-none focus:border-[#E58E26] font-mono transition"
                     />
                   </div>
                   
                   <div>
-                    <label htmlFor="contact-email" className="text-xs font-mono text-[#F8FAFC] mb-1.5 block">
-                      Work Email <span className="text-[#F59E0B]">*</span>
+                    <label htmlFor="contact-email" className="text-xs font-mono text-[#F0F1F3] mb-1.5 block">
+                      Work Email <span className="text-[#E58E26]">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -183,20 +183,20 @@ export default function ContactSection({ selectedScope }) {
                       placeholder="alex@company.com"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full rounded bg-[#0B152B] border border-[#1B2D54] p-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#F59E0B] font-mono transition"
+                      className="w-full rounded bg-[#141619] border border-[#2A2D35] p-2.5 text-sm text-[#F0F1F3] placeholder:text-[#6b7280] focus:outline-none focus:border-[#E58E26] font-mono transition"
                     />
                   </div>
                 </div>
                 
                 <div>
-                  <label htmlFor="contact-service" className="text-xs font-mono text-[#F8FAFC] mb-1.5 block">
+                  <label htmlFor="contact-service" className="text-xs font-mono text-[#F0F1F3] mb-1.5 block">
                     What are we building?
                   </label>
                   <select
                     id="contact-service"
                     value={form.service}
                     onChange={(e) => setForm({ ...form, service: e.target.value })}
-                    className="w-full rounded bg-[#0B152B] border border-[#1B2D54] p-2.5 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#F59E0B] font-mono transition"
+                    className="w-full rounded bg-[#141619] border border-[#2A2D35] p-2.5 text-sm text-[#F0F1F3] focus:outline-none focus:border-[#E58E26] font-mono transition"
                   >
                     <option>High-Converting Website Development</option>
                     <option>Custom Web Application & Portal</option>
@@ -207,9 +207,9 @@ export default function ContactSection({ selectedScope }) {
                 </div>
                 
                 <div>
-                  <label htmlFor="contact-notes" className="text-xs font-mono text-[#F8FAFC] mb-1.5 flex justify-between">
+                  <label htmlFor="contact-notes" className="text-xs font-mono text-[#F0F1F3] mb-1.5 flex justify-between">
                     <span>Project Context / Existing Bottlenecks</span>
-                    <span className="text-[#64748B] font-normal">Optional</span>
+                    <span className="text-[#6b7280] font-normal">Optional</span>
                   </label>
                   <textarea
                     id="contact-notes"
@@ -217,7 +217,7 @@ export default function ContactSection({ selectedScope }) {
                     placeholder="Briefly tell me about your project, timeline targets, or link to your current site..."
                     value={form.notes}
                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                    className="w-full rounded bg-[#0B152B] border border-[#1B2D54] p-2.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#F59E0B] font-mono transition resize-none"
+                    className="w-full rounded bg-[#141619] border border-[#2A2D35] p-2.5 text-sm text-[#F0F1F3] placeholder:text-[#6b7280] focus:outline-none focus:border-[#E58E26] font-mono transition resize-none"
                   />
                 </div>
                 
@@ -241,7 +241,7 @@ export default function ContactSection({ selectedScope }) {
                   </a>
                 </div>
 
-                <div className="pt-3 mt-1 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-mono text-[#94A3B8]">
+                <div className="pt-3 mt-1 border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-mono text-[#8A919E]">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-[14px] text-emerald-400">lock</span>
                     <span>NDA-Ready Confidentiality</span>
