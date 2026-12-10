@@ -55,7 +55,7 @@ export default function BeforeAfterSection() {
   const legacyDone = elapsedMs >= 3800;
 
   return (
-    <section className="w-full px-6 sm:px-10 lg:px-16 py-20 lg:py-28 bg-[#121316] border-b border-white/[0.06]">
+    <section className="w-full px-6 sm:px-10 lg:px-16 py-20 lg:py-28 bg-[#070E0D] border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto flex flex-col gap-10">
         {/* Header + Interactive Speed Test & Mode Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -64,10 +64,10 @@ export default function BeforeAfterSection() {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               Proof of Performance
             </span>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F5F6F2] font-['Bricolage_Grotesque',sans-serif]">
               Legacy agency bloat vs. SAKSHAM clean code.
             </h2>
-            <p className="text-base text-[#9BA3B0] font-['IBM_Plex_Sans',sans-serif]">
+            <p className="text-base text-[#9CA8A3] font-['IBM_Plex_Sans',sans-serif]">
               See why speed isn't a vanity metric — test the real-time load difference visitors experience on mobile.
             </p>
           </div>
@@ -79,8 +79,8 @@ export default function BeforeAfterSection() {
                 onClick={() => setViewMode('wipe')}
                 className={`px-3 py-2 rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'wipe'
-                    ? 'bg-[#E58E26] text-[#121316] font-semibold'
-                    : 'text-[#9BA3B0] hover:text-white'
+                    ? 'bg-[#D4A853] text-[#070E0D] font-semibold'
+                    : 'text-[#9CA8A3] hover:text-white'
                 }`}
               >
                 Wipe Compare
@@ -91,7 +91,7 @@ export default function BeforeAfterSection() {
                 className={`px-3 py-2 rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'race'
                     ? 'bg-white/15 text-white font-semibold'
-                    : 'text-[#9BA3B0] hover:text-white'
+                    : 'text-[#9CA8A3] hover:text-white'
                 }`}
               >
                 Side-by-Side
@@ -101,7 +101,7 @@ export default function BeforeAfterSection() {
             <button
               type="button"
               onClick={runSimulation}
-              className="btn-primary rounded-xl text-xs px-5 py-3 shrink-0 flex items-center gap-2 cursor-pointer shadow-[0_8px_24px_rgba(229,142,38,0.25)]"
+              className="btn-primary rounded-xl text-xs px-5 py-3 shrink-0 flex items-center gap-2 cursor-pointer shadow-[0_8px_24px_rgba(212,168,83,0.25)]"
             >
               <span className="material-symbols-outlined text-[18px]">
                 {isSimulating ? 'hourglass_top' : 'play_arrow'}
@@ -122,14 +122,14 @@ export default function BeforeAfterSection() {
             glare={true}
             scale={1.01}
             borderGlow={true}
-            glowColor="rgba(229,142,38,0.45)"
+            glowColor="rgba(212,168,83,0.45)"
             className="rounded-xl"
           >
             {viewMode === 'wipe' ? (
-              <div className="w-full rounded-xl bg-[#1A1C21] border border-[#2A2D35] overflow-hidden shadow-2xl">
+              <div className="w-full rounded-xl bg-[#0D1917] border border-[#1B332D] overflow-hidden shadow-2xl">
                 {/* Quick Scrubber Preset Bar */}
-                <div className="px-5 py-3 bg-[#15171d] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-                  <span className="text-[#9BA3B0]">
+                <div className="px-5 py-3 bg-[#0A1614] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                  <span className="text-[#9CA8A3]">
                     Drag the gold divider horizontally to inspect both architectures
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -139,7 +139,7 @@ export default function BeforeAfterSection() {
                       className={`px-2 py-0.5 rounded border cursor-pointer transition-colors ${
                         splitPct > 70
                           ? 'bg-rose-950/60 border-rose-500/50 text-rose-300'
-                          : 'bg-white/[0.03] border-white/10 text-[#8A919E] hover:text-white'
+                          : 'bg-white/[0.03] border-white/10 text-[#9CA8A3] hover:text-white'
                       }`}
                     >
                       Legacy Stack
@@ -150,7 +150,7 @@ export default function BeforeAfterSection() {
                       className={`px-2 py-0.5 rounded border cursor-pointer transition-colors ${
                         splitPct >= 40 && splitPct <= 60
                           ? 'bg-white/15 border-white/30 text-white'
-                          : 'bg-white/[0.03] border-white/10 text-[#8A919E] hover:text-white'
+                          : 'bg-white/[0.03] border-white/10 text-[#9CA8A3] hover:text-white'
                       }`}
                     >
                       50 / 50
@@ -161,7 +161,7 @@ export default function BeforeAfterSection() {
                       className={`px-2 py-0.5 rounded border cursor-pointer transition-colors ${
                         splitPct < 30
                           ? 'bg-emerald-500/15 border-emerald-500/45 text-emerald-300'
-                          : 'bg-white/[0.03] border-white/10 text-[#8A919E] hover:text-white'
+                          : 'bg-white/[0.03] border-white/10 text-[#9CA8A3] hover:text-white'
                       }`}
                     >
                       SAKSHAM Clean
@@ -201,16 +201,16 @@ export default function BeforeAfterSection() {
 
                     <div className="my-auto py-6 font-mono">
                       <div className="text-5xl sm:text-6xl font-bold text-rose-400">3.8s</div>
-                      <div className="text-sm text-[#9BA3B0] mt-1">Severe mobile visitor drop-off</div>
+                      <div className="text-sm text-[#9CA8A3] mt-1">Severe mobile visitor drop-off</div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 mt-8 pt-6 border-t border-rose-950/60">
                         <div>
                           <div className="text-xl font-bold text-rose-400">41/100</div>
-                          <div className="text-[11px] text-[#8A919E]">PageSpeed Score</div>
+                          <div className="text-[11px] text-[#9CA8A3]">PageSpeed Score</div>
                         </div>
                         <div>
                           <div className="text-xl font-bold text-rose-300">2.8 MB</div>
-                          <div className="text-[11px] text-[#8A919E]">45+ Plugins &amp; Trackers</div>
+                          <div className="text-[11px] text-[#9CA8A3]">45+ Plugins &amp; Trackers</div>
                         </div>
                         <div className="col-span-2 sm:col-span-1 flex items-center text-xs text-rose-400">
                           &#10007; Code locked behind retainer
@@ -218,28 +218,28 @@ export default function BeforeAfterSection() {
                       </div>
                     </div>
 
-                    <div className="text-[11px] font-mono text-[#8A919E]">
+                    <div className="text-[11px] font-mono text-[#9CA8A3]">
                       Heavy Page Builders &bull; Uncached DB Queries &bull; Fragile Plugins
                     </div>
                   </div>
 
                   {/* Top Revealed Layer: SAKSHAM Clean Architecture */}
                   <div
-                    className="absolute inset-0 bg-[#14171f] p-7 sm:p-12 flex flex-col justify-between"
+                    className="absolute inset-0 bg-[#0A1614] p-7 sm:p-12 flex flex-col justify-between"
                     style={{ clipPath: `inset(0 0 0 ${splitPct}%)` }}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-mono text-emerald-400 font-semibold">
                         &#10003; Interactive at 0.4s
                       </span>
-                      <span className="px-3 py-1 rounded bg-[#E58E26]/15 text-[#ffcf70] border border-[#E58E26]/40 text-xs font-mono font-medium">
+                      <span className="px-3 py-1 rounded bg-[#D4A853]/15 text-[#EBD29B] border border-[#D4A853]/40 text-xs font-mono font-medium">
                         SAKSHAM Clean Architecture
                       </span>
                     </div>
 
                     <div className="my-auto py-6 font-mono text-right">
                       <div className="text-5xl sm:text-6xl font-bold text-emerald-400">0.4s</div>
-                      <div className="text-sm text-[#cbd5e1] mt-1">Sub-second First Contentful Paint</div>
+                      <div className="text-sm text-[#D1DBD6] mt-1">Sub-second First Contentful Paint</div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 mt-8 pt-6 border-t border-white/10 text-right">
                         <div className="col-span-2 sm:col-span-1 flex items-center justify-end text-xs text-emerald-400">
@@ -247,16 +247,16 @@ export default function BeforeAfterSection() {
                         </div>
                         <div>
                           <div className="text-xl font-bold text-emerald-400">99/100</div>
-                          <div className="text-[11px] text-[#8A919E]">PageSpeed Score</div>
+                          <div className="text-[11px] text-[#9CA8A3]">PageSpeed Score</div>
                         </div>
                         <div>
-                          <div className="text-xl font-bold text-[#F0F1F3]">28 kB</div>
-                          <div className="text-[11px] text-[#8A919E]">Clean Gzipped Core</div>
+                          <div className="text-xl font-bold text-[#F5F6F2]">28 kB</div>
+                          <div className="text-[11px] text-[#9CA8A3]">Clean Gzipped Core</div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-right text-[11px] font-mono text-[#9BA3B0]">
+                    <div className="text-right text-[11px] font-mono text-[#9CA8A3]">
                       React &bull; Three.js / Next.js &bull; Tailwind v4 &bull; Webhooks
                     </div>
                   </div>
@@ -264,20 +264,20 @@ export default function BeforeAfterSection() {
                   {/* Interactive Champagne Divider Handle */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[#E58E26] shadow-[0_0_16px_rgba(229,142,38,0.85)] z-20"
+                    className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[#D4A853] shadow-[0_0_16px_rgba(212,168,83,0.85)] z-20"
                     style={{ left: `${splitPct}%` }}
                   >
-                    <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#E58E26] text-[#121316] shadow-xl border-2 border-[#121316] flex items-center justify-center font-mono text-xs font-bold">
+                    <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#D4A853] text-[#070E0D] shadow-xl border-2 border-[#070E0D] flex items-center justify-center font-mono text-xs font-bold">
                       &harr;
                     </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="w-full rounded-xl bg-[#1A1C21] border border-[#2A2D35] overflow-hidden shadow-2xl">
+              <div className="w-full rounded-xl bg-[#0D1917] border border-[#1B332D] overflow-hidden shadow-2xl">
                 <div className="grid grid-cols-1 md:grid-cols-2 min-h-[390px]">
                   {/* Left Side: Bloated Build */}
-                  <div className="bg-[#1c1416] p-6 sm:p-10 flex flex-col justify-between md:border-r border-b md:border-b-0 border-[#E58E26]/60">
+                  <div className="bg-[#1c1416] p-6 sm:p-10 flex flex-col justify-between md:border-r border-b md:border-b-0 border-[#D4A853]/60">
                     <div className="flex items-center justify-between gap-2">
                       <span className="px-3 py-1 rounded bg-rose-950/50 text-rose-300 border border-rose-800/40 text-xs font-mono font-medium">
                         Typical Agency / WordPress Stack
@@ -288,7 +288,7 @@ export default function BeforeAfterSection() {
                     </div>
 
                     <div className="mt-6">
-                      <div className="flex justify-between text-[11px] font-mono text-[#8A919E] mb-1.5">
+                      <div className="flex justify-between text-[11px] font-mono text-[#9CA8A3] mb-1.5">
                         <span>Render Progress</span>
                         <span className="text-rose-400">{legacyPct}%</span>
                       </div>
@@ -303,16 +303,16 @@ export default function BeforeAfterSection() {
                     <div className="max-w-md text-left space-y-4 font-mono mt-6">
                       <div>
                         <div className="text-4xl sm:text-5xl font-bold text-rose-400">3.8s</div>
-                        <div className="text-xs text-[#8A919E] mt-0.5">Severe mobile visitor drop-off</div>
+                        <div className="text-xs text-[#9CA8A3] mt-0.5">Severe mobile visitor drop-off</div>
                       </div>
                       <div className="grid grid-cols-2 gap-4 pt-4 border-t border-rose-950/60">
                         <div>
                           <div className="text-lg font-bold text-rose-400">41/100</div>
-                          <div className="text-[11px] text-[#8A919E]">PageSpeed Score</div>
+                          <div className="text-[11px] text-[#9CA8A3]">PageSpeed Score</div>
                         </div>
                         <div>
                           <div className="text-lg font-bold text-rose-300">2.8 MB</div>
-                          <div className="text-[11px] text-[#8A919E]">45+ Plugins &amp; Trackers</div>
+                          <div className="text-[11px] text-[#9CA8A3]">45+ Plugins &amp; Trackers</div>
                         </div>
                       </div>
                       <div className="text-xs text-rose-400 pt-2 flex items-center gap-1.5">
@@ -320,34 +320,34 @@ export default function BeforeAfterSection() {
                       </div>
                     </div>
 
-                    <div className="text-left text-[11px] font-mono text-[#8A919E] mt-6">
+                    <div className="text-left text-[11px] font-mono text-[#9CA8A3] mt-6">
                       Heavy Page Builders &bull; Uncached DB Queries &bull; Fragile Plugins
                     </div>
                   </div>
 
                   {/* Right Side: SAKSHAM Clean Build */}
-                  <div className="bg-[#16181D] p-6 sm:p-10 flex flex-col justify-between">
+                  <div className="bg-[#0D1917] p-6 sm:p-10 flex flex-col justify-between">
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`text-[11px] font-mono ${
-                          sakshamDone ? 'text-emerald-400 font-semibold' : 'text-[#E58E26]'
+                          sakshamDone ? 'text-emerald-400 font-semibold' : 'text-[#D4A853]'
                         }`}
                       >
                         {sakshamDone ? '✓ Interactive at 0.4s' : `${(elapsedMs / 1000).toFixed(2)}s...`}
                       </span>
-                      <span className="px-3 py-1 rounded bg-[#E58E26]/15 text-[#ffcf70] border border-[#E58E26]/40 text-xs font-mono font-medium">
+                      <span className="px-3 py-1 rounded bg-[#D4A853]/15 text-[#EBD29B] border border-[#D4A853]/40 text-xs font-mono font-medium">
                         SAKSHAM Clean Architecture
                       </span>
                     </div>
 
                     <div className="mt-6">
-                      <div className="flex justify-between text-[11px] font-mono text-[#8A919E] mb-1.5">
+                      <div className="flex justify-between text-[11px] font-mono text-[#9CA8A3] mb-1.5">
                         <span>Render Progress</span>
                         <span className="text-emerald-400">{sakshamPct}%</span>
                       </div>
-                      <div className="h-2 rounded-full bg-[#2A2D35] overflow-hidden">
+                      <div className="h-2 rounded-full bg-[#1B332D] overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-[#E58E26] to-emerald-400 transition-[width] duration-75"
+                          className="h-full bg-gradient-to-r from-[#D4A853] to-emerald-400 transition-[width] duration-75"
                           style={{ width: `${sakshamPct}%` }}
                         />
                       </div>
@@ -356,16 +356,16 @@ export default function BeforeAfterSection() {
                     <div className="max-w-md md:ml-auto text-left md:text-right space-y-4 font-mono mt-6">
                       <div>
                         <div className="text-4xl sm:text-5xl font-bold text-emerald-400">0.4s</div>
-                        <div className="text-xs text-[#8A919E] mt-0.5">Sub-second First Contentful Paint</div>
+                        <div className="text-xs text-[#9CA8A3] mt-0.5">Sub-second First Contentful Paint</div>
                       </div>
-                      <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#2A2D35]">
+                      <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#1B332D]">
                         <div>
                           <div className="text-lg font-bold text-emerald-400">99/100</div>
-                          <div className="text-[11px] text-[#8A919E]">PageSpeed Score</div>
+                          <div className="text-[11px] text-[#9CA8A3]">PageSpeed Score</div>
                         </div>
                         <div>
-                          <div className="text-lg font-bold text-[#F0F1F3]">28 kB</div>
-                          <div className="text-[11px] text-[#8A919E]">Clean Gzipped Core</div>
+                          <div className="text-lg font-bold text-[#F5F6F2]">28 kB</div>
+                          <div className="text-[11px] text-[#9CA8A3]">Clean Gzipped Core</div>
                         </div>
                       </div>
                       <div className="text-xs text-emerald-400 pt-2 flex items-center justify-start md:justify-end gap-1.5">
@@ -373,7 +373,7 @@ export default function BeforeAfterSection() {
                       </div>
                     </div>
 
-                    <div className="text-left md:text-right text-[11px] font-mono text-[#8A919E] mt-6">
+                    <div className="text-left md:text-right text-[11px] font-mono text-[#9CA8A3] mt-6">
                       React &bull; Three.js / Next.js &bull; Tailwind v4 &bull; Webhooks
                     </div>
                   </div>

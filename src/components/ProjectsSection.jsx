@@ -98,7 +98,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="work-section"
-      className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-white/[0.06]"
+      className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#070E0D] border-b border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto">
         <header className="mb-14 md:mb-16 animate-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -107,10 +107,10 @@ export default function ProjectsSection() {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               Recent Ships &amp; Capabilities
             </span>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F8FAFC] font-['Bricolage_Grotesque',sans-serif]">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[#F5F6F2] font-['Bricolage_Grotesque',sans-serif]">
               Real systems in production.
             </h2>
-            <p className="text-base text-[#9BA3B0] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
+            <p className="text-base text-[#9CA8A3] max-w-2xl mt-3 font-['IBM_Plex_Sans',sans-serif]">
               Switch between visual previews and live system architecture, inspect any case study, or open verified client launches directly.
             </p>
           </div>
@@ -136,19 +136,19 @@ export default function ProjectsSection() {
                     glare={true}
                     scale={1.015}
                     borderGlow={true}
-                    glowColor={project.isLiveVerified ? 'rgba(16,185,129,0.55)' : 'rgba(229,142,38,0.55)'}
+                    glowColor={project.isLiveVerified ? 'rgba(16,185,129,0.55)' : 'rgba(212,168,83,0.55)'}
                     className="rounded-2xl"
                   >
-                    <div className="w-full rounded-2xl glass-3d-panel border border-white/10 overflow-hidden shadow-2xl group-hover:border-[#4cd7f6]/45 transition-colors preserve-3d">
+                    <div className="w-full rounded-2xl glass-3d-panel border border-white/10 overflow-hidden shadow-2xl group-hover:border-[#34D399]/45 transition-colors preserve-3d">
                       {/* Sleek Modern Stage Top Bar */}
-                      <div className="w-full h-10 bg-[#171A22]/90 flex items-center justify-between px-4 border-b border-white/[0.08] gap-2">
+                      <div className="w-full h-10 bg-[#081210]/90 flex items-center justify-between px-4 border-b border-white/[0.08] gap-2">
                         <div className="flex items-center gap-2 min-w-0">
                           <span
                             className={`w-2 h-2 rounded-full shrink-0 ${
-                              project.isLiveVerified ? 'bg-emerald-400 shadow-[0_0_8px_#10b981]' : 'bg-[#E58E26]'
+                              project.isLiveVerified ? 'bg-emerald-400 shadow-[0_0_8px_#10b981]' : 'bg-[#D4A853]'
                             }`}
                           />
-                          <span className="text-[11px] font-mono text-[#9BA3B0] truncate">
+                          <span className="text-[11px] font-mono text-[#9CA8A3] truncate">
                             {project.domainLabel}
                           </span>
                         </div>
@@ -159,8 +159,8 @@ export default function ProjectsSection() {
                             onClick={() => toggleCardMode(project.title, 'preview')}
                             className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                               mode === 'preview'
-                                ? 'bg-[#E58E26] text-[#121316] font-semibold'
-                                : 'text-[#8A919E] hover:text-[#F0F1F3]'
+                                ? 'bg-[#D4A853] text-[#070E0D] font-semibold'
+                                : 'text-[#9CA8A3] hover:text-[#F5F6F2]'
                             }`}
                           >
                             Preview
@@ -170,8 +170,8 @@ export default function ProjectsSection() {
                             onClick={() => toggleCardMode(project.title, 'specs')}
                             className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                               mode === 'specs'
-                                ? 'bg-[#4cd7f6] text-[#121316] font-semibold'
-                                : 'text-[#8A919E] hover:text-[#F0F1F3]'
+                                ? 'bg-[#34D399] text-[#070E0D] font-semibold'
+                                : 'text-[#9CA8A3] hover:text-[#F5F6F2]'
                             }`}
                           >
                             Architecture
@@ -182,7 +182,7 @@ export default function ProjectsSection() {
                       {mode === 'preview' ? (
                         <div
                           onClick={() => setActiveProject(project)}
-                          className="relative aspect-video overflow-hidden bg-[#121316] cursor-pointer preserve-3d"
+                          className="relative aspect-video overflow-hidden bg-[#070E0D] cursor-pointer preserve-3d"
                         >
                           <img
                             src={project.imageSrc}
@@ -190,7 +190,7 @@ export default function ProjectsSection() {
                             className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-700"
                             loading="lazy"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d12]/80 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-500" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#081210]/80 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-500" />
 
                           {/* Subtle Glass Reflection Sheen on Hover */}
                           <div
@@ -212,28 +212,28 @@ export default function ProjectsSection() {
                               className="w-full h-full object-cover object-top"
                               loading="lazy"
                             />
-                            <div className="absolute inset-x-0 bottom-0 py-0.5 bg-[#0b0d12]/90 text-center text-[8px] font-mono text-[#ffcf70]">
+                            <div className="absolute inset-x-0 bottom-0 py-0.5 bg-[#081210]/90 text-center text-[8px] font-mono text-[#EBD29B]">
                               LIVE MOBILE
                             </div>
                           </div>
 
                           {/* Floating 3D Metric HUD Badge */}
                           <div
-                            className="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#0d1017]/90 border border-white/15 text-[10px] font-mono text-[#F0F1F3] backdrop-blur-md shadow-xl flex items-center gap-1.5"
+                            className="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg bg-[#0d1017]/90 border border-white/15 text-[10px] font-mono text-[#F5F6F2] backdrop-blur-md shadow-xl flex items-center gap-1.5"
                             style={{ transform: 'translateZ(26px)' }}
                           >
                             <span
                               className={`w-1.5 h-1.5 rounded-full ${
-                                project.isLiveVerified ? 'bg-emerald-400 animate-pulse' : 'bg-[#ffcf70]'
+                                project.isLiveVerified ? 'bg-emerald-400 animate-pulse' : 'bg-[#EBD29B]'
                               }`}
                             />
                             <span>{project.metric.label}</span>
                           </div>
                         </div>
                       ) : (
-                        <div className="aspect-video p-5 sm:p-7 bg-[#14161B] flex flex-col justify-between animate-fade-in preserve-3d">
+                        <div className="aspect-video p-5 sm:p-7 bg-[#0D1917] flex flex-col justify-between animate-fade-in preserve-3d">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-mono text-[#ffcf70] uppercase tracking-wider">
+                            <span className="text-[11px] font-mono text-[#EBD29B] uppercase tracking-wider">
                               EXECUTIVE SYSTEM ARCHITECTURE
                             </span>
                             <span className="text-[10px] font-mono text-emerald-400">
@@ -245,30 +245,30 @@ export default function ProjectsSection() {
                             {project.architectureHighlights.map((item, hIdx) => (
                               <div
                                 key={item.label}
-                                className="relative p-3.5 rounded-xl bg-[#1A1C21]/95 border border-white/10 flex flex-col justify-between gap-1.5 shadow-xl overflow-hidden"
+                                className="relative p-3.5 rounded-xl bg-[#0D1917]/95 border border-white/10 flex flex-col justify-between gap-1.5 shadow-xl overflow-hidden"
                                 style={{ transform: `translateZ(${(hIdx + 1) * 10}px)` }}
                               >
                                 <div className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] overflow-hidden opacity-75">
                                   <div
-                                    className="w-10 h-full bg-gradient-to-r from-transparent via-[#4cd7f6] to-transparent animate-packet-travel"
+                                    className="w-10 h-full bg-gradient-to-r from-transparent via-[#34D399] to-transparent animate-packet-travel"
                                     style={{ animationDelay: `${hIdx * 0.6}s` }}
                                   />
                                 </div>
-                                <span className="text-[10px] font-mono text-[#E58E26] uppercase tracking-wider">
+                                <span className="text-[10px] font-mono text-[#D4A853] uppercase tracking-wider">
                                   0{hIdx + 1} // {item.label}
                                 </span>
-                                <span className="text-xs text-[#F0F1F3] font-['IBM_Plex_Sans',sans-serif] leading-snug">
+                                <span className="text-xs text-[#F5F6F2] font-['IBM_Plex_Sans',sans-serif] leading-snug">
                                   {item.value}
                                 </span>
                               </div>
                             ))}
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#2A2D35]/70">
+                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#1B332D]/70">
                             {project.caseStudy.stack.map((tech) => (
                               <span
                                 key={tech}
-                                className="px-2 py-0.5 rounded bg-[#1A1C21] border border-[#2A2D35] text-[10px] font-mono text-[#9BA3B0]"
+                                className="px-2 py-0.5 rounded bg-[#0D1917] border border-[#1B332D] text-[10px] font-mono text-[#9CA8A3]"
                               >
                                 {tech}
                               </span>
@@ -283,25 +283,25 @@ export default function ProjectsSection() {
                 {/* Project Narrative & Actions */}
                 <div className="w-full lg:w-2/5 flex flex-col items-start font-['IBM_Plex_Sans',sans-serif]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-mono text-[#4cd7f6] bg-[#276375]/20 px-2.5 py-1 rounded border border-[#276375]/40 uppercase tracking-wide">
+                    <span className="text-xs font-mono text-[#34D399] bg-[#134E3F]/20 px-2.5 py-1 rounded border border-[#134E3F]/40 uppercase tracking-wide">
                       {project.category}
                     </span>
                     <span
                       className={`text-[10px] font-mono px-2 py-1 rounded border uppercase tracking-wider ${
                         project.isLiveVerified
                           ? 'text-emerald-300 bg-emerald-950/60 border-emerald-500/40'
-                          : 'text-[#8A919E] bg-[#1A1C21] border-[#2A2D35]'
+                          : 'text-[#9CA8A3] bg-[#0D1917] border-[#1B332D]'
                       }`}
                     >
                       {project.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#F0F1F3] mt-3 font-['Bricolage_Grotesque',sans-serif]">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-[#F5F6F2] mt-3 font-['Bricolage_Grotesque',sans-serif]">
                     {project.title}
                   </h3>
 
-                  <p className="text-sm text-[#8A919E] mt-3 leading-relaxed">
+                  <p className="text-sm text-[#9CA8A3] mt-3 leading-relaxed">
                     {project.description}
                   </p>
 
@@ -316,7 +316,7 @@ export default function ProjectsSection() {
                     <button
                       type="button"
                       onClick={() => setActiveProject(project)}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[#E58E26] hover:text-[#d07e1e] font-semibold tracking-tight border-b border-[#E58E26]/40 pb-0.5 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D4A853] hover:text-[#C19440] font-semibold tracking-tight border-b border-[#D4A853]/40 pb-0.5 cursor-pointer"
                     >
                       <span>Inspect Full Case Study &rarr;</span>
                     </button>
@@ -325,7 +325,7 @@ export default function ProjectsSection() {
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#4cd7f6]/10 border border-[#4cd7f6]/30 text-xs font-mono text-[#4cd7f6] hover:bg-[#4cd7f6]/20 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#34D399]/10 border border-[#34D399]/30 text-xs font-mono text-[#34D399] hover:bg-[#34D399]/20 transition-colors"
                       >
                         <span>Visit Live Site</span>
                         <span className="material-symbols-outlined text-[14px]">open_in_new</span>
@@ -352,54 +352,54 @@ export default function ProjectsSection() {
           onClick={() => setActiveProject(null)}
         >
           <div
-            className="w-full max-w-2xl bg-[#1A1C21] border border-[#2A2D35] rounded-xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-2xl bg-[#0D1917] border border-[#1B332D] rounded-xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveProject(null)}
-              className="absolute top-4 right-4 text-[#8A919E] hover:text-[#F0F1F3] p-1 rounded font-mono text-xs cursor-pointer"
+              className="absolute top-4 right-4 text-[#9CA8A3] hover:text-[#F5F6F2] p-1 rounded font-mono text-xs cursor-pointer"
             >
               &#10005; [close]
             </button>
 
             <div className="flex flex-col gap-1 pr-8">
-              <span className="text-xs font-mono text-[#E58E26]">{activeProject.badge}</span>
-              <h3 className="text-2xl font-bold text-[#F0F1F3] font-['Bricolage_Grotesque',sans-serif]">
+              <span className="text-xs font-mono text-[#D4A853]">{activeProject.badge}</span>
+              <h3 className="text-2xl font-bold text-[#F5F6F2] font-['Bricolage_Grotesque',sans-serif]">
                 {activeProject.title}
               </h3>
-              <span className="text-xs font-mono text-[#8A919E]">{activeProject.category}</span>
+              <span className="text-xs font-mono text-[#9CA8A3]">{activeProject.category}</span>
             </div>
 
             <div className="mt-6 space-y-6 font-['IBM_Plex_Sans',sans-serif] text-sm">
-              <div className="p-4 rounded bg-[#141619] border border-[#2A2D35]">
+              <div className="p-4 rounded bg-[#0D1917] border border-[#1B332D]">
                 <div className="text-xs font-mono text-rose-400 font-semibold mb-1">THE BOTTLENECK</div>
-                <p className="text-[#8A919E] leading-relaxed">
+                <p className="text-[#9CA8A3] leading-relaxed">
                   {activeProject.caseStudy.problem}
                 </p>
               </div>
 
-              <div className="p-4 rounded bg-[#141619] border border-[#2A2D35]">
-                <div className="text-xs font-mono text-[#4cd7f6] font-semibold mb-1">THE ENGINEERING SOLUTION</div>
-                <p className="text-[#8A919E] leading-relaxed">
+              <div className="p-4 rounded bg-[#0D1917] border border-[#1B332D]">
+                <div className="text-xs font-mono text-[#34D399] font-semibold mb-1">THE ENGINEERING SOLUTION</div>
+                <p className="text-[#9CA8A3] leading-relaxed">
                   {activeProject.caseStudy.solution}
                 </p>
               </div>
 
-              <div className="p-4 rounded bg-[#141619] border border-emerald-900/40">
+              <div className="p-4 rounded bg-[#0D1917] border border-emerald-900/40">
                 <div className="text-xs font-mono text-emerald-400 font-semibold mb-1">MEASURABLE OUTCOME</div>
-                <p className="text-[#F0F1F3] leading-relaxed font-medium">
+                <p className="text-[#F5F6F2] leading-relaxed font-medium">
                   {activeProject.caseStudy.outcome}
                 </p>
               </div>
 
               <div>
-                <div className="text-xs font-mono text-[#8A919E] mb-2">DEPLOYED STACK</div>
+                <div className="text-xs font-mono text-[#9CA8A3] mb-2">DEPLOYED STACK</div>
                 <div className="flex flex-wrap gap-2">
                   {activeProject.caseStudy.stack.map((item) => (
                     <span
                       key={item}
-                      className="px-2.5 py-1 rounded bg-[#141619] border border-[#2A2D35] text-xs font-mono text-[#F0F1F3]"
+                      className="px-2.5 py-1 rounded bg-[#0D1917] border border-[#1B332D] text-xs font-mono text-[#F5F6F2]"
                     >
                       {item}
                     </span>
@@ -407,7 +407,7 @@ export default function ProjectsSection() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#2A2D35] flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-4 border-t border-[#1B332D] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
@@ -434,7 +434,7 @@ export default function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => setActiveProject(null)}
-                  className="text-xs font-mono text-[#8A919E] hover:text-[#F0F1F3] cursor-pointer"
+                  className="text-xs font-mono text-[#9CA8A3] hover:text-[#F5F6F2] cursor-pointer"
                 >
                   Back to projects
                 </button>

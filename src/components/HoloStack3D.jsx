@@ -42,8 +42,8 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
       {/* Holo Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
-          <span className="text-[11px] font-mono text-[#8A919E] uppercase tracking-wider">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853]" />
+          <span className="text-[11px] font-mono text-[#9CA8A3] uppercase tracking-wider">
             System Architecture
           </span>
         </div>
@@ -54,8 +54,8 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
             onClick={() => setIsExploded((v) => !v)}
             className={`px-2 py-1 rounded-md border transition-colors cursor-pointer ${
               isExploded
-                ? 'bg-[#E58E26]/15 border-[#E58E26]/45 text-[#ffcf70]'
-                : 'bg-white/[0.04] border-white/10 text-[#9BA3B0] hover:text-white'
+                ? 'bg-[#D4A853]/15 border-[#D4A853]/45 text-[#EBD29B]'
+                : 'bg-white/[0.04] border-white/10 text-[#9CA8A3] hover:text-white'
             }`}
           >
             {isExploded ? 'Expanded Layers' : 'Compact Stack'}
@@ -63,7 +63,7 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
           <button
             type="button"
             onClick={resetOrbit}
-            className="px-2 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[#9BA3B0] hover:text-[#ffcf70] transition-colors cursor-pointer"
+            className="px-2 py-1 rounded-md bg-white/[0.04] border border-white/10 text-[#9CA8A3] hover:text-[#EBD29B] transition-colors cursor-pointer"
           >
             Reset Angle
           </button>
@@ -79,7 +79,7 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
         onTouchStart={handlePointerDown}
         onTouchMove={handlePointerMove}
         onTouchEnd={handlePointerUp}
-        className="relative rounded-2xl bg-[#0b0d12]/90 border border-white/[0.08] p-4 sm:p-5 overflow-hidden select-none cursor-grab active:cursor-grabbing"
+        className="relative rounded-2xl bg-[#081210]/90 border border-white/[0.08] p-4 sm:p-5 overflow-hidden select-none cursor-grab active:cursor-grabbing"
         style={{ perspective: '1050px' }}
       >
         {/* Spatial Hologram Floor Grid */}
@@ -91,7 +91,7 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
         {/* Ambient Spectrum Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(229,142,38,0.12),rgba(148,163,184,0.06),transparent_70%)] blur-xl"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(212,168,83,0.12),rgba(148,163,184,0.06),transparent_70%)] blur-xl"
         />
 
         {/* 3D Rotatable Scene Graph */}
@@ -155,10 +155,10 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
                         L{idx + 1}
                       </span>
                       <div className="min-w-0 font-['IBM_Plex_Sans',sans-serif]">
-                        <div className="text-xs font-semibold text-[#F8FAFC] truncate">
+                        <div className="text-xs font-semibold text-[#F5F6F2] truncate">
                           {item.layer}
                         </div>
-                        <div className="text-[11px] text-[#9BA3B0] mt-0.5 leading-snug">
+                        <div className="text-[11px] text-[#9CA8A3] mt-0.5 leading-snug">
                           {item.detail}
                         </div>
                       </div>
@@ -178,7 +178,7 @@ export default function HoloStack3D({ layers = [], projectType = '', isFastTrack
         </div>
 
         {/* Footer Telemetry Caption */}
-        <div className="relative z-10 mt-3 pt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-[#8A919E]">
+        <div className="relative z-10 mt-3 pt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-[#9CA8A3]">
           <span>Drag inside chamber to orbit stack</span>
           <span className="text-emerald-400">
             {isFastTrack ? 'Fast-Track Parallel Build' : '14-Day Verified Sprint'}

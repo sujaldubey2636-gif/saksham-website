@@ -5,12 +5,12 @@ const PILLARS = [
   {
     title: 'Affordable',
     desc: 'No big-agency price tags. Senior engineering at transparent, milestone-locked costs.',
-    accent: '#E58E26',
+    accent: '#D4A853',
   },
   {
     title: 'Fast',
     desc: 'Never wait months for updates. Live working staging links shipped every 3 days.',
-    accent: '#4cd7f6',
+    accent: '#34D399',
   },
   {
     title: 'Modern',
@@ -20,7 +20,7 @@ const PILLARS = [
   {
     title: 'Direct',
     desc: 'Talk directly to Saksham doing the build — zero middlemen or canned sales scripts.',
-    accent: '#d0bcff',
+    accent: '#EBD29B',
   },
 ];
 
@@ -31,35 +31,35 @@ const AboutSection = () => {
   };
 
   return (
-    <section id="about-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-white/[0.06]">
+    <section id="about-section" className="scroll-mt-24 py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#070E0D] border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 animate-on-scroll">
           <div className="flex flex-col gap-3">
             <span className="pill-eyebrow self-start">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853]" />
               Who We Are
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F8FAFC] leading-[1.1]">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F5F6F2] leading-[1.1]">
               We build what your
-              <span className="text-[#E58E26]"> business </span>
+              <span className="text-[#D4A853]"> business </span>
               actually needs.
             </h2>
           </div>
 
           <div className="flex flex-col gap-6 justify-center">
-            <p className="text-lg text-[#8A919E] leading-relaxed">
+            <p className="text-lg text-[#9CA8A3] leading-relaxed">
               We help businesses get online, build instant customer credibility, and automate busywork — combining modern 3D web design, clean code, and direct communication.
             </p>
-            <p className="text-base text-[#8A919E] leading-relaxed">
+            <p className="text-base text-[#9CA8A3] leading-relaxed">
               Whether you need a customer-converting website, interactive client portal, or automated WhatsApp/CRM workflows — everything ships under your full ownership.
             </p>
           </div>
         </div>
 
-        <div className="w-full h-px bg-[#2A2D35] my-14 lg:my-16" />
+        <div className="w-full h-px bg-[#1B332D] my-14 lg:my-16" />
 
         <div className="animate-on-scroll">
-          <h3 className="text-sm font-mono text-[#8A919E] uppercase tracking-widest mb-8">
+          <h3 className="text-sm font-mono text-[#9CA8A3] uppercase tracking-widest mb-8">
             Why teams onboard with us
           </h3>
 
@@ -79,12 +79,12 @@ const AboutSection = () => {
                   style={{ borderTopWidth: '2px', borderTopColor: p.accent }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F0F1F3]">
+                    <span className="text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">
                       {p.title}
                     </span>
-                    <span className="text-[10px] font-mono text-[#8A919E]">0{idx + 1}</span>
+                    <span className="text-[10px] font-mono text-[#9CA8A3]">0{idx + 1}</span>
                   </div>
-                  <span className="text-sm text-[#8A919E] leading-relaxed">{p.desc}</span>
+                  <span className="text-sm text-[#9CA8A3] leading-relaxed">{p.desc}</span>
                 </div>
               </Card3D>
             ))}
@@ -92,13 +92,13 @@ const AboutSection = () => {
         </div>
 
         <div className="mt-14 perspective-1200">
-          <Card3D maxTilt={3} glare={true} scale={1.01} borderGlow={true} glowColor="rgba(229,142,38,0.5)" className="rounded-xl">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-xl glass-3d-panel border border-[#2A2D35] animate-on-scroll">
+          <Card3D maxTilt={3} glare={true} scale={1.01} borderGlow={true} glowColor="rgba(212,168,83,0.5)" className="rounded-xl">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-xl glass-3d-panel border border-[#1B332D] animate-on-scroll">
               <div>
-                <h3 className="text-xl md:text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F0F1F3]">
+                <h3 className="text-xl md:text-2xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2]">
                   Ready to grow your business?
                 </h3>
-                <p className="text-sm text-[#8A919E] mt-1">
+                <p className="text-sm text-[#9CA8A3] mt-1">
                   Start Step 01 with zero obligation — get a fixed timeline &amp; scope in 15 minutes.
                 </p>
               </div>

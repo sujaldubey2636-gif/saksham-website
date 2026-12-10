@@ -28,7 +28,7 @@ function createKeyboardTexture() {
   canvas.width = 512;
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#0c0e14';
+  ctx.fillStyle = '#081210';
   ctx.fillRect(0, 0, 512, 256);
 
   const rows = 5;
@@ -46,10 +46,10 @@ function createKeyboardTexture() {
       const w = r === 4 && c === 4 ? keyW * 6 + 30 : keyW;
       const x = padX + c * (keyW + 6);
       const y = padY + r * (keyH + 8);
-      ctx.fillStyle = '#171b26';
+      ctx.fillStyle = '#11221e';
       ctx.fillRect(x, y, w, keyH);
-      // Warm backlit keycap rim accent
-      ctx.fillStyle = r === 0 && c === 13 ? 'rgba(229,142,38,0.45)' : 'rgba(255,255,255,0.09)';
+      // Warm champagne backlit keycap rim accent
+      ctx.fillStyle = r === 0 && c === 13 ? 'rgba(212,168,83,0.55)' : 'rgba(235,210,155,0.09)';
       ctx.fillRect(x, y, w, 2);
     }
   }
@@ -60,19 +60,19 @@ function createKeyboardTexture() {
 }
 
 function drawScreenOverlay(ctx, w, h, clientImg, isMobile = false) {
-  ctx.fillStyle = '#0c0f17';
+  ctx.fillStyle = '#070e0d';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle dark browser / phone bezel chrome bar
+  // Subtle dark pine browser / phone bezel chrome bar
   const barH = isMobile ? 48 : 44;
-  ctx.fillStyle = '#151924';
+  ctx.fillStyle = '#0d1917';
   ctx.fillRect(0, 0, w, barH);
-  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillStyle = 'rgba(235,210,155,0.1)';
   ctx.fillRect(0, barH - 1, w, 1);
 
   if (isMobile) {
     // Dynamic Island pill
-    ctx.fillStyle = '#07090d';
+    ctx.fillStyle = '#050a09';
     ctx.beginPath();
     ctx.roundRect(w / 2 - 48, 12, 96, 22, 11);
     ctx.fill();
@@ -86,21 +86,21 @@ function drawScreenOverlay(ctx, w, h, clientImg, isMobile = false) {
       ctx.fill();
     });
 
-    ctx.fillStyle = '#0c0f17';
+    ctx.fillStyle = '#070e0d';
     ctx.beginPath();
     ctx.roundRect(88, 10, w - 230, 24, 6);
     ctx.fill();
 
-    ctx.fillStyle = '#10b981';
+    ctx.fillStyle = '#34d399';
     ctx.beginPath();
     ctx.arc(104, 22, 3.5, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = '#b8c4bf';
     ctx.font = '600 12px monospace';
     ctx.fillText('life-first-healthcare.netlify.app', 116, 26);
 
-    ctx.fillStyle = 'rgba(16,185,129,0.18)';
+    ctx.fillStyle = 'rgba(52,211,153,0.18)';
     ctx.beginPath();
     ctx.roundRect(w - 126, 10, 110, 24, 6);
     ctx.fill();
@@ -131,29 +131,29 @@ function drawScreenOverlay(ctx, w, h, clientImg, isMobile = false) {
   } else {
     // Immediate rich placeholder wireframe until JPG finishes decoding
     const grad = ctx.createLinearGradient(0, contentY, w, h);
-    grad.addColorStop(0, '#0f172a');
-    grad.addColorStop(1, '#132032');
+    grad.addColorStop(0, '#0a1815');
+    grad.addColorStop(1, '#112520');
     ctx.fillStyle = grad;
     ctx.fillRect(0, contentY, w, contentH);
 
-    ctx.fillStyle = 'rgba(229,142,38,0.85)';
+    ctx.fillStyle = 'rgba(212,168,83,0.88)';
     ctx.fillRect(w * 0.08, contentY + 42, 130, 14);
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = '#f5f6f2';
     ctx.font = '700 28px sans-serif';
     ctx.fillText('Life First Healthcare', w * 0.08, contentY + 95);
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#9ca8a3';
     ctx.font = '400 15px sans-serif';
     ctx.fillText('Production Client Platform · Live', w * 0.08, contentY + 125);
   }
 
   // Subtle bottom trust overlay gradient bar on device screen
   const bottomGrad = ctx.createLinearGradient(0, h - 84, 0, h);
-  bottomGrad.addColorStop(0, 'rgba(12,15,23,0)');
-  bottomGrad.addColorStop(1, 'rgba(10,13,20,0.92)');
+  bottomGrad.addColorStop(0, 'rgba(7,14,13,0)');
+  bottomGrad.addColorStop(1, 'rgba(7,14,13,0.94)');
   ctx.fillStyle = bottomGrad;
   ctx.fillRect(0, h - 84, w, 84);
 
-  ctx.fillStyle = '#ffcf70';
+  ctx.fillStyle = '#ebd29b';
   ctx.font = isMobile ? '700 13px monospace' : '700 12px monospace';
   ctx.fillText(
     isMobile ? 'VERIFIED MOBILE UX · 2000+ FAMILIES' : 'BUILT BY TEAM SAKSHAM · LIVE CLIENT PRODUCTION',
@@ -168,16 +168,16 @@ function createPlaqueTexture({ badge, title, metric, accent, subtext }) {
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
 
-  // Frosted obsidian glass base
+  // Frosted Midnight Pine glass base
   const bg = ctx.createLinearGradient(0, 0, 512, 256);
-  bg.addColorStop(0, '#171c28');
-  bg.addColorStop(1, '#0e1118');
+  bg.addColorStop(0, '#122420');
+  bg.addColorStop(1, '#081210');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 256);
 
   // Subtle corner radial glow
   const glow = ctx.createRadialGradient(450, 30, 10, 450, 30, 260);
-  glow.addColorStop(0, `${accent}35`);
+  glow.addColorStop(0, `${accent}38`);
   glow.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, 512, 256);
@@ -198,16 +198,16 @@ function createPlaqueTexture({ badge, title, metric, accent, subtext }) {
   ctx.fillText(badge, 58, 53);
 
   // Main metric callout
-  ctx.fillStyle = '#f8fafc';
+  ctx.fillStyle = '#f5f6f2';
   ctx.font = '700 44px sans-serif';
   ctx.fillText(metric, 30, 128);
 
   // Title + Subtext
-  ctx.fillStyle = '#cbd5e1';
+  ctx.fillStyle = '#d1dbd6';
   ctx.font = '600 23px sans-serif';
   ctx.fillText(title, 30, 178);
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#9ca8a3';
   ctx.font = '400 18px monospace';
   ctx.fillText(subtext, 30, 218);
 
@@ -288,26 +288,26 @@ export default function HeroScene3D({
       // =========================================================
       // 1. INSTANT ZERO-SHADER STUDIO LIGHTING (Replaces heavy PMREM convolution)
       // =========================================================
-      const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x1a1f2c, 1.45);
+      const hemiLight = new THREE.HemisphereLight(0xf5f6f2, 0x0b1f1b, 1.55);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfff4e2, 2.35);
+      const keyLight = new THREE.DirectionalLight(0xfff5de, 2.35);
       keyLight.position.set(5, 8, 6);
       scene.add(keyLight);
 
-      const cyanRim = new THREE.DirectionalLight(0xa3b3c9, 1.85);
+      const cyanRim = new THREE.DirectionalLight(0x8bb8a8, 1.8);
       cyanRim.position.set(-7, 4, 4);
       scene.add(cyanRim);
 
-      const topRim = new THREE.DirectionalLight(0xffffff, 0.9);
+      const topRim = new THREE.DirectionalLight(0xffffff, 0.85);
       topRim.position.set(0, 7, -5);
       scene.add(topRim);
 
-      const amberBounce = new THREE.PointLight(0xe58e26, 12, 15, 1.5);
+      const amberBounce = new THREE.PointLight(0xd4a853, 12, 15, 1.5);
       amberBounce.position.set(2.5, 1.2, 2.5);
       scene.add(amberBounce);
 
-      const screenGlow = new THREE.PointLight(0xd4a15a, 7, 10, 1.8);
+      const screenGlow = new THREE.PointLight(0x34d399, 6.5, 10, 1.8);
       screenGlow.position.set(1.2, 0.8, 1.6);
       scene.add(screenGlow);
 
@@ -320,7 +320,7 @@ export default function HeroScene3D({
     disposablesTex.push(brushedMetalTex, keyboardTex);
 
     const titaniumMat = new THREE.MeshStandardMaterial({
-      color: 0x262c38,
+      color: 0x1b2c28,
       metalness: 0.9,
       roughness: 0.28,
       roughnessMap: brushedMetalTex,
@@ -328,12 +328,12 @@ export default function HeroScene3D({
       bumpScale: 0.003,
     });
     const darkMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x11141c,
+      color: 0x091311,
       metalness: 0.85,
       roughness: 0.22,
     });
     const chamferTrimMat = new THREE.MeshStandardMaterial({
-      color: 0x8b95a5,
+      color: 0x9aa9a2,
       metalness: 0.96,
       roughness: 0.14,
     });
@@ -346,10 +346,10 @@ export default function HeroScene3D({
     suiteGroup.rotation.set(0.08, -0.36, 0);
     scene.add(suiteGroup);
 
-    // Grounded Dark Obsidian Reflective Studio Plinth
+    // Grounded Midnight Pine Studio Plinth
     const plinthGeo = new THREE.CylinderGeometry(3.45, 3.65, 0.08, 40);
     const plinthMat = new THREE.MeshStandardMaterial({
-      color: 0x10141c,
+      color: 0x0a1614,
       metalness: 0.72,
       roughness: 0.22,
     });
@@ -359,11 +359,11 @@ export default function HeroScene3D({
 
     const plinthRingGeo = new THREE.TorusGeometry(3.48, 0.011, 8, 64);
     const plinthRingMat = new THREE.MeshStandardMaterial({
-      color: 0xd4a15a,
-      emissive: 0x8a5b16,
-      emissiveIntensity: 0.45,
-      metalness: 0.9,
-      roughness: 0.18,
+      color: 0xd4a853,
+      emissive: 0x876724,
+      emissiveIntensity: 0.5,
+      metalness: 0.92,
+      roughness: 0.16,
     });
     const plinthRing = new THREE.Mesh(plinthRingGeo, plinthRingMat);
     plinthRing.rotation.x = Math.PI / 2;
@@ -399,7 +399,7 @@ export default function HeroScene3D({
     // Sleek Glass Trackpad
     const tpGeo = new RoundedBoxGeometry(1.12, 0.008, 0.66, 1, 0.004);
     const tpMat = new THREE.MeshStandardMaterial({
-      color: 0x1a1f29,
+      color: 0x10201c,
       metalness: 0.6,
       roughness: 0.16,
     });
@@ -517,7 +517,7 @@ export default function HeroScene3D({
         metric: '100% Repo',
         title: 'Your GitHub From Day One',
         subtext: 'Zero agency lock-in · Full source',
-        accent: '#ffcf70',
+        accent: '#EBD29B',
         basePos: new THREE.Vector3(-1.45, 1.38, 0.55),
         rotY: 0.22,
       },
@@ -527,7 +527,7 @@ export default function HeroScene3D({
         metric: '99+ Speed',
         title: '0.4s Sub-Second Edge Loads',
         subtext: 'Zero WordPress plugin bloat',
-        accent: '#10b981',
+        accent: '#34D399',
         basePos: new THREE.Vector3(2.15, 1.02, 0.45),
         rotY: -0.26,
       },
@@ -537,7 +537,7 @@ export default function HeroScene3D({
         metric: 'Every 72h',
         title: 'Live Working Demos On Phone',
         subtext: 'Approve milestone before final pay',
-        accent: '#4cd7f6',
+        accent: '#D4A853',
         basePos: new THREE.Vector3(1.88, -0.32, 1.15),
         rotY: -0.18,
       },
@@ -546,7 +546,7 @@ export default function HeroScene3D({
     const plaqueFrameGeo = new RoundedBoxGeometry(1.56, 0.78, 0.048, 2, 0.032);
     const plaqueFaceGeo = new THREE.PlaneGeometry(1.5, 0.74);
     const glassCarrierMat = new THREE.MeshStandardMaterial({
-      color: 0x1c2331,
+      color: 0x0f201c,
       metalness: 0.45,
       roughness: 0.18,
       transparent: true,
@@ -606,8 +606,8 @@ export default function HeroScene3D({
     ]);
     const fiberGeo = new THREE.TubeGeometry(fiberCurve, 48, 0.01, 8, false);
     const fiberMat = new THREE.MeshStandardMaterial({
-      color: 0xb8965c,
-      emissive: 0x6b4d1d,
+      color: 0xd4a853,
+      emissive: 0x7a5c22,
       emissiveIntensity: 0.55,
       metalness: 0.78,
       roughness: 0.2,
@@ -616,7 +616,7 @@ export default function HeroScene3D({
     suiteGroup.add(fiberMesh);
 
     const pulseBeadGeo = new THREE.SphereGeometry(0.042, 12, 12);
-    const pulseBeadMat = new THREE.MeshBasicMaterial({ color: 0xffcf70 });
+    const pulseBeadMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
     const pulseBead = new THREE.Mesh(pulseBeadGeo, pulseBeadMat);
     suiteGroup.add(pulseBead);
     disposablesGeo.push(fiberGeo, pulseBeadGeo);
@@ -633,7 +633,7 @@ export default function HeroScene3D({
     }
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
     const pMat = new THREE.PointsMaterial({
-      color: 0xffcf70,
+      color: 0xebd29b,
       size: 0.036,
       transparent: true,
       opacity: 0.35,

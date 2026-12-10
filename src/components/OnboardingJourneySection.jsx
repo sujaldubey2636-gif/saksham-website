@@ -7,7 +7,7 @@ const ONBOARDING_STEPS = [
     timing: 'Day 1 · 15 Mins',
     title: 'Scope Lock & Fixed Quote',
     shortDesc: 'Align on exact pages, features, timeline, and fixed milestone pricing with zero sales scripts.',
-    accent: '#E58E26',
+    accent: '#D4A853',
     icon: 'handshake',
     deliverables: [
       'Written feature blueprint & technical stack',
@@ -22,7 +22,7 @@ const ONBOARDING_STEPS = [
     timing: 'Day 2 · Setup',
     title: 'Your Repo & Live Link',
     shortDesc: 'Private GitHub repository created under your ownership plus a live private preview URL.',
-    accent: '#4cd7f6',
+    accent: '#34D399',
     icon: 'folder_managed',
     deliverables: [
       'Private GitHub repository initialized in your name',
@@ -52,7 +52,7 @@ const ONBOARDING_STEPS = [
     timing: 'Launch + 30 Days',
     title: 'Verified Launch & Care',
     shortDesc: 'Domain & SSL deployment, speed verification, full handoff, and 30 days of included post-launch care.',
-    accent: '#d0bcff',
+    accent: '#EBD29B',
     icon: 'rocket_launch',
     deliverables: [
       'Custom domain, DNS & SSL verification',
@@ -77,7 +77,7 @@ export default function OnboardingJourneySection() {
   return (
     <section
       id="onboarding-section"
-      className="scroll-mt-24 relative w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#121316] border-b border-white/[0.06] overflow-hidden"
+      className="scroll-mt-24 relative w-full py-20 lg:py-28 px-6 sm:px-10 lg:px-16 bg-[#070E0D] border-b border-white/[0.06] overflow-hidden"
     >
       {/* Subtle Architectural Spatial Grid Backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 spatial-grid-bg opacity-65" />
@@ -86,12 +86,12 @@ export default function OnboardingJourneySection() {
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 animate-on-scroll">
           <div className="max-w-2xl text-left">
             <span className="pill-eyebrow mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E58E26]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853]" />
               Transparent Onboarding
             </span>
-            <h2 className="text-3xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F0F1F3]">
+            <h2 className="text-3xl md:text-5xl font-['Bricolage_Grotesque',sans-serif] font-bold tracking-tight text-[#F5F6F2]">
               From idea to live launch —{' '}
-              <span className="text-[#8A919E]">built around visibility.</span>
+              <span className="text-[#9CA8A3]">built around visibility.</span>
             </h2>
           </div>
 
@@ -123,7 +123,7 @@ export default function OnboardingJourneySection() {
                     className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"
                     style={{
                       backgroundColor: isSelected ? `${item.accent}22` : 'rgba(255,255,255,0.03)',
-                      color: isSelected ? item.accent : '#8A919E',
+                      color: isSelected ? item.accent : '#9CA8A3',
                       border: `1px solid ${isSelected ? `${item.accent}55` : 'rgba(255,255,255,0.08)'}`,
                     }}
                   >
@@ -134,21 +134,21 @@ export default function OnboardingJourneySection() {
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className="text-[11px] font-mono uppercase tracking-wider font-semibold"
-                        style={{ color: isSelected ? item.accent : '#8A919E' }}
+                        style={{ color: isSelected ? item.accent : '#9CA8A3' }}
                       >
                         Step {item.step} &bull; {item.timing}
                       </span>
                       <span
                         className="text-xs font-mono transition-transform duration-300"
-                        style={{ color: isSelected ? item.accent : '#6b7280' }}
+                        style={{ color: isSelected ? item.accent : '#6B7E77' }}
                       >
                         &rarr;
                       </span>
                     </div>
-                    <h3 className="text-base sm:text-lg font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F0F1F3] mt-0.5">
+                    <h3 className="text-base sm:text-lg font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2] mt-0.5">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#8A919E] mt-1 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
+                    <p className="text-xs sm:text-sm text-[#9CA8A3] mt-1 leading-relaxed font-['IBM_Plex_Sans',sans-serif]">
                       {item.shortDesc}
                     </p>
                   </div>
@@ -188,7 +188,7 @@ export default function OnboardingJourneySection() {
                       STEP {current.step} &bull; {current.timing}
                     </span>
 
-                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#8A919E]">
+                    <div className="flex items-center gap-2 font-mono text-[10px] text-[#9CA8A3]">
                       <span>MILESTONE TRACK</span>
                       <span
                         className="inline-block w-2 h-2 rounded-full"
@@ -198,7 +198,7 @@ export default function OnboardingJourneySection() {
                   </div>
 
                   {/* Interactive 3D Milestone Orbital Progress Track */}
-                  <div className="mt-5 mb-2 p-3.5 rounded-xl bg-[#0c0e14]/90 border border-white/[0.08] preserve-3d">
+                  <div className="mt-5 mb-2 p-3.5 rounded-xl bg-[#081210]/90 border border-white/[0.08] preserve-3d">
                     <div className="relative flex items-center justify-between px-2">
                       {/* Base Track */}
                       <div className="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-0.5 bg-white/10 rounded-full" />
@@ -207,7 +207,7 @@ export default function OnboardingJourneySection() {
                         className="absolute left-6 top-1/2 -translate-y-1/2 h-0.5 rounded-full transition-all duration-500"
                         style={{
                           width: `calc(${(activeIndex / (ONBOARDING_STEPS.length - 1)) * 100}% - 12px)`,
-                          background: `linear-gradient(90deg, #E58E26, ${current.accent})`,
+                          background: `linear-gradient(90deg, #D4A853, ${current.accent})`,
                           boxShadow: `0 0 12px ${current.accent}`,
                         }}
                       />
@@ -230,8 +230,8 @@ export default function OnboardingJourneySection() {
                                   ? s.accent
                                   : isCompleted
                                     ? `${s.accent}28`
-                                    : '#151821',
-                                color: isActiveNode ? '#121316' : isCompleted ? s.accent : '#8A919E',
+                                    : '#081210',
+                                color: isActiveNode ? '#070E0D' : isCompleted ? s.accent : '#9CA8A3',
                                 borderColor: isActiveNode || isCompleted ? s.accent : 'rgba(255,255,255,0.12)',
                                 boxShadow: isActiveNode ? `0 0 20px ${s.accent}66` : 'none',
                               }}
@@ -240,7 +240,7 @@ export default function OnboardingJourneySection() {
                             </div>
                             <span
                               className="text-[9px] font-mono hidden sm:block transition-colors"
-                              style={{ color: isActiveNode ? '#F8FAFC' : '#8A919E' }}
+                              style={{ color: isActiveNode ? '#F5F6F2' : '#9CA8A3' }}
                             >
                               {s.timing.split('·')[0].trim()}
                             </span>
@@ -250,10 +250,10 @@ export default function OnboardingJourneySection() {
                     </div>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F8FAFC] mt-6">
+                  <h3 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque',sans-serif] font-bold text-[#F5F6F2] mt-6">
                     {current.title}
                   </h3>
-                  <p className="text-sm text-[#9BA3B0] mt-2 font-['IBM_Plex_Sans',sans-serif]">
+                  <p className="text-sm text-[#9CA8A3] mt-2 font-['IBM_Plex_Sans',sans-serif]">
                     What you receive and how your investment stays protected during this stage:
                   </p>
 
@@ -261,7 +261,7 @@ export default function OnboardingJourneySection() {
                     {current.deliverables.map((d) => (
                       <li
                         key={d}
-                        className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-sm text-[#F0F1F3] font-['IBM_Plex_Sans',sans-serif]"
+                        className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-sm text-[#F5F6F2] font-['IBM_Plex_Sans',sans-serif]"
                       >
                         <span className="material-symbols-outlined text-[18px] text-emerald-400 mt-0.5 shrink-0">
                           check_circle
@@ -273,19 +273,19 @@ export default function OnboardingJourneySection() {
                 </div>
 
                 <div className="relative z-10 mt-6 pt-6 border-t border-white/[0.08] flex flex-col gap-4">
-                  <div className="p-4 rounded-xl bg-[#0e1015]/80 border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="p-4 rounded-xl bg-[#081210]/80 border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                         <span className="material-symbols-outlined text-[15px]">shield</span>
                         <span>Risk Protection</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-[#F0F1F3] mt-1 font-['IBM_Plex_Sans',sans-serif]">
+                      <p className="text-xs sm:text-sm text-[#F5F6F2] mt-1 font-['IBM_Plex_Sans',sans-serif]">
                         {current.protection}
                       </p>
                     </div>
                     <div className="text-left sm:text-right font-mono shrink-0 border-t sm:border-t-0 sm:border-l border-white/10 pt-2 sm:pt-0 sm:pl-4">
-                      <span className="text-[10px] text-[#8A919E] block uppercase">Your Effort</span>
-                      <span className="text-xs text-[#ffcf70]">{current.clientEffort}</span>
+                      <span className="text-[10px] text-[#9CA8A3] block uppercase">Your Effort</span>
+                      <span className="text-xs text-[#EBD29B]">{current.clientEffort}</span>
                     </div>
                   </div>
 

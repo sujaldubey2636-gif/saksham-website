@@ -51,7 +51,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="flex flex-col w-full bg-[#121316] text-[#F0F1F3]">
+    <div className="flex flex-col w-full bg-[#070E0D] text-[#F5F6F2]">
       <HeroSection />
       <OnboardingJourneySection />
       <ServicesSection onSelectService={setPreselectedServiceType} />
@@ -73,7 +73,7 @@ export default function HomePage() {
         <button
           type="button"
           onClick={() => document.getElementById('contact-section')?.scrollIntoView({ behavior: 'smooth' })}
-          className="md:hidden fixed bottom-6 left-4 z-40 inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-[#E58E26] text-[#121316] font-mono text-xs font-bold shadow-[0_8px_24px_rgba(229,142,38,0.35)] active:scale-95 transition-transform animate-fade-in"
+          className="md:hidden fixed bottom-6 left-4 z-40 inline-flex items-center gap-1.5 px-4 py-3 rounded-full bg-[#D4A853] text-[#070E0D] font-mono text-xs font-bold shadow-[0_8px_24px_rgba(212,168,83,0.35)] active:scale-95 transition-transform animate-fade-in"
         >
           <span>Start Project</span>
           <span>&rarr;</span>
