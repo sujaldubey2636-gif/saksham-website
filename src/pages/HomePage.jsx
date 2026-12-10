@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import HeroSection from '../components/HeroSection';
+import FrictionLabSection from '../components/FrictionLabSection';
 import OnboardingJourneySection from '../components/OnboardingJourneySection';
 import ServicesSection from '../components/ServicesSection';
 import ProjectsSection from '../components/ProjectsSection';
@@ -57,9 +58,24 @@ export default function HomePage() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const handleScopeFromLab = (estimatorType, category) => {
+    setPreselectedServiceType(estimatorType);
+    setSelectedScope(`${estimatorType} — Resolving "${category}" bottleneck`);
+    document.getElementById('estimator-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleClaimAudit = () => {
+    setSelectedScope('Complimentary 15-Min Founder Tech & Conversion Audit (Scratch Pass)');
+    document.getElementById('contact-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="flex flex-col w-full bg-[#121316] text-[#F0F1F3]">
       <HeroSection />
+      <FrictionLabSection
+        onScopeProblem={handleScopeFromLab}
+        onClaimAudit={handleClaimAudit}
+      />
       <OnboardingJourneySection />
       <ServicesSection onSelectService={setPreselectedServiceType} />
       <ProjectsSection />

@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 
 const TRACKED_SECTIONS = [
+  'friction-lab',
   'onboarding-section',
   'services-section',
   'work-section',
@@ -118,6 +119,7 @@ export default function Navbar() {
       },
       isLink: false,
     },
+    { label: 'Fix Lab', id: 'friction-lab', action: () => handleNav('friction-lab'), isLink: false },
     { label: 'Onboarding', id: 'onboarding-section', action: () => handleNav('onboarding-section'), isLink: false },
     { label: 'Services', id: 'services-section', action: () => handleNav('services-section'), isLink: false },
     { label: 'Work', id: 'work-section', action: () => handleNav('work-section'), isLink: false },
@@ -163,6 +165,9 @@ export default function Navbar() {
                   Home
                 </Link>
 
+                <a onClick={() => handleNav('friction-lab')} className={navClass('friction-lab')}>
+                  Fix Lab
+                </a>
                 <a onClick={() => handleNav('onboarding-section')} className={navClass('onboarding-section')}>
                   Onboarding
                 </a>
